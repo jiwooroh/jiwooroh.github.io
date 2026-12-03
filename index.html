@@ -459,7 +459,7 @@ FX.attention = { label: 'Attention', mount() {
   const MY_ATT = {0:{1:.45,2:.9},1:{2:.8,0:.35},2:{3:1,1:.5,4:.6},3:{2:1,4:.3},4:{2:.8,5:.45,3:.35},5:{7:.7,6:.5,4:.5},6:{7:1,9:.4},7:{6:.9,11:.6,9:.5},8:{9:.85,5:.3},9:{10:.7,12:.55,7:.5},10:{12:.8,11:.45},11:{12:.95,7:.6,9:.3},12:{11:1,10:.6,7:.4,6:.3}};
   const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   hero.innerHTML = `<div class="att-cap"><span class="cap-txt"></span><span class="cap-ctl"></span></div>
-    <form class="att-try" hidden><input type="text" maxlength="140" aria-label="Type a sentence to map" placeholder="Type any sentence…" autocomplete="off" spellcheck="false"><button type="button" class="back">Back to mine</button></form>
+    <form class="att-try" hidden><input type="text" maxlength="140" aria-label="Type a sentence to map" placeholder="Type any sentence…" autocomplete="off" spellcheck="false"><button type="button" class="back">← Back to Jiwoo’s</button></form>
     <svg class="arcs" aria-hidden="true"></svg><h1 aria-label="${LEAD} ${REST}"></h1>`;
   note.innerHTML = '';
   plainPhoto();
@@ -484,7 +484,7 @@ FX.attention = { label: 'Attention', mount() {
     show(start);
   };
   const setCap = () => {
-    if (mine) { capTxt.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; capCtl.innerHTML = '<button type="button" class="try">Try yourself →</button>'; }
+    if (mine) { capTxt.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; capCtl.innerHTML = '<button type="button" class="try">Try your own sentence →</button>'; }
     else { capTxt.innerHTML = 'Your sentence. <em>Hover a word.</em>'; capCtl.innerHTML = ''; }
   };
   const openTry = () => { mine = false; touched = true; form.hidden = false; setCap(); input.focus(); if (input.value.trim()) update(); };
