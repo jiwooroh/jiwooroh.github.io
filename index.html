@@ -203,7 +203,7 @@ body.cube-ready .cube-sticky{height:100%;perspective:1800px}
 body.cube-ready .cube-inner{position:relative;height:100%;transform-style:preserve-3d}
 body.cube-ready .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 body.cube-ready .f1 .hero{padding:0}
-body.cube-ready .f1{justify-content:flex-start;padding-top:max(80px,19vh)}
+body.cube-ready .f1{justify-content:flex-start;padding-top:max(100px,26vh)}
 body.cube-ready .f2 .intro{grid-template-columns:1fr}
 body.cube-flipped .intro{padding-top:40px}
 .cube-hint{display:none}
@@ -789,7 +789,7 @@ addEventListener('resize', placePhoto);
     });
     src = img.src; return true;
   }
-  const KW = ['Machine Psychology', 'Cognition', 'Interpretability', 'UX/UI', 'Human–AI', 'Cognitive Science', 'Personalization', 'Design', 'LLM Behavior', 'Attention', 'Emotion', 'Psychology', 'Language'].map((t, i, A) => {
+  const KW = ['Machine Psychology', 'Cognition', 'Interpretability', 'UX/UI', 'Human–AI', 'Cognitive Science', 'Personalization', 'Design', 'LLM Behavior', 'Attention', 'Emotion', 'Psychology', 'Language', 'HCI', 'Perception', 'Decision Making', 'Social Cognition'].map((t, i, A) => {
     const y = 1 - (i + .5) / A.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .6;
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
@@ -797,7 +797,7 @@ addEventListener('resize', placePhoto);
     /* front: a full chip. toward the left/right edges it shrinks faster, and at the back it is just a dot like the rest */
     /* a chip is either open (front) or a dot: past ~70% of the way to the edge it snaps closed in ~0.15 s, and opens just as fast */
     const want = depth > (w.open ? .76 : .8) ? 1 : 0; w.open = want;
-    w.k = (w.k ?? want) + (want - (w.k ?? want)) * .3;
+    w.k = (w.k ?? want) + (want - (w.k ?? want)) * .13;
     const kk = Math.min(1, w.k * a);
     ctx.font = '500 11px Inter, system-ui, sans-serif';
     const tw = w.tw || (w.tw = ctx.measureText(w.t).width);
@@ -819,7 +819,7 @@ addEventListener('resize', placePhoto);
   function draw(t) {
     ctx.clearRect(0, 0, CW, CH);
     const T = reduce ? 0 : t / 1000;
-    const ry = T * .25, rx = .35, cy_ = Math.cos(ry), sy_ = Math.sin(ry), cx_ = Math.cos(rx), sx_ = Math.sin(rx);
+    const ry = T * .34, rx = .35, cy_ = Math.cos(ry), sy_ = Math.sin(ry), cx_ = Math.cos(rx), sx_ = Math.sin(rx);
     const R = Math.min(W + 40, CH) * .36, cx = CW / 2, cy = CH / 2;
     const em = mix * mix * (3 - 2 * mix);         /* smoothstep: no lurch at the start or end */
     const pts = [];
