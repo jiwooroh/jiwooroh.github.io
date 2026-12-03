@@ -125,6 +125,8 @@ section{margin-bottom:48px}
 .links a{position:relative;z-index:1}
 .thumb{aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:var(--soft);display:grid;place-items:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.fit{aspect-ratio:auto;background:#fff;align-self:start}
+.thumb.fit img{height:auto;object-fit:contain}
 .thumb .ph{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--navy);text-transform:uppercase;padding:8px;text-align:center}
 .venue{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .title{transition:color .2s;font-size:21px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
@@ -335,11 +337,11 @@ const research = [
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
-  {slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth.jpg?v=4', venue:'CUAI Summer Conference · Aug 2026',
+  {slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth.jpg?v=5', fit:1, venue:'CUAI Summer Conference · Aug 2026',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
    desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the seams <b>tied RAG at 254/579 with 14% fewer tokens</b>.',
    links:[['code',GH+'fit-over-depth']]},
-  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics.jpg?v=4', venue:'Independent research · Summer 2026',
+  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics.jpg?v=5', fit:1, venue:'Independent research · Summer 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean persona study']]},
@@ -383,7 +385,7 @@ const ICON = {
 };
 const LABEL = {code:'Code', paper:'Paper', web:'Webpage', prototype:'Prototype'};
 const row = p => `<article class="item${p.slug ? ' click' : ''}">
-  <div class="thumb">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
+  <div class="thumb${p.fit ? ' fit' : ''}">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
   <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
