@@ -106,6 +106,12 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 .phones img{border-radius:0;background:transparent}
 .phones figcaption{font-size:12px;margin-top:4px}
 @media(max-width:760px){.phones{grid-template-columns:repeat(2,1fr)!important;max-width:360px}}
+
+.phones.row{display:grid;gap:12px 28px;margin:26px 0 28px;justify-content:center}
+.phones figcaption{font-size:13px}
+
+@media(max-width:760px){.phones.row{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:760px){.split{grid-template-columns:1fr!important}.split>*{min-width:0}.sidefigs{max-width:100%}}
 :root{--accent:#0f7f6c;--accent-soft:#e6f4f1}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
