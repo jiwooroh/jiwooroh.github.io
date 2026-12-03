@@ -179,6 +179,27 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(max-width:999px){body[data-layout=sidebar] .intro{grid-template-columns:160px minmax(0,1fr)}body[data-layout=sidebar] .photo{--pw:160px}}
 @media(max-width:700px){body[data-layout=sidebar] .intro,body[data-layout=compact] .intro{grid-template-columns:1fr}body[data-layout=sidebar] .photo{--pw:150px}}
 
+
+/* cube scroll */
+.cube{display:none}
+body[data-layout=cube] .cube{display:block;height:230vh;position:relative;margin-bottom:24px}
+body[data-layout=cube] .cube-sticky{position:sticky;top:52px;height:calc(100vh - 52px);perspective:1800px;perspective-origin:50% 50%}
+body[data-layout=cube] .cube-inner{position:relative;height:100%;transform-style:preserve-3d}
+body[data-layout=cube] .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body[data-layout=cube] .f1 .top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;align-items:center}
+body[data-layout=cube] .f1 .hero{padding:0;min-height:0}
+body[data-layout=cube] .f1 h1{font-size:clamp(30px,4.4vw,50px);max-width:17em}
+body[data-layout=cube] .photo{--pw:200px}
+body[data-layout=cube] .f2 .intro{grid-template-columns:1fr}
+body[data-layout=cube] .cube-hint{position:absolute;bottom:28px;left:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(5px)}}
+body[data-layout=cube].cube-off .cube{height:auto}
+body[data-layout=cube].cube-off .cube-sticky{position:static;height:auto;perspective:none}
+body[data-layout=cube].cube-off .cube-inner{height:auto}
+body[data-layout=cube].cube-off .face{position:static;opacity:1!important;transform:none!important;padding:40px 0 10px}
+body[data-layout=cube].cube-off .cube-hint{display:none}
+@media(max-width:700px){body[data-layout=cube] .f1 .top{grid-template-columns:1fr;gap:18px}body[data-layout=cube] .photo{--pw:140px}}
+
 /* preview panel (temporary, for choosing) */
 .tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
 .tweak-toggle{font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:4px 0 8px;cursor:pointer}
@@ -243,6 +264,9 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
     </div>
   </div>
 
+  <div class="cube" id="cube"><div class="cube-sticky"><div class="cube-inner" id="cubeInner">
+    <div class="face f1" id="face1"><div class="cube-hint">scroll ↓</div></div><div class="face f2" id="face2"></div>
+  </div></div></div>
   <details class="news">
     <summary><span class="date">Dec 2026</span><span>Applying to MS programs this cycle. Say hi if you're reading this!</span>
       <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5l5 5 5-5"/></svg></summary>
@@ -555,16 +579,45 @@ function use(k) {
 }
 fxNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) use(b.dataset.k); });
 
+
+/* cube scroll: the title face turns over to reveal the intro face */
+const cubeEl = document.getElementById('cube'), cubeIn = document.getElementById('cubeInner');
+const f1 = document.getElementById('face1'), f2 = document.getElementById('face2');
+let cubeH = 0;
+function cubeSize() {
+  document.body.classList.remove('cube-off');
+  if (document.body.dataset.layout !== 'cube') { cubeIn.style.transform = ''; return; }
+  cubeH = cubeIn.clientHeight;
+  const tooTall = f2.scrollHeight > cubeH + 2 || f1.scrollHeight > cubeH + 2 || reduce;
+  if (tooTall) { document.body.classList.add('cube-off'); cubeIn.style.transform = ''; f1.style.transform = f2.style.transform = ''; return; }
+  f1.style.transform = `translateZ(${cubeH/2}px)`; f2.style.transform = `rotateX(-90deg) translateZ(${cubeH/2}px)`;
+  cubeTurn();
+}
+function cubeTurn() {
+  if (document.body.dataset.layout !== 'cube' || document.body.classList.contains('cube-off')) return;
+  const r = cubeEl.getBoundingClientRect(), span = cubeEl.offsetHeight - cubeIn.clientHeight;
+  let p = Math.min(1, Math.max(0, (-r.top + 52) / Math.max(1, span * .8)));
+  p = p < .5 ? 2*p*p : 1 - (-2*p + 2)**2 / 2;
+  cubeIn.style.transform = `translateZ(${-cubeH/2}px) rotateX(${p*90}deg)`;
+  f1.style.opacity = 1 - p * .6; f2.style.opacity = .4 + p * .6;
+}
+addEventListener('scroll', cubeTurn, {passive:true});
+addEventListener('resize', cubeSize);
+
 /* layout options */
-const LAYOUTS = { sidebar:'Sidebar', split:'Photo + title', compact:'Compact', stacked:'Stacked' };
+const LAYOUTS = { sidebar:'Sidebar', split:'Photo + title', cube:'Cube scroll', compact:'Compact', stacked:'Stacked' };
 const lyNav = document.getElementById('lyNav');
 lyNav.innerHTML = Object.entries(LAYOUTS).map(([k,v]) => `<button data-l="${k}" aria-pressed="false">${v}</button>`).join('');
-const slots = { sidebar: document.getElementById('sidePhoto'), split: document.getElementById('topPhoto'), compact: intro, stacked: intro };
+const slots = { sidebar: document.getElementById('sidePhoto'), split: document.getElementById('topPhoto'), cube: document.getElementById('topPhoto'), compact: intro, stacked: intro };
 function layout(k) {
   if (!LAYOUTS[k]) k = 'sidebar';
   document.body.dataset.layout = k;
   const slot = slots[k]; if (slot === intro) intro.insertBefore(photo, intro.firstChild); else slot.appendChild(photo);
   lyNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === k));
+  const topRow = document.getElementById('topRow'), main = document.getElementById('top'), cube = document.getElementById('cube');
+  if (k === 'cube') { document.getElementById('face1').prepend(topRow); document.getElementById('face2').appendChild(intro); }
+  else { main.insertBefore(topRow, main.firstChild); main.insertBefore(intro, cube); }
+  cubeSize();
   try { const u = new URL(location); u.searchParams.set('layout', k); history.replaceState(null, '', u); } catch (e) {}
   requestAnimationFrame(() => dispatchEvent(new Event('resize')));
 }
