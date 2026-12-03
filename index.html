@@ -206,6 +206,14 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .side-photo .frame{transition:background-color .5s}
 .side-photo.dissolved .frame{background-color:transparent}
 
+
+/* attention tooltip: only while a word is hovered */
+.att-tip{position:absolute;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:400 12px/1.4 "Inter Tight",sans-serif;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;box-shadow:0 4px 16px rgba(17,17,17,.08);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.att-tip.on{opacity:1;transform:none}
+.att-tip b{font-weight:600;color:var(--ink);box-shadow:inset 0 -2px 0 var(--pink)}
+.att-tip span{color:#fff;background:rgba(28,57,142,calc(var(--a) * .9));border-radius:4px;padding:1px 6px}
+.tok{cursor:help}
+
 /* preview panel (temporary, for choosing) */
 .tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
 .tweak-toggle{font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:4px 0 8px;cursor:pointer}
@@ -398,7 +406,8 @@ FX.attention = { label: 'Attention', mount() {
   const TOK = [['Hi,',0],["I'm",0],['Jiwoo',0],['지우.',0],['I',1],['use',1],['cognitive',1],['psychology',1],['to',1],['understand',1],['how',1],['AI',1],['behaves.',1]];
   const ATT = {0:{1:.45,2:.9},1:{2:.8,0:.35},2:{3:1,1:.5,4:.6},3:{2:1,4:.3},4:{2:.8,5:.45,3:.35},5:{7:.7,6:.5,4:.5},6:{7:1,9:.4},7:{6:.9,11:.6,9:.5},8:{9:.85,5:.3},9:{10:.7,12:.55,7:.5},10:{12:.8,11:.45},11:{12:.95,7:.6,9:.3},12:{11:1,10:.6,7:.4,6:.3}};
   hero.innerHTML = `<svg class="arcs" aria-hidden="true"></svg><h1 aria-label="${LEAD} ${REST}">${TOK.map(([t,m],i)=>`<span class="tok${m?' m':''}" data-i="${i}" aria-hidden="true">${t}</span>`).join(' ')}</h1>`;
-  note.innerHTML = `<span>hover a word: what it <b>attends to</b></span><span class="bar"></span>`;
+  note.innerHTML = '';
+  const tip = document.createElement('div'); tip.className = 'att-tip'; tip.setAttribute('aria-hidden', 'true'); hero.appendChild(tip);
   plainPhoto();
   const svg = hero.querySelector('svg'), toks = [...hero.querySelectorAll('.tok')];
   let cur = -1, touched = false;
@@ -410,7 +419,17 @@ FX.attention = { label: 'Attention', mount() {
     svg.innerHTML = Object.entries(w).map(([k,a]) => { const e = box(toks[k]), lift = Math.min(70, 18 + Math.abs(e.x - s.x)*.18 + Math.abs(e.y - s.y)*.2);
       return `<path d="M${s.x},${s.y} Q${(s.x+e.x)/2},${Math.min(s.y,e.y)-lift} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8+a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25+a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2+a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3+a*.6).toFixed(2)}"/>`; }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
   };
-  toks.forEach((el,i) => { el.addEventListener('pointerenter', () => { touched = true; show(i); }); el.addEventListener('click', () => { touched = true; show(i); }); });
+  const clean = t => t.replace(/[.,]/g, '');
+  const tipFor = i => {
+    const w = Object.entries(ATT[i] || {}).sort((a, b) => b[1] - a[1]);
+    tip.innerHTML = `<b>${clean(TOK[i][0])}</b> attends to ` + w.map(([k, a]) => `<span style="--a:${a}">${clean(TOK[k][0])}</span>`).join('');
+    const hb = hero.getBoundingClientRect(), r = toks[i].getBoundingClientRect();
+    tip.style.left = Math.max(0, Math.min(r.left - hb.left, hero.clientWidth - tip.offsetWidth)) + 'px';
+    tip.style.top = (r.bottom - hb.top + 6) + 'px';
+    tip.classList.add('on');
+  };
+  toks.forEach((el,i) => { el.addEventListener('pointerenter', () => { touched = true; show(i); tipFor(i); }); el.addEventListener('click', () => { touched = true; show(i); tipFor(i); }); });
+  hero.querySelector('h1').addEventListener('pointerleave', () => tip.classList.remove('on'));
   listen(window, 'resize', () => show(cur));
   show(12); if (document.fonts) document.fonts.ready.then(() => cur >= 0 && hero.contains(svg) && show(cur));
   const tour = [12,7,2,11,9]; let t = 0;
