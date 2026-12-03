@@ -109,11 +109,18 @@ h2{margin:0 0 6px;font-size:16px;font-weight:500;letter-spacing:.08em;text-trans
 section{margin-bottom:48px}
 .item{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
+.item.click{position:relative}
+.item.click .title a{text-decoration:none;color:inherit}
+.item.click .title a::after{content:"";position:absolute;inset:0}
+.item.click:hover .title{color:var(--navy)}
+.item.click:hover .thumb img{transform:scale(1.02)}
+.thumb img{transition:transform .3s}
+.links a{position:relative;z-index:1}
 .thumb{aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .ph{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--navy);text-transform:uppercase;padding:8px;text-align:center}
 .venue{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.title{font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
+.title{transition:color .2s;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
 .desc{font-size:14px;color:var(--mute);margin:0 0 8px;line-height:1.55}
 .desc b{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
@@ -193,69 +200,53 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
 const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
-  {img:'images/chart_p6.png', venue:'CUAI Summer Conference · Aug 2026',
+  {slug:'fit-over-depth', img:'images/chart_p6.png', venue:'CUAI Summer Conference · Aug 2026',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
    desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the seams <b>tied RAG at 254/579 with 14% fewer tokens</b>.',
    links:[['code',GH+'fit-over-depth']]},
-  {img:'images/chart_p5.png', venue:'Independent research · Summer 2026',
+  {slug:'beyond-demographics', img:'images/chart_p5.png', venue:'Independent research · Summer 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean persona study']]},
-  {img:'', venue:'Research · Nov 2026 · In progress',
+  {slug:'stated-vs-revealed', img:'', venue:'Research · Nov 2026 · In progress',
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
 ];
 const ml = [
-  {img:'images/chart_p1.png', venue:'Data science · 2025–26',
+  {slug:'music-popularity', img:'images/chart_p1.png', venue:'Data science · Dec 2025 – Jan 2026',
    title:'What Drives Music Popularity? Residual Analysis of Exposure Bias',
-   desc:'Audio features explain almost none of Spotify popularity (<b>R² = 0.003</b>); artist reputation explains 35× more.',
+   desc:'Audio features explain almost none of Spotify popularity (<b>R² = 0.003</b>); artist reputation and momentum explain more, and the residuals show niche genres are systematically underrated. Comes with a Streamlit app that gives producers feedback on their tracks.',
    links:[['code',GH+'what-drives-music-popularity']]},
-  {img:'images/chart_p4.png', venue:'Audio prediction · 2026',
-   title:'Sonic Analytics: Hit Predictor',
-   desc:'A Streamlit app that extracts per-track audio features and shows how platform signals diverge from the sound itself.',
-   links:[['code',GH+'Sonic-Analytics-Hit-Predictor']]},
-  {img:'images/chart_p2.png', venue:'ML · Recommender',
-   title:'MovieLens Behavioral Recommender',
-   desc:'Matrix factorization from scratch on 25M ratings: NDCG@10 of 0.95, yet <b>0.07% catalog coverage</b>.',
-   links:[]},
-  {img:'images/chart_p3.png', venue:'Behavioral log analysis · 2025',
-   title:'Festival Drop-off Analysis',
-   desc:'Server logs from about 14k LUCAUS 2025 visitors: stamp-game users stayed <b>3.5× longer</b>, then left the moment the game ended.',
-   links:[['code',GH+'festival-behavioral-analytics']]},
 ];
 const design = [
-  {img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
+  {slug:'niot-naeot', img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
    desc:'In a 300-person survey, 64% of owned clothes went unworn, and 45 interviews showed trust and price blocked swaps. <b>Seven price-tier badges replace haggling</b>, a mutual like connects two people right away, and an LLM writes the listing from a link or item name.', links:[]},
-  {img:'images/LUCAUS.png', venue:'Design + log analysis · Feb – May 2025',
+  {slug:'lucaus', img:'images/LUCAUS.png', venue:'Design + log analysis · Feb – May 2025',
    title:'LUCAUS: Keeping the Momentum',
    desc:'Designed the Chung-Ang festival site, five bottom-nav sections with one view per day. In the logs, <b>71% of stamp-game sessions ended on the Stamp page</b>, so I proposed a next-action modal right after the stamp step.',
    links:[['code',GH+'festival-behavioral-analytics']]},
-  {img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
+  {slug:'danim', img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
    title:'Danim (다님): AI Travel Curation for Hidden Gems',
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[]},
 ];
 const product = [
-  {img:'images/ClassAgent.png', venue:'Team lead · Course project · Spring 2026',
+  {slug:'class-agent', img:'images/ClassAgent.png', venue:'Team lead · Course project · Spring 2026',
    title:'Class Agent: A Professor-Led AI Tutor',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
-  {img:'images/plugin-extended-base.png', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
-   title:'Extended Base',
-   desc:'Adds List and Board views, nested folder-aware groups and column controls on top of GoodBases by Umberto Francesco Carolini. <b>3,131 downloads</b>, 17 releases, v1.6.0.',
+  {slug:'extended-base', img:'images/p/eb-intro.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
+   title:'Extended Base: Notion-Style Views for Obsidian Bases',
+   desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
    links:[['code',GH+'extended-base']]},
-  {img:'images/plugin-toolbar.png', venue:'Obsidian plugin · Built from scratch',
+  {slug:'notion-selection-toolbar', img:'images/p/nt-toolbar.jpg', venue:'Obsidian plugin · Built from scratch',
    title:'Notion Selection Toolbar',
-   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>705 downloads</b>, 17 releases.',
+   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
    links:[['code',GH+'notion-selection-toolbar']]},
-  {img:'images/plugin-comments.png', venue:'Obsidian plugin · Fork of Document Comments (MIT)',
-   title:'Notion-style Comments',
-   desc:'Margin comments stored inside the Markdown file. Building on Kyle McDonald’s plugin, my fork adds a formatting toolbar, highlight colors, an underline style and Suggesting mode. <b>516 downloads</b>.',
-   links:[['code',GH+'notion-document-comments']]},
-  {img:'images/plugin-multi-ai.png', venue:'Obsidian plugin · Built from scratch',
-   title:'Multi-AI Assistant',
-   desc:'A sidebar that grounds Chat, Quiz and Flashcards in your notes, PDFs and images, with six providers.',
-   links:[['code',GH+'multi-ai-assistant']]},
+  {slug:'typefold', img:'images/p/tf-home.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
+   title:'Typefold: Folders Become Object Types',
+   desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
+   links:[['code',GH+'obsidian-typefold']]},
 ];
 /* ====================================================== */
 
@@ -265,9 +256,9 @@ const ICON = {
   web:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>'
 };
 const LABEL = {code:'Code', paper:'Paper', web:'Webpage'};
-const row = p => `<article class="item">
+const row = p => `<article class="item${p.slug ? ' click' : ''}">
   <div class="thumb">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
-  <div><div class="venue">${p.venue}</div><div class="title">${p.title}</div><p class="desc">${p.desc}</p>
+  <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
 [['research-list',research],['ml-list',ml],['design-list',design],['product-list',product]]

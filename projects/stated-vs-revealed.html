@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stated vs. Revealed Preferences · Jiwoo Roh</title><meta name="description" content="Stated vs. Revealed Preferences: What LLMs read from users’ own words">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@350;400;500;600&display=swap" rel="stylesheet">
+<style>:root{--ink:#111;--body:#222;--mute:#7c87a3;--line:#e8eaf0;--soft:#f5f6f9;--navy:#1C398E;--pink:#ff4fa3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font:350 16px/1.7 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+b,strong{font-weight:500;color:var(--ink)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 25px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{max-width:1024px;display:flex;align-items:center;gap:16px;height:52px}
+.brand{font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.back{margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--navy)}
+.cv{font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:7px 10px}
+.cv:hover{background:var(--ink);color:#fff}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+.kicker{margin-top:56px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{margin:8px 0 26px;font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
+h1 span{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.02em;margin-top:6px}
+.meta{margin:0 0 28px;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mrow dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.mrow dd{margin:0}
+.mrow a{font-weight:500;color:var(--ink);text-underline-offset:3px}
+.mrow a:hover{color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
+.stat{background:var(--soft);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--navy);line-height:1.2;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
+section{margin:0 0 44px}
+h2{font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+section p{margin:0 0 14px}
+section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
+.rows{margin:0 0 16px}
+.rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--navy);padding-top:2px}
+.rows dd{margin:0}
+figure{margin:18px 0 22px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figure a{display:block}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
+.pn a{text-decoration:none;color:var(--mute)}.pn a:hover{color:var(--navy)}
+footer{font-size:13px;color:var(--mute);padding:0 0 40px}
+footer a{text-decoration:none}
+@media(max-width:600px){.rows>div,.mrow{grid-template-columns:1fr;gap:2px}.kicker{margin-top:32px}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="../">Jiwoo Roh</a><a class="back" href="../#research">← All projects</a><a class="cv" href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener">CV</a></div></header>
+<main class="wrap">
+<div class="kicker">Research · Research · Nov 2026 · In progress</div>
+<h1>Stated vs. Revealed Preferences<span>What LLMs read from users’ own words</span></h1>
+<dl class="meta"><div class="mrow"><dt>Role</dt><dd>Independent project: question, design, probing and analysis.</dd></div><div class="mrow"><dt>Data</dt><dd>PRISM Alignment Dataset (Study 1, 1,500 people) · LiteraryTaste (Studies 2–3, 60 people)</dd></div><div class="mrow"><dt>Models</dt><dd>Qwen2.5-7B-Instruct · Llama-3.1-8B-Instruct</dd></div><div class="mrow"><dt>Links</dt><dd><a href="https://github.com/jiwooroh/llm-personalization">Code</a></dd></div></dl>
+<div class="stats"><div class="stat"><b>ρ ≈ 0.21</b><span>hidden-state probe vs each person’s own 8 attribute ratings</span></div><div class="stat"><b>ρ ≈ 0.13</b><span>the same model asked to score them in words (calibrated)</span></div><div class="stat"><b>4%</b><span>Llama reading “factuality does not matter” the right way</span></div></div>
+<section><h2>Question</h2><p>When people write “I want the AI to be like this” in their own words, how does an LLM read that sentence inside? Does its internal reading match the priorities the same person gave as numbers, does it match what the model says when asked, and how useful are stated preferences for predicting actual choices?</p><p>Personalized LLMs take natural-language preferences (system prompts, memories, self-descriptions) as input. If the model misreads them, or loses them when it summarizes in words, personalization goes wrong from the start. Judging only the outputs is hard for individual preferences, so I test the internal representation directly.</p></section><section><h2>Study 1 · PRISM: inside vs. in words</h2><dl class="rows"><div><dt>Input</dt><dd>Each person’s free-text system string (about 45 words).</dd></div><div><dt>Truth</dt><dd>The same person’s 0–100 importance ratings for 8 attributes.</dd></div><div><dt>Did</dt><dd>Extracted layer-wise hidden states, fit ridge probes with person-level 5-fold CV (Spearman ρ), and compared them with TF-IDF, sentence embeddings, a shuffle control, and the model’s own JSON scores, calibrated with the same ridge.</dd></div><div><dt>Result</dt><dd>The last-token probe reached ρ 0.20–0.22 on both models, above sentence embeddings (0.14–0.16) and the calibrated verbal scores (0.12–0.15). A person-level paired bootstrap puts the probe’s lead over words at about +0.08, with 95% intervals clear of zero.</dd></div></dl></section><section><h2>Where reading breaks</h2><p>Minimal pairs show that strength is read well (mean Spearman 0.87 for Qwen, 0.70 for Llama), and “X matters most” is read in the right direction 98% / 97% of the time. Negation is the weak spot: “X does not matter at all” is right only 79% / 50% of the time, and for attributes everyone values Llama almost never gets it (factuality 4%, fluency 6%).</p><p>The models also read people with sharp, uneven priorities worse than people who rate everything evenly.</p></section><section><h2>Next</h2><p>Studies 2 and 3 on LiteraryTaste test whether stated preferences predict 100 real A/B choices per person, and whether giving the model a first-person taste profile helps it predict those choices.</p></section>
+<nav class="pn"><a href="beyond-demographics.html">← Beyond Demographics</a><a href="music-popularity.html">What Drives Music Popularity? →</a></nav>
+<footer>© 2026 Jiwoo (Lucy) Roh · <a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a></footer>
+</main></body></html>

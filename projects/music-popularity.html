@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Drives Music Popularity? · Jiwoo Roh</title><meta name="description" content="What Drives Music Popularity?: Residual analysis of exposure bias">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@350;400;500;600&display=swap" rel="stylesheet">
+<style>:root{--ink:#111;--body:#222;--mute:#7c87a3;--line:#e8eaf0;--soft:#f5f6f9;--navy:#1C398E;--pink:#ff4fa3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font:350 16px/1.7 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+b,strong{font-weight:500;color:var(--ink)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 25px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{max-width:1024px;display:flex;align-items:center;gap:16px;height:52px}
+.brand{font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.back{margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--navy)}
+.cv{font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:7px 10px}
+.cv:hover{background:var(--ink);color:#fff}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+.kicker{margin-top:56px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{margin:8px 0 26px;font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
+h1 span{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.02em;margin-top:6px}
+.meta{margin:0 0 28px;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mrow dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.mrow dd{margin:0}
+.mrow a{font-weight:500;color:var(--ink);text-underline-offset:3px}
+.mrow a:hover{color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
+.stat{background:var(--soft);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--navy);line-height:1.2;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
+section{margin:0 0 44px}
+h2{font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+section p{margin:0 0 14px}
+section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
+.rows{margin:0 0 16px}
+.rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--navy);padding-top:2px}
+.rows dd{margin:0}
+figure{margin:18px 0 22px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figure a{display:block}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.5}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
+.pn a{text-decoration:none;color:var(--mute)}.pn a:hover{color:var(--navy)}
+footer{font-size:13px;color:var(--mute);padding:0 0 40px}
+footer a{text-decoration:none}
+@media(max-width:600px){.rows>div,.mrow{grid-template-columns:1fr;gap:2px}.kicker{margin-top:32px}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="../">Jiwoo Roh</a><a class="back" href="../#ml">← All projects</a><a class="cv" href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener">CV</a></div></header>
+<main class="wrap">
+<div class="kicker">ML &amp; Data · Data science · Dec 2025 – Jan 2026</div>
+<h1>What Drives Music Popularity?<span>Residual analysis of exposure bias</span></h1>
+<dl class="meta"><div class="mrow"><dt>Role</dt><dd>Solo project: data collection, audio feature extraction, modeling and analysis.</dd></div><div class="mrow"><dt>Stack</dt><dd>Python · librosa · scikit-learn · Spotify API · Tableau · Streamlit</dd></div><div class="mrow"><dt>Links</dt><dd><a href="https://github.com/jiwooroh/what-drives-music-popularity">Code and report</a> · <a href="https://github.com/jiwooroh/Sonic-Analytics-Hit-Predictor">Companion app</a></dd></div></dl>
+<div class="stats"><div class="stat"><b>R² = 0.003</b><span>audio features alone</span></div><div class="stat"><b>R² = 0.198</b><span>best model, artist reputation + momentum</span></div><div class="stat"><b>~20%</b><span>of tracks behave unexpectedly</span></div></div>
+<section><h2>Question</h2><p>Most popularity projects ask what predicts success. This one asks: <b>when predictions fail, why?</b> I modeled expected popularity from artist reputation and historical momentum, then studied the residuals (actual − predicted) to find effects the model misses.</p></section><section><h2>Method</h2><dl class="rows"><div><dt>Baseline</dt><dd>Predict expected popularity from artist popularity, follower count, prior release performance, historical averages and track duration.</dd></div><div><dt>Residuals</dt><dd>Positive residual = surprise hit; negative = underrated; near zero = expected.</dd></div><div><dt>Diagnose</dt><dd>Profile segments for genre patterns, exposure gaps and behavioral effects.</dd></div></dl><figure><a href="../images/p/mu-fit.jpg" target="_blank"><img src="../images/p/mu-fit.jpg" alt="Actual vs predicted popularity." loading="lazy"></a><figcaption>Actual vs predicted popularity.</figcaption></figure><figure><a href="../images/p/mu-resid.jpg" target="_blank"><img src="../images/p/mu-resid.jpg" alt="Residual distribution." loading="lazy"></a><figcaption>Residual distribution.</figcaption></figure></section><section><h2>Findings</h2><ul><li>Audio features alone have near-zero predictive power (R² = 0.003).</li><li>Artist reputation explains the baseline (R² = 0.104); adding momentum helps, but most variance remains (best R² = 0.198).</li><li>About 20% of tracks sit in the top or bottom 10% of residuals.</li><li>Niche genres are disproportionately underrated, while mainstream genres are amplified.</li></ul><figure><a href="../images/p/mu-genre.jpg" target="_blank"><img src="../images/p/mu-genre.jpg" alt="Underrated tracks by genre." loading="lazy"></a><figcaption>Underrated tracks by genre.</figcaption></figure></section><section><h2>Companion app · Sonic Analytics: Hit Predictor</h2><p>I turned the analysis into a Streamlit app for producers. Upload a track and pick its genre: the app extracts tempo, energy, brightness and rhythm strength with librosa, predicts a 0–100 popularity score with a Random Forest, and gives “Doctor’s Orders” when the track deviates from the sonic norms of successful songs in that genre.</p><p>App: <a href="https://sonic-analytics-hit-predictor.streamlit.app">sonic-analytics-hit-predictor.streamlit.app</a> · Code: <a href="https://github.com/jiwooroh/Sonic-Analytics-Hit-Predictor">Sonic-Analytics-Hit-Predictor</a></p><figure><a href="../images/p/so-report.jpg" target="_blank"><img src="../images/p/so-report.jpg" alt="From the app’s analytic report." loading="lazy"></a><figcaption>From the app’s analytic report.</figcaption></figure></section>
+<nav class="pn"><a href="stated-vs-revealed.html">← Stated vs. Revealed Preferences</a><a href="niot-naeot.html">니옷내옷 (Niot Naeot) →</a></nav>
+<footer>© 2026 Jiwoo (Lucy) Roh · <a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a></footer>
+</main></body></html>
