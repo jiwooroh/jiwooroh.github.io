@@ -790,19 +790,22 @@ addEventListener('resize', placePhoto);
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
   function drawChip(w, x, y, depth, a) {
-    /* gentle change across the front and the back, a sharp drop at the sphere's left and right edges (depth .5) */
-    const f = .18 * depth + .82 / (1 + Math.exp(-(depth - .5) * 16));
-    const s = (.12 + 1.0 * f) * a, fs = 11 * s;
-    ctx.font = `500 ${Math.max(1, fs)}px Inter, system-ui, sans-serif`;
-    const tw = ctx.measureText(w.t).width, h = Math.max(4, 21 * s), wd = Math.max(h, tw + 16 * s);
-    const g = Math.min(1, a * 1.4);                           /* still a dot while it starts to grow */
-    const W2 = 4 + (wd - 4) * g, H2 = 4 + (h - 4) * g;
-    x = Math.max(PADX + W2 / 2 + 1, Math.min(PADX + W - W2 / 2 - 1, x));   /* the sidebar clips at the photo's edges */
-    ctx.globalAlpha = (.28 + .72 * depth) * Math.min(1, a * 2);
+    /* smooth size by depth: slow change across front and back, a quicker (not abrupt) drop at the sphere's left and right edges */
+    const f = .25 * depth + .75 / (1 + Math.exp(-(depth - .5) * 8));
+    const s = (.22 + .9 * f) * a;
+    ctx.font = '500 11px Inter, system-ui, sans-serif';
+    const tw = w.tw || (w.tw = ctx.measureText(w.t).width);
+    const wd = tw + 16, h = 21;                               /* drawn at full size, then scaled: no font-size stepping */
+    const g = Math.min(1, a * 1.4), W2 = 4 / s + (wd - 4 / s) * g, H2 = 4 / s + (h - 4 / s) * g;
+    x = Math.max(PADX + W2 * s / 2 + 1, Math.min(PADX + W - W2 * s / 2 - 1, x));
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.globalAlpha = (.3 + .7 * f) * Math.min(1, a * 2);
     ctx.fillStyle = '#111'; ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x - W2 / 2, y - H2 / 2, W2, H2, H2 / 2); else ctx.rect(x - W2 / 2, y - H2 / 2, W2, H2);
+    if (ctx.roundRect) ctx.roundRect(-W2 / 2, -H2 / 2, W2, H2, H2 / 2); else ctx.rect(-W2 / 2, -H2 / 2, W2, H2);
     ctx.fill();
-    if (g > .85 && fs > 3) { ctx.globalAlpha *= (g - .85) / .15; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(w.t, x, y + .5); }
+    const ta = Math.max(0, Math.min(1, (g - .85) / .15)) * Math.max(0, Math.min(1, (s - .3) / .25));   /* text fades, never pops */
+    if (ta > 0) { ctx.globalAlpha *= ta; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(w.t, 0, .5); }
+    ctx.restore();
   }
   let hoverRot = 0;
   function draw(t) {
@@ -823,11 +826,11 @@ addEventListener('resize', placePhoto);
     /* keywords: a dot swells into a black chip that rides the sphere — small and faint at the back, large in front */
     const ap = Math.max(0, Math.min(1, (mix - .55) / .4)), ae = ap * ap * (3 - 2 * ap);
     if (ae > 0) KW.forEach((w, i) => {
-      const n = 1.04 + .05 * Math.sin(T * 1.3 + i * 1.7);
+      const n = 1.04, cr = Math.cos(T * .11), sr = Math.sin(T * .11);   /* chips orbit slower than the dots */
       let X = w.x * n, Y = w.y * n, Z = w.z * n;
-      [X, Z] = [X * cy_ - Z * sy_, X * sy_ + Z * cy_]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
+      [X, Z] = [X * cr - Z * sr, X * sr + Z * cr]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
       const k = 3 / (3 + Z);
-      w.T = T; pts.push([(1 - Z) / 2, cx + X * R * k, cy + Y * R * k + Math.sin(T * .9 + i) * 2, {chip: w, a: ae}]);
+      w.T = T; pts.push([(1 - Z) / 2, cx + X * R * k, cy + Y * R * k + Math.sin(T * .5 + i) * 1.5, {chip: w, a: ae}]);
     });
     if (mix > .02) pts.sort((a, b) => a[0] - b[0]);
     for (const [depth, x, y, p] of pts) {
