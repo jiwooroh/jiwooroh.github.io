@@ -795,7 +795,10 @@ addEventListener('resize', placePhoto);
   });
   function drawChip(w, x, y, depth, a) {
     /* front: a full chip. toward the left/right edges it shrinks faster, and at the back it is just a dot like the rest */
-    const k = 1 / (1 + Math.exp(-(depth - .5) * 22)), kk = Math.min(1, k * a);
+    /* a chip is either open (front) or a dot: past ~70% of the way to the edge it snaps closed in ~0.15 s, and opens just as fast */
+    const want = depth > (w.open ? .76 : .8) ? 1 : 0; w.open = want;
+    w.k = (w.k ?? want) + (want - (w.k ?? want)) * .3;
+    const kk = Math.min(1, w.k * a);
     ctx.font = '500 11px Inter, system-ui, sans-serif';
     const tw = w.tw || (w.tw = ctx.measureText(w.t).width);
     const big = .78 + .3 * depth, D = 3;                       /* D: diameter of an ordinary dot */
