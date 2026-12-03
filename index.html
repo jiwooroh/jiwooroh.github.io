@@ -214,6 +214,16 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .att-tip span{color:#fff;background:rgba(28,57,142,calc(var(--a) * .9));border-radius:4px;padding:1px 6px}
 .tok{cursor:help}
 
+
+.att-cur{position:absolute;z-index:3;font:500 12px/1 "Inter Tight",sans-serif;color:#fff;background:var(--ink);border-radius:999px;padding:6px 10px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
+.att-cur.on{opacity:1}
+.att-cap{font-size:13px;color:var(--mute);margin:0 0 48px;font-style:normal}
+.att-cap em{font-style:normal;color:var(--ink);box-shadow:inset 0 -2px 0 var(--pink)}
+.att-peek{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;font:400 13px/1 "Inter Tight",sans-serif;color:var(--mute);opacity:0;transform:translateX(-6px);transition:opacity .6s,transform .6s;pointer-events:none;white-space:nowrap}
+.att-peek.on{opacity:1;transform:none}
+.att-peek .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
+
 /* preview panel (temporary, for choosing) */
 .tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
 .tweak-toggle{font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:4px 0 8px;cursor:pointer}
@@ -307,6 +317,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   <div class="tweak-body">
     <div class="tweak-row"><span>Layout</span><div id="lyNav"></div></div>
     <div class="tweak-row"><span>Effect</span><div id="fx"></div></div>
+    <div class="tweak-row"><span>Hint</span><div id="hintNav"></div></div>
   </div>
 </div>
 
@@ -357,7 +368,7 @@ const product = [
    title:'Extended Base: Notion-Style Views for Obsidian Bases',
    desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
    links:[['code',GH+'extended-base']]},
-  {slug:'class-agent', img:'images/ClassAgent-dashboard.png', venue:'Team lead · Course project · Spring 2026',
+  {slug:'class-agent', img:'images/ClassAgent-works.png', venue:'Team lead · Course project · Spring 2026',
    title:'Class Agent: A Professor-Led AI Tutor',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
 ];
@@ -420,16 +431,43 @@ FX.attention = { label: 'Attention', mount() {
       return `<path d="M${s.x},${s.y} Q${(s.x+e.x)/2},${Math.min(s.y,e.y)-lift} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8+a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25+a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2+a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3+a*.6).toFixed(2)}"/>`; }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
   };
   const clean = t => t.replace(/[.,]/g, '');
+  const keysOf = i => Object.entries(ATT[i] || {}).sort((a, b) => b[1] - a[1]);
+  const h1el = hero.querySelector('h1'), hb = () => hero.getBoundingClientRect();
+  const mode = window.HINT || 'peek';
+  let hovered = false;
+  /* 1. tooltip under the hovered word */
   const tipFor = i => {
-    const w = Object.entries(ATT[i] || {}).sort((a, b) => b[1] - a[1]);
-    tip.innerHTML = `<b>${clean(TOK[i][0])}</b> attends to ` + w.map(([k, a]) => `<span style="--a:${a}">${clean(TOK[k][0])}</span>`).join('');
-    const hb = hero.getBoundingClientRect(), r = toks[i].getBoundingClientRect();
-    tip.style.left = Math.max(0, Math.min(r.left - hb.left, hero.clientWidth - tip.offsetWidth)) + 'px';
-    tip.style.top = (r.bottom - hb.top + 6) + 'px';
+    tip.className = 'att-tip';
+    tip.innerHTML = `<b>${clean(TOK[i][0])}</b> attends to ` + keysOf(i).map(([k, a]) => `<span style="--a:${a}">${clean(TOK[k][0])}</span>`).join('');
+    const r = toks[i].getBoundingClientRect();
+    tip.style.left = Math.max(0, Math.min(r.left - hb().left, hero.clientWidth - tip.offsetWidth)) + 'px';
+    tip.style.top = (r.bottom - hb().top + 6) + 'px';
     tip.classList.add('on');
   };
-  toks.forEach((el,i) => { el.addEventListener('pointerenter', () => { touched = true; show(i); tipFor(i); }); el.addEventListener('click', () => { touched = true; show(i); tipFor(i); }); });
-  hero.querySelector('h1').addEventListener('pointerleave', () => tip.classList.remove('on'));
+  /* 2. a small label that follows the cursor */
+  const cursorFor = (i, e) => {
+    tip.className = 'att-cur on';
+    tip.innerHTML = `${clean(TOK[i][0])} → ${keysOf(i).slice(0, 2).map(([k]) => clean(TOK[k][0])).join(', ')}`;
+    if (e) { tip.style.left = (e.clientX - hb().left + 14) + 'px'; tip.style.top = (e.clientY - hb().top + 16) + 'px'; }
+  };
+  /* 3. a quiet caption above the sentence, like a figure label */
+  if (mode === 'caption') { const c = document.createElement('div'); c.className = 'att-cap'; c.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; hero.insertBefore(c, h1el); }
+  /* 4. a hint that peeks in after a few idle seconds, then never again once you hover */
+  if (mode === 'peek') {
+    tip.className = 'att-peek'; tip.innerHTML = '<span class="dot"></span>hover a word';
+    const place = () => { const last = toks[toks.length - 1].getBoundingClientRect(), x = last.right - hb().left + 16, w = tip.offsetWidth || 100;
+      if (x + w <= hero.clientWidth) { tip.style.left = x + 'px'; tip.style.top = (last.top - hb().top + last.height / 2 - 7) + 'px'; }
+      else { tip.style.left = (last.left - hb().left) + 'px'; tip.style.top = (last.bottom - hb().top + 4) + 'px'; } };
+    const t = setTimeout(() => { if (!hovered) { place(); tip.classList.add('on'); } }, 2500); onCleanup(() => clearTimeout(t));
+    listen(window, 'resize', () => tip.classList.contains('on') && place());
+  }
+  toks.forEach((el,i) => {
+    const go = e => { touched = true; hovered = true; show(i);
+      if (mode === 'tooltip') tipFor(i); else if (mode === 'cursor') cursorFor(i, e); else if (mode === 'peek') tip.classList.remove('on'); };
+    el.addEventListener('pointerenter', go); el.addEventListener('click', go);
+    el.addEventListener('pointermove', e => { if (mode === 'cursor') cursorFor(i, e); });
+  });
+  h1el.addEventListener('pointerleave', () => { if (mode === 'tooltip' || mode === 'cursor') tip.classList.remove('on'); });
   listen(window, 'resize', () => show(cur));
   show(12); if (document.fonts) document.fonts.ready.then(() => cur >= 0 && hero.contains(svg) && show(cur));
   const tour = [12,7,2,11,9]; let t = 0;
@@ -746,6 +784,16 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
 
 const qs = new URLSearchParams(location.search);
 layout(qs.get('layout') || 'sidebar');
+const HINTS = { peek:'Peek', tooltip:'Tooltip', cursor:'Cursor label', caption:'Caption', none:'None' };
+const hintNav = document.getElementById('hintNav');
+hintNav.innerHTML = Object.entries(HINTS).map(([k,v]) => `<button data-k="h-${k}" aria-pressed="false">${v}</button>`).join('');
+function hint(k) {
+  if (!HINTS[k]) k = 'peek'; window.HINT = k;
+  hintNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === 'h-' + k));
+  try { const u = new URL(location); u.searchParams.set('hint', k); history.replaceState(null, '', u); } catch (e) {}
+}
+hintNav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hint(b.dataset.k.slice(2)); use('attention'); });
+hint(qs.get('hint'));
 use(qs.get('fx') || 'attention');
 }
 </script>
