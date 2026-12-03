@@ -110,7 +110,7 @@ h1 .m{color:var(--mute)}
 /* lists */
 h2{margin:0 0 6px;font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#000}
 section{margin-bottom:48px}
-.item{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;padding:26px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item.click{position:relative}
 .item.click .title a{text-decoration:none;color:inherit}
@@ -119,18 +119,19 @@ section{margin-bottom:48px}
 .item.click:hover .thumb img{transform:scale(1.02)}
 .thumb img{transition:transform .3s}
 .links a{position:relative;z-index:1}
-.thumb{aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.thumb{aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:var(--soft);display:grid;place-items:center}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .ph{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--navy);text-transform:uppercase;padding:8px;text-align:center}
 .venue{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.title{transition:color .2s;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
+.title{transition:color .2s;font-size:21px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
 .desc{font-size:14px;color:var(--mute);margin:0 0 8px;line-height:1.55}
 .desc b{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
 .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);padding:4px 0}
 .links a:hover{color:var(--navy)}
 .links svg{width:12px;height:12px}
-@media(max-width:640px){.item{grid-template-columns:1fr;gap:12px}.thumb{max-width:360px}}
+@media(max-width:900px){.item{grid-template-columns:220px minmax(0,1fr);gap:22px}}
+@media(max-width:640px){.item{grid-template-columns:1fr;gap:12px}.thumb{max-width:420px}}
 
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 footer a{text-decoration:none}footer a:hover{color:var(--navy)}
@@ -164,7 +165,7 @@ body[data-layout=split] .intro{grid-template-columns:1fr}
 body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(min-width:1000px){
   body[data-layout=sidebar] header{display:none}
-  body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 32px}
+  body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
   body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;padding:36px 0 28px;overflow:auto}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
   body[data-layout=sidebar] .photo{--pw:260px}
@@ -339,10 +340,10 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
-  {img:'', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
+  {img:'images/p/thumb-priority-shift.jpg', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
    title:'Can LLMs Keep Up When a Person\u2019s Priorities Shift?',
    desc:'Personas hold competing values, such as honesty versus a white lie, whose order changes with the situation. LLMs predict each persona\u2019s choice when the priority does not shift, shifts explicitly, or shifts only by implication, and we compare those predictions with real human choices. <b>I design the scenarios and the implicit-shift condition.</b>', links:[]},
-  {slug:'stated-vs-revealed', img:'', venue:'Research · Nov 2026 · In progress',
+  {slug:'stated-vs-revealed', img:'images/p/thumb-stated-revealed.jpg', venue:'Research · Nov 2026 · In progress',
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
