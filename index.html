@@ -234,15 +234,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .att-try input:focus{border-color:var(--pink)}
 .att-try .back{border-color:var(--line);color:var(--mute)}
 
-/* preview panel (temporary, for choosing) */
-.tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
-.tweak-toggle{font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:4px 0 8px;cursor:pointer}
-.tweak.closed .tweak-body{display:none}.tweak.closed .tweak-toggle{padding-bottom:4px}
-.tweak-row{display:flex;align-items:center;gap:10px;padding:3px 0}
-.tweak-row>span{width:46px;flex:none;color:var(--mute)}
-.tweak-row>div{display:flex;flex-wrap:wrap;gap:4px}
-.tweak button[data-l],.tweak button[data-k]{font:500 12px/1 "Inter Tight",sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:999px;padding:7px 10px;cursor:pointer}
-.tweak button[aria-pressed=true]{background:var(--navy);color:#fff}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -322,13 +314,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   </footer>
 </main>
 </div>
-<div class="tweak" id="tweak" aria-label="Preview options">
-  <button class="tweak-toggle" id="tweakToggle" aria-expanded="true">Preview</button>
-  <div class="tweak-body">
-    <div class="tweak-row"><span>Layout</span><div id="lyNav"></div></div>
-    <div class="tweak-row"><span>Effect</span><div id="fx"></div></div>
-  </div>
-</div>
+
 
 <script>
 {
@@ -651,7 +637,7 @@ FX.polaroid = { label: 'Polaroid', mount() {
 }};
 
 /* switcher */
-const fxNav = document.getElementById('fx');
+const fxNav = document.createElement('div');
 const KEYS = Object.keys(FX);
 fxNav.innerHTML = ['attention'].map(k => `<button data-k="${k}" aria-pressed="false">${FX[k].label}</button>`).join('');
 function use(k) {
@@ -659,9 +645,8 @@ function use(k) {
   cleanup.forEach(f => f()); cleanup = [];
   fxNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   FX[k].mount();
-  try { const u = new URL(location); u.searchParams.set('fx', k); history.replaceState(null, '', u); } catch (e) {}
 }
-fxNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) use(b.dataset.k); });
+
 
 
 /* cube turn: the greeting face turns to the intro face and back, only at the very top; no page jump */
@@ -729,7 +714,7 @@ addEventListener('touchmove', cubeGo, {passive:false});
 
 /* layout options */
 const LAYOUTS = { sidebar:'Sidebar', cube:'Sidebar + cube turn' };
-const lyNav = document.getElementById('lyNav');
+const lyNav = document.createElement('div');
 lyNav.innerHTML = Object.entries(LAYOUTS).map(([k,v]) => `<button data-l="${k}" aria-pressed="false">${v}</button>`).join('');
 const slots = { sidebar: document.getElementById('sidePhoto'), cube: document.getElementById('sidePhoto'), split: document.getElementById('topPhoto'), compact: intro, stacked: intro };
 let curLayout = 'sidebar';
@@ -742,7 +727,6 @@ function layout(k) {
   placePhoto();
   lyNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === k));
   cubeArm();
-  try { const u = new URL(location); u.searchParams.set('layout', k); history.replaceState(null, '', u); } catch (e) {}
   requestAnimationFrame(() => dispatchEvent(new Event('resize')));
 }
 function placePhoto() {
@@ -752,9 +736,7 @@ function placePhoto() {
   else if (photo.parentNode !== slot) slot.appendChild(photo);
 }
 addEventListener('resize', placePhoto);
-lyNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) layout(b.dataset.l); });
-const tw = document.getElementById('tweak'), tt = document.getElementById('tweakToggle');
-tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt.setAttribute('aria-expanded', !c); });
+
 
 /* ---------- sidebar photo → floating dots ---------- */
 {
@@ -847,9 +829,9 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
 }
 
 const qs = new URLSearchParams(location.search);
-layout(qs.get('layout') || 'sidebar');
+layout('cube');
 
-use(qs.get('fx') || 'attention');
+use('attention');
 }
 </script>
 </body>
