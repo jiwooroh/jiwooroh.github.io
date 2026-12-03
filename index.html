@@ -1,1291 +1,321 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-audience="industry">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jiwoo Roh — Portfolio</title>
-<!-- Open Graph / Link Preview -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://lucytheboss.github.io/">
-<meta property="og:title" content="Jiwoo Roh — Behavioral UX & Data Science">
-<meta property="og:description" content="I analyze user behavior to find the gap between what algorithms optimize for and what users actually experience. HCI · Recommendation Systems · Applied ML.">
-<meta property="og:image" content="https://lucytheboss.github.io/images/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<!-- Twitter / X Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jiwoo Roh — Behavioral UX & Data Science">
-<meta name="twitter:description" content="I analyze user behavior to find the gap between what algorithms optimize for and what users actually experience.">
-<meta name="twitter:image" content="https://lucytheboss.github.io/images/og-image.jpg">
-<!-- General SEO -->
-<meta name="description" content="Portfolio of Jiwoo (Lucy) Roh — Behavioral UX Research and Data Science. HCI, Recommendation Systems, Interaction Log Analysis.">
-<meta name="author" content="Jiwoo Roh">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiwoo Roh</title>
+<meta name="description" content="Hi, I'm Jiwoo Roh. I use cognitive psychology to understand how AI behaves.">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;350;400;500;600&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* ── 4-COLOR PALETTE TOKENS ── */
-[data-theme="light"] {
-  --bg:         #FFFFFF;
-  --bg2:        #F4F4F5;
-  --surface:    #F4F4F5;
-  --ink:        #0A0A0A;
-  --ink2:       #0A0A0A;
-  --accent1:    #E11D48;
-  --tog-bg:     #F4F4F5;
-  --tog-fg:     #0A0A0A;
-}
-[data-theme="dark"] {
-  --bg:         #0A0A0A;
-  --bg2:        #18181B;
-  --surface:    #18181B;
-  --ink:        #FFFFFF;
-  --ink2:       #FFFFFF;
-  --accent1:    #f25b71;
-  --tog-bg:     #18181B;
-  --tog-fg:     #FFFFFF;
-}
-
-
-/* ── BASE ── */
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Pretendard', -apple-system, sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
-  transition: background 0.3s, color 0.3s;
-  overflow-x: hidden;
-}
-
-/* Typography Hierarchy */
-h1, h2, h3, .proj-title, .ux-title, .about-head, .contact-head {
-  font-family: 'Pretendard', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-/* mono ONLY for data points, metrics, tags, indices */
-.mono, .stat-n, .proj-idx, .ux-num, .c-label, .tech-tag, .m-v, .foot-copy, .sec-n {
-  font-family: 'DM Mono', 'Pretendard', monospace;
-}
-
-/* ── FLOATING CONTROLS ── */
-.float-controls {
-  position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 999;
-  display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;
-}
-.float-btn {
-  height: 38px; padding: 0 1.1rem; border-radius: 8px;
-  background: var(--tog-bg); color: var(--tog-fg);
-  border: none; cursor: pointer;
-  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.05em;
-  display: flex; align-items: center; gap: 6px;
-  transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-[data-theme="dark"] .float-btn { box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
-@media (hover: hover) {
-  .float-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
-  [data-theme="dark"] .float-btn:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.7); }
-}
-
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: 54px; padding: 0 2.5rem;
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg);
-  transition: background 0.3s;
-}
-.nav-logo {
-  font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
-  color: var(--ink); text-decoration: none;
-}
-.nav-logo span { color: var(--accent1); }
-.nav-links { display: flex; list-style: none; align-items: center; gap: 1rem; }
-.nav-links a {
-  color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;
-  padding: 0.4rem 0.8rem; border-radius: 4px;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  opacity: 0.8;
-  position: relative;
-}
-@media (hover: hover) {
-  .nav-links a:hover { opacity: 1; color: var(--accent1); }
-}
-
-.nav-links a::after {
-  content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px;
-  background: var(--accent1); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); transform: translateX(-50%);
-}
-@media (hover: hover) {
-  .nav-links a:hover::after { width: 60%; }
-}
-
-
-/* ── HERO ── */
-
-.hero { height: 100vh; max-height: 100vh; padding-top: 54px; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
-.hero-inner {
-  display: grid; grid-template-columns: 1fr 520px; overflow: hidden;
-}
-.hero-left {
-  padding: 2.5rem 3rem 2.5rem 2.5rem;
-  display: flex; flex-direction: column; justify-content: center;
-  overflow: hidden;
-}
-.hero-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ink); margin-bottom: 1rem;
-  display: flex; align-items: center; gap: 10px;
-}
-.hero-eyebrow::before { content:''; width: 18px; height: 2px; background: var(--accent1); flex-shrink: 0; }
-
-.hero-name {
-  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-  font-weight: 900; letter-spacing: -0.03em; line-height: 1.1;
-  color: var(--ink); margin-bottom: 0.4rem;
-}
-.hero-aka {
-  font-size: 13px; font-weight: 400; color: var(--ink); margin-bottom: 1.25rem; opacity: 0.7;
-}
-
-.hero-desc {
-  font-size: 13px; font-weight: 400; color: var(--ink);
-  max-width: 500px; line-height: 1.7; margin-bottom: 1.5rem; opacity: 0.85;
-}
-.hero-desc strong { font-weight: 700; color: var(--ink); }
-
-.hero-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 0.4rem 0.9rem; text-decoration: none; font-size: 12px;
-  font-weight: 600; font-family: 'Pretendard', sans-serif;
-  cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); border-radius: 6px;
-  border: none;
-}
-.btn-primary { background: var(--accent1); color: #FFFFFF; } 
-@media (hover: hover) {
-  .btn-primary:hover { transform: scale(1.02); box-shadow: 0 4px 12px rgba(225,29,72,0.3); } 
-  .btn-ghost:hover { background: var(--accent1); color: #FFFFFF; transform: scale(1.02); }
-}
-
-.btn-ghost { background: var(--surface); color: var(--ink); }
-
-
-/* hero right */
-.hero-right {
-  padding: 0;
-  display: flex; flex-direction: column; gap: 0;
-  background: var(--surface);
-  min-height: 500px;
-}
-.img-main {
-  flex: 1; min-height: 380px;
-  position: relative; overflow: hidden; width: 100%;
-  background: var(--bg);
-}
-[data-theme="dark"] .img-main { background: var(--bg2); }
-.img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-.img-sm {
-  height: 150px;
-  position: relative; overflow: hidden; width: 100%;
-  background: var(--bg);
-}
-[data-theme="dark"] .img-sm { background: var(--bg2); }
-.ph-icon { display: flex; align-items: center; justify-content: center; }
-.ph-icon svg { width: 32px; height: 32px; stroke: var(--ink); opacity: 0.3; }
-.ph-label {
-  font-family: 'DM Mono', monospace; font-weight: 500;
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--ink); opacity: 0.6; position: relative; z-index: 1; text-align: center; padding: 0 0.5rem;
-}
-
-/* stat bar */
-.stat-l { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink); opacity: 0.6; letter-spacing: 0.05em; }
-
-/* ── KEY INSIGHTS SECTION (DASHBOARD STYLE) ── */
-.insights-dashboard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--surface);
-  border-top: 1px solid rgba(0,0,0,0.03);
-}
-[data-theme="dark"] .insights-dashboard { border-top: 1px solid rgba(255,255,255,0.03); }
-
-.insight-card {
-  padding: 4rem 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  border-right: 1px solid rgba(0,0,0,0.03);
-}
-[data-theme="dark"] .insight-card { border-right: 1px solid rgba(255,255,255,0.03); }
-.insight-card:last-child { border-right: none; }
-
-.insight-num {
-  font-size: 3.5rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--accent1);
-}
-.insight-label {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  line-height: 1.3;
-}
-.insight-detail {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--ink);
-  opacity: 0.7;
-}
-
-
-/* ── IDENTITY SECTION ── */
-.identity-sec {
-  background: var(--bg2);
-  padding: 10rem 2.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.identity-hook {
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  margin: 0 auto 3.5rem;
-  max-width: 950px;
-  color: var(--ink);
-  text-align: center;
-}
-.identity-hook span {
-  color: var(--accent1);
-}
-.identity-body {
-  max-width: 700px;
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--ink);
-  opacity: 0.85;
-  margin: 0 auto;
-  text-align: center;
-}
-
-
-/* ── SEC HEADER ── */
-.sec-head {
-  display: flex; align-items: center; gap: 1.25rem;
-  padding: 2rem 2.5rem 1rem;
-  background: var(--bg);
-}
-.sec-n { font-size: 12px; font-weight: 800; color: var(--accent1); letter-spacing: 0.1em; min-width: 24px; }
-.sec-t { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-
-/* ── INSIGHT ── */
-.insight-band {
-  display: flex; justify-content: center; align-items: center;
-  background: var(--accent1); color: #FFFFFF;
-}
-
-.insight-center { max-width: 950px; width: 100%; padding: 10rem 2.5rem; text-align: center; }
-.insight-eyebrow {
-  font-size: clamp(12px, 1.5vw, 14px); font-weight: 700; letter-spacing: 0.15em;
-  text-transform: uppercase; color: #FFFFFF; opacity: 0.9; margin-bottom: 2rem;
-}
-.insight-quote {
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800;
-  line-height: 1.2; letter-spacing: -0.03em;
-  color: #FFFFFF; margin-bottom: 2rem;
-}
-.insight-quote em { font-style: italic; color: #FFFFFF; opacity: 0.85; }
-.insight-body { font-size: clamp(15px, 2.5vw, 18px); font-weight: 500; color: #FFFFFF; line-height: 1.8; opacity: 0.95; max-width: 750px; margin: 0 auto; }
-
-
-.insight-right {
-  padding: 4rem 2.5rem; display: flex; flex-direction: column;
-  justify-content: center; gap: 3.5rem; background: var(--ink); color: var(--bg);
-}
-.data-big {
-  font-family: 'DM Mono', monospace;
-  font-size: 3.2rem; font-weight: 800; line-height: 1;
-  letter-spacing: -0.02em; margin-bottom: 0.5rem; color: var(--bg);
-}
-.data-big.a1 { color: var(--accent1); }
-.data-cap { font-size: 13px; font-weight: 400; color: var(--bg); line-height: 1.7; max-width: 280px; opacity: 0.8; }
-
-/* ── PROJECT CARDS ── */
-.projects-grid { 
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 0 2.5rem 4rem; background: var(--bg); 
-}
-.proj-card {
-  padding: 1.5rem; border-radius: 16px;
-  display: flex; flex-direction: column; background: var(--surface);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: pointer;
-}
-@media (hover: hover) {
-  .proj-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
-  [data-theme="dark"] .proj-card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
-  .proj-card:hover .proj-title { color: var(--accent1); }
-}
-
-
-
-.proj-idx { font-size: 11px; font-weight: 700; color: var(--ink); opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
-.proj-title {
-  font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
-  color: var(--ink); margin-bottom: 0.75rem; transition: color 0.15s;
-}
-.proj-oneliner { font-size: 14px; font-weight: 400; color: var(--ink); opacity: 0.85; line-height: 1.6; margin-bottom: 1.5rem; flex: 1; }
-.tech-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tech-tag {
-  font-size: 11px; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 4px;
-  background: var(--bg); color: var(--ink); letter-spacing: 0.04em;
-}
-.proj-open-hint {
-  margin-top: 1.5rem; font-size: 12px; font-weight: 700; color: var(--ink);
-  opacity: 0.6; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-@media (hover: hover) {
-  .proj-card:hover .proj-open-hint { color: var(--accent1); opacity: 1; }
-}
-
-
-
-/* ── MODAL ── */
-.modal {
-  display: none; position: fixed; inset: 0; z-index: 500;
-  align-items: center; justify-content: center; padding: 1rem;
-}
-.modal.open { display: flex; }
-.modal-backdrop {
-  position: absolute; inset: 0; background: var(--ink); opacity: 0.8;
-  animation: fade-in 0.2s ease;
-}
-.modal-box {
-  position: relative; background: var(--bg); z-index: 1;
-  max-width: 960px; width: 95%; max-height: 92vh; overflow-y: auto;
-  border-radius: 16px;
-  animation: slide-up 0.25s ease;
-  box-shadow: 0 24px 64px rgba(0,0,0,0.2);
-}
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slide-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-
-.modal-close {
-  position: absolute; top: 1.5rem; right: 1.5rem;
-  width: 36px; height: 36px; border-radius: 50%;
-  background: var(--surface); border: none;
-  color: var(--ink); cursor: pointer; font-size: 16px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.15s, color 0.15s; z-index: 2;
-}
-@media (hover: hover) {
-  .modal-close:hover { background: var(--accent1); color: #FFFFFF; }
-}
-
-
-.modal-img {
-  width: 100%; height: 400px; background: var(--surface);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  position: relative; overflow: hidden;
-}
-.modal-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-  background-color: #ffffff;
-  padding: 10px;
-  box-sizing: border-box;
-}
-.modal-body { padding: 3rem; }
-.modal-idx { font-size: 11px; font-weight: 700; color: var(--ink); opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; font-family: 'DM Mono', monospace; }
-.modal-title { font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); margin-bottom: 0.5rem; }
-.modal-type { font-size: 13px; font-weight: 700; color: var(--accent1); margin-bottom: 2rem; }
-.modal-desc { font-size: 15px; font-weight: 400; color: var(--ink); opacity: 0.9; line-height: 1.8; margin-bottom: 2.5rem; }
-.modal-desc strong { font-weight: 800; color: var(--ink); }
-
-.metrics-block {
-  background: var(--surface); border-radius: 12px;
-  padding: 1.5rem; margin-bottom: 2rem;
-}
-.m-row { display: flex; justify-content: space-between; font-size: 13px; padding: 0.5rem 0; border-bottom: 1px solid var(--bg); }
-.m-row:last-child { border-bottom: none; }
-.m-k { color: var(--ink); font-weight: 600; opacity: 0.8; }
-.m-v { font-size: 14px; color: var(--ink); font-weight: 700; font-family: 'DM Mono', monospace; }
-
-.modal-footer {
-  padding: 2rem 3rem; background: var(--surface);
-  display: flex; align-items: center; gap: 1rem;
-}
-.proj-link {
-  font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
-  transition: color 0.15s;
-}
-@media (hover: hover) {
-  .proj-link:hover { color: var(--accent1); }
-}
-
-
-/* ── UX GRID (4+2) ── */
-.ux-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-  padding: 0 2.5rem 3rem;
-  background: var(--bg);
-}
-.ux-card {
-  padding: 1rem; border-radius: 12px;
-  background: var(--surface); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;
-}
-@media (hover: hover) {
-  .ux-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
-  [data-theme="dark"] .ux-card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
-  .ux-card:hover .ux-title { color: var(--accent1); }
-  [data-theme="dark"] .ux-card:hover { box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
-}
-
-
-
-.ux-content { flex: 1; }
-.ux-num { font-size: 10px; font-weight: 700; color: var(--ink); opacity: 0.5; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
-.ux-title { font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.15rem; }
-.ux-sub { font-size: clamp(12px, 1.5vw, 14px); font-weight: 700; color: var(--accent1); margin-bottom: 0.4rem; }
-.ux-desc { font-size: clamp(12px, 1.5vw, 14px); font-weight: 400; color: var(--ink); opacity: 0.75; line-height: 1.6; margin-bottom: 0.5rem; }
-.ux-role { font-size: clamp(12px, 1.5vw, 13px); font-weight: 600; color: var(--ink); opacity: 0.6; margin-top: auto; }
-.ux-role a { color: var(--ink); font-weight: 700; text-decoration: none; transition: color 0.15s; }
-@media (hover: hover) {
-  .ux-role a:hover { color: var(--accent1); }
-}
-
-
-
-/* ── ABOUT ── */
-#about { display: flex; flex-direction: column; justify-content: center; padding-top: 1rem !important; padding-bottom: 1rem !important; }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 2.5rem 1rem; background: var(--bg); }
-
-.about-left { padding: 1.5rem; border-radius: 16px; background: var(--surface); }
-
-
-.about-head {
-  font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 900;
-  letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); margin-bottom: 2.5rem;
-}
-
-.about-head em { font-style: normal; color: var(--accent1); }
-.about-body { font-size: clamp(14px, 2vw, 16px); font-weight: 400; color: var(--ink); opacity: 0.85; line-height: 1.6; margin-bottom: 0.75rem; }
-
-.about-body strong { font-weight: 700; color: var(--ink); }
-
-
-.about-right { padding: 1.5rem; border-radius: 16px; background: var(--surface); }
-
-.skill-group { margin-bottom: 0.75rem; }
-
-.skill-group-label {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--ink); margin-bottom: 0.5rem; opacity: 0.7;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chip {
-  font-size: 12px; font-weight: 600; padding: 0.15rem 0.5rem;
-  background: var(--bg); color: var(--ink);
-  border-radius: 6px; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-@media (hover: hover) {
-  .chip:hover { background: var(--accent1); color: #FFFFFF; transform: translateY(-2px); }
-}
-
-
-
-/* ── CONTACT ── */
-.contact-sec {
-  display: grid; grid-template-columns: 1fr 1fr;
-  padding: 3rem 2.5rem; gap: 4rem;
-  background: var(--ink); color: var(--bg);
-}
-.contact-head {
-  font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900;
-  letter-spacing: -0.04em; line-height: 1; color: var(--bg);
-}
-.contact-head em { font-style: normal; color: var(--accent1); display: block; }
-.contact-right { display: flex; flex-direction: column; justify-content: center; }
-.c-item {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-[data-theme="dark"] .c-item { border-bottom: 1px solid rgba(0,0,0,0.2); }
-.c-label { font-size: 12px; font-weight: 700; color: var(--bg); opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'DM Mono', monospace; }
-.c-val { font-size: 16px; font-weight: 600; color: var(--bg); text-decoration: none; transition: color 0.15s; }
-@media (hover: hover) {
-  .c-val:hover { color: var(--accent1); }
-}
-
-
-/* ── FOOTER ── */
-footer {
-  padding: 3rem; display: flex; justify-content: space-between; align-items: center; background: var(--bg);
-}
-.foot-copy { font-size: 12px; font-weight: 600; color: var(--ink); opacity: 0.5; letter-spacing: 0.05em; font-family: 'DM Mono', monospace; }
-
-.proj-img {
-  height: 220px; position: relative; overflow: hidden; width: 100%;
-  background: var(--bg); border-radius: 8px; margin-bottom: 1rem;
-}
-.ux-img {
-  height: 120px; position: relative; overflow: hidden; width: 100%;
-  background: var(--bg); border-radius: 8px;
-}
-.about-photo {
-  height: 320px; position: relative; overflow: hidden; width: 100%;
-  background: var(--bg); border-radius: 12px; margin-bottom: 1rem;
-}
-
-.proj-img > *, .ux-img > *, .img-main > *, .about-photo > *, .img-sm > * {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-.proj-img img, .ux-img img, .img-main img, .about-photo img, .img-sm img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-}
-
-/* writing cards — no image placeholder, dot grid instead */
-.proj-card--writing {
-  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
-  background-size: 18px 18px;
-  background-color: var(--surface);
-  position: relative;
-}
-.proj-card--writing::before {
-  content: ''; position: absolute; inset: 0; border-radius: 16px;
-  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
-  background-size: 18px 18px; opacity: 0.06; pointer-events: none;
-}
-.proj-card--writing { background-image: none; }
-
-/* ── HERO BLURBS ── */
-.hero-blurbs {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  border-top: 1px solid rgba(0,0,0,0.06);
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-}
-[data-theme="dark"] .hero-blurbs {
-  border-top-color: rgba(255,255,255,0.06);
-  border-bottom-color: rgba(255,255,255,0.06);
-}
-.hero-blurb {
-  padding: 1.5rem 2rem;
-  border-right: 1px solid rgba(0,0,0,0.06);
-}
-[data-theme="dark"] .hero-blurb { border-right-color: rgba(255,255,255,0.06); }
-.hero-blurb:last-child { border-right: none; }
-.hero-blurb-icon { color: var(--accent1); margin-bottom: 0.5rem; line-height: 1; }
-.hero-blurb-icon svg { width: 22px; height: 22px; stroke: var(--accent1); fill: none; }
-.hero-blurb-stat {
-  font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 700;
-  color: var(--accent1); letter-spacing: -0.03em; margin-bottom: 0.4rem; line-height: 1;
-}
-.hero-blurb-title {
-  font-size: clamp(14px, 2vw, 16px); font-weight: 800; color: var(--ink);
-  margin-bottom: 0.4rem; line-height: 1.3;
-}
-.hero-blurb-body {
-  font-size: clamp(14px, 2vw, 15px); font-weight: 400; color: var(--ink);
-  opacity: 0.6; line-height: 1.6;
-}
-@media (max-width: 980px) {
-  .hero-blurbs { grid-template-columns: 1fr; }
-  .hero-blurb { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
-  .hero-blurb:last-child { border-bottom: none; }
-  [data-theme="dark"] .hero-blurb { border-bottom-color: rgba(255,255,255,0.06); }
-}
-
-/* ── FADE & SLIDE ── */
-.fade-up { opacity: 0; transform: translateY(60px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-.fade-up.vis { opacity: 1; transform: translateY(0); }
-
-/* ── SECTION SPACING ── */
-section {
-  padding-top: 2.7rem;
-  padding-bottom: 2.7rem;
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 980px) {
-  .hero-inner, .about-grid, .projects-grid { grid-template-columns: 1fr; }
-  .hero { height: auto; max-height: none; overflow: visible; }
-  .hero-left { padding: 4rem 2.5rem; }
-  .hero-right { display: none; }
-  .insight-left { padding: 2.5rem 2rem; }
-  .insights-dashboard { grid-template-columns: 1fr; }
-  .insight-card { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.03); padding: 2rem 2.5rem; }
-  [data-theme="dark"] .insight-card { border-bottom: 1px solid rgba(255,255,255,0.03); }
-  .ux-grid { grid-template-columns: 1fr 1fr; padding: 0 1.5rem 3rem; }
-  .ux-card { gap: 0.75rem; }
-  .ux-img { height: 120px; }
-  .contact-sec { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 2rem; }
-  nav { padding: 0 2rem; }
-}
-@media (max-width: 600px) {
-  .ux-grid, .projects-grid { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-  .modal { padding: 1rem; }
-  .modal-box { max-width: 100%; width: 100%; max-height: 95vh; }
-  .modal-img { height: 240px; }
-  .hero-blurbs { grid-template-columns: 1fr; }
-  .hero-blurb { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
-  .hero-blurb:last-child { border-bottom: none; }
-}
+/*
+VOICE   quiet academic homepage, one column, lots of air
+IDEA    a lab notebook page whose headline behaves like an attention map
+PICTURE the greeting itself, with attention arcs between words; pink marks the query word
+COLOUR  white ground, ink #111, muted grey-blue for secondary text, navy #1C398E accent
+TYPE    Inter Tight throughout, 26 / 20 / 16 / 11px
+*/
+:root{
+  --bg:#fff; --ink:#111; --body:#222; --mute:#7c87a3; --line:#e8eaf0; --soft:#f5f6f9;
+  --navy:#1C398E; --pink:#ff4fa3; --yellow:#ffd43b;
+  --w:1024px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--body);font:350 16px/1.65 "Inter Tight",system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+b,strong{font-weight:500;color:var(--ink)}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 25px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:48px}
+.brand{font-weight:400;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.burger{width:44px;height:44px;margin-right:-12px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+.burger:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+.menu{position:absolute;left:0;right:0;top:48px;background:#fff;border-bottom:1px solid var(--line);display:none}
+.menu.open{display:block}
+.menu ul{list-style:none;margin:0 auto;max-width:var(--w);padding:6px 25px 16px;display:grid;gap:2px}
+.menu a{display:block;padding:6px 0;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.menu a:hover{color:var(--navy)}
+.menu .sep{height:1px;background:var(--line);margin:6px 0}
+
+/* hero: attention greeting */
+.hero{position:relative;padding:clamp(56px,9vw,96px) 0 14px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+h1{position:relative;margin:0;font-weight:500;font-size:clamp(30px,5.2vw,50px);line-height:1.5;letter-spacing:-.03em;color:var(--ink);max-width:17em}
+.tok{position:relative;display:inline-block;padding:0 .08em;margin:0 -.02em;border-radius:.14em;cursor:default;transition:background-color .25s,color .25s}
+.tok.m{color:var(--mute)}
+.tok.q{color:var(--ink);box-shadow:inset 0 -.09em 0 var(--pink)}
+.tok.on{color:var(--ink)}
+.tok.hot{color:#fff}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--mute);margin:0 0 30px}
+.legend .bar{width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(28,57,142,.06),#1C398E)}
+.legend b{font-weight:500;color:var(--ink)}
+
+/* intro row */
+.intro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+.photo{width:200px;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--soft)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:20px}.photo{width:150px}}
+
+/* bio */
+.bio p{margin:0 0 18px}
+.bio a{font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.bio a:hover{color:var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tags span{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:4px 8px}
+
+/* news */
+.news{background:var(--soft);border-radius:8px;margin:8px 0 44px}
+.news summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 10px;cursor:pointer;font-size:14px}
+.news summary::-webkit-details-marker{display:none}
+.news .date{flex:none;width:72px;font-size:13px;color:var(--mute);white-space:nowrap}
+.news .chev{margin-left:auto;transition:transform .2s;flex:none}
+.news[open] .chev{transform:rotate(180deg)}
+.news ul{list-style:none;margin:0;padding:0 10px 10px}
+.news li{display:flex;gap:14px;padding:6px 0;font-size:14px}
+
+/* lists */
+h2{margin:0 0 6px;font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#000}
+section{margin-bottom:48px}
+.item{display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.thumb{aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--navy);text-transform:uppercase;padding:8px;text-align:center}
+.venue{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.title{font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
+.desc{font-size:14px;color:var(--mute);margin:0 0 8px;line-height:1.55}
+.desc b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);padding:4px 0}
+.links a:hover{color:var(--navy)}
+.links svg{width:12px;height:12px}
+@media(max-width:640px){.item{grid-template-columns:1fr;gap:12px}.thumb{max-width:360px}}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--navy)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Jiwoo Roh</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1h14M1 6h14M1 11h14"/></svg>
+    </button>
+  </div>
+  <nav class="menu" id="menu">
+    <ul>
+      <li><a href="#top">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#ml">ML &amp; Data</a></li>
+      <li><a href="#design">UX/UI</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing">CV</a></li>
+      <li class="sep" role="separator"></li>
+      <li><a href="https://github.com/jiwooroh">GitHub</a></li>
+      <li><a href="https://medium.com/@lucyroh529">Medium</a></li>
+      <li><a href="mailto:lucyroh529@gmail.com">Email</a></li>
+    </ul>
+  </nav>
+</header>
 
-<!-- FLOATING CONTROLS -->
-<div class="float-controls">
-  <button class="float-btn" id="theme-toggle">🌙 Dark</button>
-</div>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">Jiwoo<span>.</span>Roh</a>
-  <ul class="nav-links">
-    <li><a href="#data">Data</a></li>
-    <li><a href="#ux">UX</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-eyebrow">Applied Behavioral Science · HCI · Data Science</div>
-      <h1 class="hero-name"><strong>Jiwoo</strong> Roh</h1>
-      <p class="hero-aka">Psychology · English Literature · Technology-Art · Chung-Ang University · U.S. Permanent Resident</p>
-      <p class="hero-desc">
-        I analyze user behavior to understand why people hesitate, drop off, or fail to act in digital systems — using behavioral data and HCI-informed reasoning to find the gap between what algorithms optimize for and what users actually experience.
-      </p>
-
-
-      <div class="hero-links">
-        <a class="btn btn-primary" href="https://github.com/lucytheboss" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        <a class="btn btn-ghost" href="mailto:lucyroh529@gmail.com">Email</a>
-        <a class="btn btn-ghost" href="https://medium.com/@lucyroh529" target="_blank" rel="noopener noreferrer">Medium</a>
-        <a class="btn btn-ghost" href="https://velog.io/@lucytheboss/posts" target="_blank" rel="noopener noreferrer">Velog</a>
-      </div>
-    </div>
-
-
-    <div class="hero-right">
-      <div class="img-main"><img src="images/IMG_3400.jpeg" alt="Lucy Roh"></div>
-    </div>
+<main class="wrap" id="top">
+  <div class="hero" id="hero">
+    <svg id="arcs" aria-hidden="true"></svg>
+    <h1 id="att" aria-label="Hi, I'm Jiwoo 지우. I use cognitive psychology to understand how AI behaves."></h1>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span>hover a word: what it <b>attends to</b></span>
+    <span class="bar"></span>
+    <span>hand-tuned weights, not a real model</span>
   </div>
 
-  <!-- HERO BLURBS -->
-  <div class="hero-blurbs">
-    <div class="hero-blurb">
-      <div class="hero-blurb-icon">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="18" r="2" fill="var(--accent1)" stroke="none"/><circle cx="12" cy="11" r="2" fill="var(--accent1)" stroke="none"/><circle cx="19" cy="5" r="2" fill="var(--accent1)" stroke="none"/></svg>
-      </div>
-      <div class="hero-blurb-stat">R² = 0.003</div>
-      <div class="hero-blurb-title">Audio Features Don't Explain Popularity</div>
-      <p class="hero-blurb-body">Raw audio signals — tempo, energy, valence — have near-zero predictive power on Spotify. Artist reputation explains 35× more variance. The music isn't the message; the name behind it is.</p>
-    </div>
-    <div class="hero-blurb">
-      <div class="hero-blurb-icon">
-        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-4 7H8L4 4z" stroke="var(--accent1)"/><path d="M8 11v9h8v-9" stroke="var(--accent1)"/></svg>
-      </div>
-      <div class="hero-blurb-stat">0.07%</div>
-      <div class="hero-blurb-title">Accuracy Hides a Diversity Collapse</div>
-      <p class="hero-blurb-body">A matrix factorization model scored NDCG@10 of 0.95 on 25M ratings — and covered less than 0.1% of the catalog. The model was technically excellent and behaviorally broken.</p>
-    </div>
-    <div class="hero-blurb">
-      <div class="hero-blurb-icon">
-        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 12 15 21 10" stroke="var(--accent1)"/><polyline points="17 10 21 10 21 14" stroke="var(--accent1)"/></svg>
-      </div>
-      <div class="hero-blurb-stat">3.5×</div>
-      <div class="hero-blurb-title">Getting People In Is Not the Same as Keeping Them</div>
-      <p class="hero-blurb-body">Stamp-game users on the LUCAUS festival platform engaged 3.5× more than average — then left the moment the game ended. People drawn in by one hook need a reason to stay. Without a next action, even your most engaged users vanish.</p>
-    </div>
+  <div class="intro">
+  <div class="photo"><img src="images/profile.jpg" alt="Portrait of Jiwoo Roh" onerror="this.remove()"></div>
+  <div class="bio">
+    <p>I am an undergraduate at <a href="https://www.cau.ac.kr">Chung-Ang University</a>, triple-majoring in <b>Psychology</b>, <b>English Literature</b>, and <b>Technology Arts</b> (software convergence track). I am a research assistant at the <a href="https://hfpsych.snu.ac.kr">Human Factors Psychology Lab</a> at Seoul National University with <a href="https://hfpsych.snu.ac.kr/People.html">Prof. Sowon Hahn</a>, and I do research with <b>CUAI</b>, Chung-Ang's AI society.</p>
+    <p>I treat theories from cognitive psychology as <b>hypotheses about AI</b>. Memory, appraisal, and social cognition give me testable predictions about how language models should behave, and the places where they don't are what I study, especially <b>why the same model answers differently across languages</b> and what cultural features each language carries with it. Before research I was a <b>UX/UI designer</b>, so I keep asking where model behavior meets the people using it.</p>
+    <div class="tags"><span>Machine Psychology</span><span>Interpretability</span><span>Human–AI Interaction</span></div>
+    <p>Outside research, I build <b>Obsidian plugins</b> that people actually use, and write on <a href="https://medium.com/@lucyroh529">Medium</a> and <a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <a href="https://github.com/jiwooroh">@jiwooroh</a>!</p>
+  </div>
   </div>
 
-</div>
+  <details class="news">
+    <summary><span class="date">Dec 2026</span><span>Applying to MS programs this cycle. Say hi if you're reading this!</span>
+      <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5l5 5 5-5"/></svg></summary>
+    <ul>
+      <li><span class="date">Sep 2026</span><span>Joined the Human Factors Psychology Lab at SNU as a research assistant.</span></li>
+      <li><span class="date">Aug 2026</span><span>Presented <b>Fit Over Depth</b> at the CUAI Summer Conference.</span></li>
+    </ul>
+  </details>
 
-<!-- INSIGHT BAND -->
-<div class="insight-band fade-up">
-  <div class="insight-center">
-    <div class="insight-eyebrow">Core Research Thesis</div>
-    <div class="insight-quote">"When predictions fail — <em>why?</em>"</div>
-    <p class="insight-body">
-      Most recommendation systems optimize for accuracy. My work focuses on the outcomes that accuracy can't explain — surprise hits, hidden gems, and structural biases baked into data before any model sees it. Fame explains only a fraction of variance; the rest is where the interesting behavioral questions live.
-    </p>
-  </div>
-</div>
+  <section id="research" aria-labelledby="h-research">
+    <h2 id="h-research">Research</h2>
+    <div id="research-list"></div>
+  </section>
 
+  <section id="ml" aria-labelledby="h-ml">
+    <h2 id="h-ml">ML &amp; Data Projects</h2>
+    <div id="ml-list"></div>
+  </section>
 
+  <section id="design" aria-labelledby="h-design">
+    <h2 id="h-design">UX/UI Design</h2>
+    <div id="design-list"></div>
+  </section>
 
-<!-- DATA PROJECTS -->
-<section id="data">
-  <div class="sec-head">
-    <span class="sec-n">01</span>
-    <span class="sec-t">Data &amp; ML Projects</span>
-    <div class="sec-rule"></div>
-  </div>
-  <div class="projects-grid">
+  <section id="product" aria-labelledby="h-product">
+    <h2 id="h-product">Product</h2>
+    <div id="product-list"></div>
+  </section>
 
-    <div class="proj-card fade-up" data-modal="modal-p6">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-        <div class="proj-idx" style="margin-bottom: 0;">PROJECT_06 · NLP · LONG-CONTEXT LLM QA</div>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-      </div>
-      <h3 class="proj-title">Fit Over Depth</h3>
-      <p class="proj-oneliner">Tests three human memory-consolidation strategies for long-context LLM QA side by side and finds a purely extractive pipeline matches a strong RAG baseline's accuracy exactly — using fewer tokens on every genre, without rewriting a single sentence.</p>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">LLM Pipelines</span><span class="tech-tag">RAG</span><span class="tech-tag">Embeddings</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem;">
-        <div class="proj-open-hint">View details →</div>
-        <span style="font-family:'DM Mono',monospace; font-size:10px; color:var(--accent1); font-weight:600; letter-spacing:0.06em;">● CUAI CONFERENCE PAPER</span>
-      </div>
-    </div>
-
-    <div class="proj-card fade-up" data-modal="modal-p5">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-        <div class="proj-idx" style="margin-bottom: 0;">PROJECT_05 · NLP · HCI RESEARCH</div>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-      </div>
-      <h3 class="proj-title">Beyond Demographics</h3>
-      <p class="proj-oneliner">Psychographic clustering on 1M synthetic Korean personas — tracing how LLM-generated persona biases propagate into recommendation simulation, and whether values-based design reduces the gap.</p>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Sentence Transformers</span>
-        <span class="tech-tag">UMAP</span>
-        <span class="tech-tag">K-Means</span>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem;">
-        <div class="proj-open-hint">View details →</div>
-        <span style="font-family:'DM Mono',monospace; font-size:10px; color:var(--accent1); font-weight:600; letter-spacing:0.06em;">● ONGOING RESEARCH</span>
-      </div>
-    </div>
-
-    <div class="proj-card fade-up" data-modal="modal-p4">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-        <div class="proj-idx" style="margin-bottom: 0;">PROJECT_04 · AUDIO PREDICTION</div>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
-      </div>
-      <h3 class="proj-title">Sonic Analytics: Hit Predictor</h3>
-      <p class="proj-oneliner">Interactive pipeline on the Apple Music catalog showing how platform signals diverge from raw audio features.</p>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Matplotlib</span>
-      </div>
-      <div class="proj-open-hint">View details →</div>
-    </div>
-
-    <div class="proj-card fade-up" data-modal="modal-p3">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-        <div class="proj-idx" style="margin-bottom: 0;">PROJECT_03 · BEHAVIORAL UX</div>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-      </div>
-      <h3 class="proj-title">Festival Drop-off Analysis</h3>
-      <p class="proj-oneliner">Real user logs from LUCAUS 2025 reveal a "completion cliff" — engagement collapses the moment the stamp game ends.</p>
-      <div class="tech-wrap">
-        <span class="tech-tag">Jupyter</span><span class="tech-tag">Interaction Logs</span><span class="tech-tag">UX Research</span>
-      </div>
-      <div class="proj-open-hint">View details →</div>
-    </div>
-
-    <div class="proj-card fade-up" data-modal="modal-p2">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-        <div class="proj-idx" style="margin-bottom: 0;">PROJECT_02 · ML · RECOMMENDER</div>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-      </div>
-      <h3 class="proj-title">MovieLens Behavioral Recommender</h3>
-      <p class="proj-oneliner">Full matrix factorization system from scratch on 25M ratings, exposing the accuracy–diversity paradox.</p>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">NumPy</span><span class="tech-tag">Matrix Factorization</span>
-      </div>
-      <div class="proj-open-hint">View details →</div>
-    </div>
-
-    <div class="proj-card fade-up" data-modal="modal-p1">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-        <div class="proj-idx" style="margin-bottom: 0;">PROJECT_01 · DATA SCIENCE</div>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-      </div>
-      <h3 class="proj-title">What Drives Music Popularity?</h3>
-      <p class="proj-oneliner">Challenges the assumption that audio features drive popularity using residual-based diagnostics on 6,000+ tracks.</p>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">Spotify API</span>
-      </div>
-      <div class="proj-open-hint">View details →</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECT MODALS -->
-<div class="modal" id="modal-p6" role="dialog" aria-modal="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">✕</button>
-    <div class="modal-img"><img src="images/chart_p6.png" alt="Proposed final model vs. RAG — accuracy by genre and the accuracy/token efficiency frontier" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; background-color:#ffffff; padding:10px; box-sizing:border-box;" onerror="this.style.display='none'"></div>
-    <div class="modal-body">
-      <div class="modal-idx">PROJECT_06 · NLP · LONG-CONTEXT LLM QA · Aug 2026</div>
-      <h2 class="modal-title">Fit Over Depth</h2>
-      <div class="modal-type">Transfer-Appropriate Compression for Long-Context LLM QA</div>
-      <p class="modal-desc">
-        Human memory-consolidation strategies — rehearsal, the testing effect, reconstructive memory — are already borrowed piecemeal in LLM pipelines, but different studies borrow different frameworks in isolation and report inconsistent results. This project tests three side by side in one long-context QA pipeline and finds the inconsistency splits cleanly in two: <strong>whether a strategy rewrites content or preserves it</strong> decides if it works at all (every mechanism that regenerates text collapses toward near-duplicate output, independent of model scale), and <strong>whether its selection grain fits the document's structure</strong> decides which strategy wins, not a universal depth hierarchy.
-        <br><br>
-        The headline result: a purely extractive pipeline — verbatim sentence selection, a compression ratio that adapts to document length, and a small local-context repair applied only where a genre's comprehension depends on narrative continuity — <strong>matches a strong RAG baseline's accuracy exactly while using fewer tokens on every genre tested</strong>, and never rewrites a single sentence. The size of the repair's effect per genre isn't fit to the data after the fact — it's predicted in advance by a specific text-comprehension theory (bridging inference / event-indexing).
-      </p>
-
-      <div class="metrics-block">
-        <div class="m-row"><span class="m-k">Accuracy vs. RAG</span><span class="m-v">Exact parity — 254/579 correct, both</span></div>
-        <div class="m-row"><span class="m-k">Token savings</span><span class="m-v">14% fewer, every genre tested</span></div>
-        <div class="m-row"><span class="m-k">Elaborative rehearsal (baseline)</span><span class="m-v">Collapses — near-duplicate output</span></div>
-        <div class="m-row"><span class="m-k">Local-repair recovery</span><span class="m-v">100% narrative · 60% legal text</span></div>
-        <div class="m-row"><span class="m-k">Framework</span><span class="m-v">Transfer-Appropriate Processing (Morris et al., 1977)</span></div>
-        <div class="m-row"><span class="m-k">Status</span><span class="m-v">CUAI 9th Summer Conference · short paper (final)</span></div>
-      </div>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">LLM Pipelines</span>
-        <span class="tech-tag">RAG</span>
-        <span class="tech-tag">Sentence Transformers</span>
-        <span class="tech-tag">Embeddings</span>
-        <span class="tech-tag">Evaluation</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a class="proj-link" href="https://github.com/lucytheboss/fit-over-depth" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-p5" role="dialog" aria-modal="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">✕</button>
-    <div class="modal-img"><img src="images/chart_p5.png" alt="Psychographic clustering — UMAP projection, model selection, and demographic distribution" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; background-color:#ffffff; padding:10px; box-sizing:border-box;" onerror="this.style.display='none'"></div>
-    <div class="modal-body">
-      <div class="modal-idx">PROJECT_05 · NLP · PSYCHOGRAPHIC CLUSTERING · Apr 2026 – Present</div>
-      <h2 class="modal-title">Beyond Demographics</h2>
-      <div class="modal-type">Computational Social Science · Psychographic Segmentation · AI Fairness</div>
-      <p class="modal-desc">
-  Demographic labels — age, gender, region — are a proxy, not a person. Yet most AI user models are built on them. This project asks: when LLMs generate synthetic user personas, <strong>what biases do they encode — and do those biases survive into downstream recommendation outcomes?</strong>
-  <br><br>
-  Using NVIDIA's Nemotron-Personas-Korea dataset (1M synthetic Korean personas), we apply Korean NLP and unsupervised clustering across behavior and values layers. Both surface clusters that distribute near-uniformly across age and gender — <strong>demographic stereotyping in AI design is not just ethically questionable, it may be empirically wrong.</strong> A secondary finding sharpens the picture: LLM-generated Korean personas overrepresent social keywords by <strong>16.1×</strong> relative to autonomy signals.
-  <br><br>
-  The central experiment (NB04, in progress) runs these personas as LLM simulation users against MovieLens 25M, asking whether <strong>values-based persona design produces a smaller bias gap than demographic-based design</strong> in recommendation outcomes.
-  <br><br>
-  Currently in active development toward a paper submission. Methodology directly engages Amershi et al. (2019) HCI guidelines on bias mitigation, explainability, and behavioral learning.
-</p>
-      <div class="metrics-block">
-        <div class="m-row"><span class="m-k">Research question</span><span class="m-v">Can behavior + values replace demographics in AI user modeling?</span></div>
-        <div class="m-row"><span class="m-k">Dataset</span><span class="m-v">1M personas · 26 cols · Korean (NVIDIA HuggingFace)</span></div>
-        <div class="m-row"><span class="m-k">Best model</span><span class="m-v">ko-sroberta-multitask 768D + UMAP + K-Means</span></div>
-        <div class="m-row"><span class="m-k">Optimal K</span><span class="m-v">K=4 · Silhouette 0.60 · Davies-Bouldin 0.56</span></div>
-        <div class="m-row"><span class="m-k">Key finding</span><span class="m-v">Clusters distribute evenly across age &amp; gender</span></div>
-        <div class="m-row"><span class="m-k">HCI framework</span><span class="m-v">Amershi et al. (2019) G6 · G11 · G13</span></div>
-        <div class="m-row"><span class="m-k">Status</span><span class="m-v">Active research · Paper in preparation</span></div>
-      </div>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">kiwipiepy</span>
-        <span class="tech-tag">Sentence Transformers</span>
-        <span class="tech-tag">UMAP</span>
-        <span class="tech-tag">K-Means</span>
-        <span class="tech-tag">HDBSCAN</span>
-        <span class="tech-tag">HuggingFace</span>
-        <span class="tech-tag">Plotly</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a class="proj-link" href="https://github.com/lucytheboss/beyond-demographics-kr" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-p4" role="dialog" aria-modal="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">✕</button>
-    <div class="modal-img"><img src="images/chart_p4.png" alt="Audio features vs artist momentum signal" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; background-color:#ffffff; padding:10px; box-sizing:border-box;"></div>
-    <div class="modal-body">
-      <div class="modal-idx">PROJECT_04 · AUDIO · HIT PREDICTION</div>
-      <h2 class="modal-title">Sonic Analytics: Hit Predictor</h2>
-      <div class="modal-type">Artist Momentum vs. Audio Features</div>
-      <p class="modal-desc">
-        Explored how audio features and artist reputation interact to shape perceived popularity. Built an interactive pipeline on the Apple Music catalog, surfacing how <strong>platform-level signals diverge from raw audio</strong> and what that reveals about the effectiveness of discovery systems.
-      </p>
-
-      <div class="metrics-block">
-        <div class="m-row"><span class="m-k">Dataset</span><span class="m-v">Apple Music catalog</span></div>
-        <div class="m-row"><span class="m-k">Focus</span><span class="m-v">Audio vs. momentum</span></div>
-        <div class="m-row"><span class="m-k">Output</span><span class="m-v">Interactive pipeline</span></div>
-      </div>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">Streamlit</span>
-        <span class="tech-tag">Matplotlib</span><span class="tech-tag">Jupyter</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a class="proj-link" href="https://github.com/lucytheboss/Sonic-Analytics-Hit-Predictor" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-p3" role="dialog" aria-modal="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">✕</button>
-    <div class="modal-img"><img src="images/chart_p3.png" alt="Festival engagement lifecycle — completion cliff" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; background-color:#ffffff; padding:10px; box-sizing:border-box;"></div>
-    <div class="modal-body">
-      <div class="modal-idx">PROJECT_03 · BEHAVIORAL ANALYTICS · UX</div>
-      <h2 class="modal-title">Festival Drop-off Analysis</h2>
-      <div class="modal-type">Behavioral Log Analysis · LUCAUS 2025</div>
-      <p class="modal-desc">
-        Analyzed real user logs from the university festival platform. Participants showed <strong>3.5× higher engagement</strong> through gamification but hit a "completion cliff" immediately after. Identified structural flaws where the interface treated completion as an endpoint rather than a transition point.
-      </p>
-
-      <div class="metrics-block">
-        <div class="m-row"><span class="m-k">Stamp vs. general users</span><span class="m-v">3.5× engagement</span></div>
-        <div class="m-row"><span class="m-k">Finding</span><span class="m-v">Completion = drop-off</span></div>
-        <div class="m-row"><span class="m-k">Root cause</span><span class="m-v">No reward phase</span></div>
-      </div>
-      <div class="tech-wrap">
-        <span class="tech-tag">Jupyter</span><span class="tech-tag">Interaction Logs</span>
-        <span class="tech-tag">Behavioral Analysis</span><span class="tech-tag">UX Research</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a class="proj-link" href="https://github.com/lucytheboss/festival-behavioral-analytics" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-p2" role="dialog" aria-modal="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">✕</button>
-    <div class="modal-img"><img src="images/chart_p2.png" alt="User dominance and head-tail exposure bias" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; background-color:#ffffff; padding:10px; box-sizing:border-box;"></div>
-    <div class="modal-body">
-      <div class="modal-idx">PROJECT_02 · ML · RECOMMENDER SYSTEMS</div>
-      <h2 class="modal-title">MovieLens Behavioral Recommender</h2>
-      <div class="modal-type">Popularity Bias Diagnosis &amp; Matrix Factorization</div>
-      <p class="modal-desc">
-        Built a <strong>full matrix factorization system from scratch</strong> (NumPy only) on 25M ratings. Exposed the accuracy–diversity paradox: while NDCG@10 hit 0.9502, catalog coverage collapsed to 0.07%, revealing how collaborative filtering can inadvertently narrow user taste.
-      </p>
-
-      <div class="metrics-block">
-        <div class="m-row"><span class="m-k">Dataset</span><span class="m-v">25M · 162K · 59K</span></div>
-        <div class="m-row"><span class="m-k">Val RMSE</span><span class="m-v">0.9062</span></div>
-        <div class="m-row"><span class="m-k">NDCG@10</span><span class="m-v">0.9502</span></div>
-        <div class="m-row"><span class="m-k">Long-tail exposure</span><span class="m-v">0.598</span></div>
-        <div class="m-row"><span class="m-k">Catalog coverage</span><span class="m-v">0.07%</span></div>
-      </div>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">NumPy</span>
-        <span class="tech-tag">SGD</span><span class="tech-tag">Matrix Factorization</span>
-        <span class="tech-tag">A/B Testing</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a class="proj-link" href="https://github.com/lucytheboss/movielens-behavioral-recommender" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modal-p1" role="dialog" aria-modal="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-box">
-    <button class="modal-close" aria-label="Close">✕</button>
-    <div class="modal-img"><img src="images/chart_p1.png" alt="R² comparison — audio features vs artist reputation" style="width:100%; height:100%; object-fit:contain; object-position:center; display:block; background-color:#ffffff; padding:10px; box-sizing:border-box;"></div>
-    <div class="modal-body">
-      <div class="modal-idx">PROJECT_01 · DATA SCIENCE · SPOTIFY API</div>
-      <h2 class="modal-title">What Drives Music Popularity?</h2>
-      <div class="modal-type">Applied Study: Exposure Bias in Algorithmic Curation</div>
-      <p class="modal-desc">
-        Analyzed <strong>6,000+ tracks</strong> to challenge the assumption that audio features drive popularity. Residual-based diagnostics reveal artist reputation vastly outperforms audio signal — exposing genre-level over/under-exposure that impacts both artist discovery and platform fairness.
-      </p>
-
-      <div class="metrics-block">
-        <div class="m-row"><span class="m-k">Audio features alone</span><span class="m-v">R² = 0.003</span></div>
-        <div class="m-row"><span class="m-k">Artist reputation</span><span class="m-v">R² = 0.104</span></div>
-        <div class="m-row"><span class="m-k">Artist + momentum</span><span class="m-v">R² = 0.198</span></div>
-        <div class="m-row"><span class="m-k">Unexplained outcomes</span><span class="m-v">~20%</span></div>
-      </div>
-      <div class="tech-wrap">
-        <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span>
-        <span class="tech-tag">scikit-learn</span><span class="tech-tag">Seaborn</span>
-        <span class="tech-tag">Spotify API</span><span class="tech-tag">Tableau</span>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a class="proj-link" href="https://github.com/lucytheboss/what-drives-music-popularity" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-    </div>
-  </div>
-</div>
-
-<!-- UX SECTION -->
-<section id="ux">
-  <div class="sec-head">
-    <span class="sec-n">02</span>
-    <span class="sec-t">HCI &amp; Interaction Research</span>
-    <div class="sec-rule"></div>
-  </div>
-  <div class="ux-grid">
-
-    <div class="ux-card fade-up">
-      <div class="ux-img"><img src="images/LUCAUS.png" alt="LUCAUS festival platform"></div>
-      <div class="ux-content">
-        <div class="ux-num">UX_01 · 2025</div>
-        <div class="ux-title">LUCAUS 2025</div>
-        <div class="ux-sub">University Festival Platform · Behavioral Log Study</div>
-
-        <p class="ux-desc">Designed the Chung-Ang festival platform: food truck log, map, and stamp game. Post-launch behavioral analysis surfaced key drop-off insights.</p>
-        <div class="tech-wrap"><span class="tech-tag">UI Design</span><span class="tech-tag">Accessibility</span><span class="tech-tag">Log Analysis</span></div>
-        <div class="ux-role">Design + Analysis · Spring 2025</div>
-      </div>
-    </div>
-
-    <div class="ux-card fade-up">
-      <div class="ux-img"><img src="images/ClosetSwap.png" alt="Closet Swap 니옷내옷 UI"></div>
-      <div class="ux-content">
-        <div class="ux-num">UX_02 · 2024</div>
-        <div class="ux-title">Closet Swap(니옷내옷)</div>
-        <div class="ux-sub">P2P Fashion Exchange · Value Exchange Systems</div>
-
-        <p class="ux-desc">YONO philosophy applied to fashion. Taste-based matching via mutual likes. AI recommendations via wardrobe and SNS post analysis.</p>
-        <div class="tech-wrap"><span class="tech-tag">Figma</span><span class="tech-tag">Branding</span><span class="tech-tag">AI Prompt UX</span></div>
-        <div class="ux-role">Branding 80% · Design 100% · Feb 2024–Feb 2025</div>
-      </div>
-    </div>
-
-    <div class="ux-card fade-up">
-      <div class="ux-img"><img src="images/Danim.png" alt="Danim 다님 app UI"></div>
-      <div class="ux-content">
-        <div class="ux-num">UX_03 · 2023–2024</div>
-        <div class="ux-title">Danim(다님)</div>
-        <div class="ux-sub">AI Travel Curation · Conversational UI Elicitation</div>
-
-        <p class="ux-desc">Travel curation for hidden destinations. Hyper-personalization via taste analysis and conversational UI simplification.</p>
-        <div class="tech-wrap"><span class="tech-tag">Figma</span><span class="tech-tag">Mobile UI</span><span class="tech-tag">Branding</span></div>
-        <div class="ux-role">Design 80% · Dec 2023–Feb 2024</div>
-      </div>
-    </div>
-
-    <div class="ux-card fade-up">
-      <div class="ux-img"><img src="images/VEBE.png" alt="VEBE app UI"></div>
-      <div class="ux-content">
-        <div class="ux-num">UX_04 · 2023</div>
-        <div class="ux-title">VEBE</div>
-        <div class="ux-sub">Vegan Cosmetics for Expats · Cross-Cultural Accessibility</div>
-
-        <p class="ux-desc">Bilingual vegan cosmetics discovery for foreign residents in Korea. Full style system with accessible cross-cultural UX patterns.</p>
-        <div class="tech-wrap"><span class="tech-tag">Figma</span><span class="tech-tag">Mobile UX</span></div>
-        <div class="ux-role">Design 100% · Jul–Aug 2023</div>
-      </div>
-    </div>
-
-
-  </div>
-</section>
-
-<!-- WRITING -->
-<section id="writing">
-  <div class="sec-head">
-    <span class="sec-n">03</span>
-    <span class="sec-t">Writing</span>
-    <div class="sec-rule"></div>
-  </div>
-  <div class="projects-grid">
-    <a href="https://medium.com/@lucyroh529" target="_blank" rel="noopener noreferrer" class="proj-card proj-card--writing fade-up" style="text-decoration: none;">
-      <div class="proj-idx">Medium</div>
-      <div class="proj-title">Tech & Data Analytics</div>
-      <div class="proj-oneliner">Research Writing · Public Knowledge</div>
-      <div class="tech-wrap"><span class="tech-tag">Medium</span></div>
-    </a>
-    <a href="https://velog.io/@lucytheboss/posts" target="_blank" rel="noopener noreferrer" class="proj-card proj-card--writing fade-up" style="text-decoration: none;">
-      <div class="proj-idx">Velog</div>
-      <div class="proj-title">Dev Logs & Projects</div>
-      <div class="proj-oneliner">Technical write-ups, development logs, and project retrospectives.</div>
-      <div class="tech-wrap"><span class="tech-tag">Velog</span></div>
-    </a>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="sec-head">
-    <span class="sec-n">04</span>
-    <span class="sec-t">About</span>
-    <div class="sec-rule"></div>
-  </div>
-  <div class="about-grid">
-    <div class="about-left fade-up">
-      <h2 class="about-head">Operating at the intersection of <em>Behavior, Data, and People.</em></h2>
-      <div class="unified-about">
-        <p class="about-body">I’m not interested in technology for its own sake. I’m fascinated by how humans perceive, trust, and change their behavior when interacting with algorithms — and by moments when systems fail people quietly, without any metric noticing.</p>
-        <p class="about-body">My triple major in <strong>Psychology, English Literature, and Technology-Art</strong> isn't a detour. It's the reason I can read both a residual plot and the human story behind it. I study systems that fail users without failing metrics — and want to build ones that don’t.</p>
-        <p class="about-body">I’m drawn to UX Research, Behavioral Data Science, and Human-AI Interaction roles where explaining why users behave the way they do matters more than maximizing model accuracy. I’m currently preparing MS applications with music recommendation systems as my core research portfolio.</p>
-      </div>
-      <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
-        <a class="btn btn-primary" href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="padding: 0.55rem 1.1rem; font-size: 13px;">Download Resume →</a>
-      </div>
-    </div>
-
-    <div class="about-right fade-up">
-      <div class="about-photo"><img src="images/IMG_3401.jpg" alt="Lucy Roh"></div>
-      
-      <div class="skill-group" style="margin-top: 2rem;">
-        <div class="skill-group-label">Core Expertise</div>
-        <div class="chips">
-          <span class="chip">Behavioral Analysis</span><span class="chip">Interaction Logs</span>
-          <span class="chip">HCI</span><span class="chip">User Research</span><span class="chip">A/B Testing</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Analysis &amp; Modeling</div>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">SQL</span>
-          <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Visualization &amp; Tools</div>
-        <div class="chips">
-          <span class="chip">Tableau</span><span class="chip">Streamlit</span>
-          <span class="chip">Matplotlib</span><span class="chip">Jupyter</span><span class="chip">Seaborn</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Research &amp; Prototyping</div>
-        <div class="chips">
-          <span class="chip">Figma</span><span class="chip">Procreate</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Background</div>
-        <div class="chips">
-          <span class="chip">Psychology</span><span class="chip">Tech Art (CS + Arts)</span>
-          <span class="chip">English Literature</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-sec">
-    <div class="fade-up">
-      <div class="contact-head">Let's<em>talk.</em></div>
-    </div>
-    <div class="contact-right fade-up">
-      <div class="c-item"><span class="c-label">Email</span><a class="c-val" href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a></div>
-      <div class="c-item"><span class="c-label">GitHub</span><a class="c-val" href="https://github.com/lucytheboss" target="_blank" rel="noopener noreferrer">github.com/lucytheboss</a></div>
-      <div class="c-item"><span class="c-label">Medium</span><a class="c-val" href="https://medium.com/@lucyroh529" target="_blank" rel="noopener noreferrer">medium.com/@lucyroh529</a></div>
-      <div class="c-item"><span class="c-label">Velog</span><a class="c-val" href="https://velog.io/@lucytheboss/posts" target="_blank" rel="noopener noreferrer">velog.io/@lucytheboss</a></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="foot-copy">© 2026 Jiwoo (Lucy) Roh · Seoul, KR</span>
-  <span class="foot-copy">Behavioral UX · Data Science · 2022–2026</span>
-</footer>
-
+  <footer>
+    <span>© 2026 Jiwoo (Lucy) Roh · Seoul</span>
+    <span><a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a> · <a href="https://github.com/jiwooroh">GitHub</a> · <a href="https://medium.com/@lucyroh529">Medium</a> · <a href="https://velog.io/@lucytheboss/posts">Velog</a></span>
+  </footer>
+</main>
 
 <script>
-// ── ROBUST INITIAL SCROLL FIX ──
-if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
-// Force scroll to top immediately and on load
-window.scrollTo(0, 0);
-window.addEventListener('load', () => {
-  window.scrollTo(0, 0);
-  // Clear hash to prevent anchor jumping on refresh
-  if (window.location.hash) {
-    window.history.replaceState("", document.title, window.location.pathname + window.location.search);
-  }
-});
-// Aggressive backup for browsers that delay rendering
-setTimeout(() => { window.scrollTo(0, 0); }, 1);
-setTimeout(() => { window.scrollTo(0, 0); }, 50);
+{
+/* ---------- content: edit here ---------- */
+const GH = 'https://github.com/jiwooroh/';
+const research = [
+  {img:'images/chart_p6.png', venue:'CUAI Summer Conference 2026 · Short paper',
+   title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
+   desc:'Borrows human memory strategies to compress long documents for LLM QA. A purely extractive pipeline <b>ties a strong RAG baseline on accuracy with 14% fewer tokens</b>, across four genres.',
+   links:[['code',GH+'fit-over-depth']]},
+  {img:'images/chart_p5.png', venue:'Research · 2026',
+   title:'Beyond Demographics: Do LLM-Generated Personas Represent People?',
+   desc:'Psychographic clustering of 1M synthetic Korean personas, tracing how LLM persona biases carry into recommendation simulation.',
+   links:[['code',GH+'beyond-demographics-kr']]},
+];
+const ml = [
+  {img:'images/chart_p1.png', venue:'Data science · 2025–26',
+   title:'What Drives Music Popularity? Residual Analysis of Exposure Bias',
+   desc:'Audio features explain almost none of Spotify popularity (<b>R² = 0.003</b>); artist reputation explains 35× more.',
+   links:[['code',GH+'what-drives-music-popularity']]},
+  {img:'images/chart_p4.png', venue:'Audio prediction · 2026',
+   title:'Sonic Analytics: Hit Predictor',
+   desc:'A Streamlit app that extracts per-track audio features and shows how platform signals diverge from the sound itself.',
+   links:[['code',GH+'Sonic-Analytics-Hit-Predictor']]},
+  {img:'images/chart_p2.png', venue:'ML · Recommender',
+   title:'MovieLens Behavioral Recommender',
+   desc:'Matrix factorization from scratch on 25M ratings: NDCG@10 of 0.95, yet <b>0.07% catalog coverage</b>.',
+   links:[['code',GH+'movielens-behavioral-recommender']]},
+  {img:'images/chart_p3.png', venue:'Behavioral log analysis · 2025',
+   title:'Festival Drop-off Analysis',
+   desc:'Real LUCAUS 2025 logs: stamp-game users engaged <b>3.5× more</b>, then left the moment the game ended.',
+   links:[['code',GH+'festival-behavioral-analytics']]},
+];
+const design = [
+  {img:'images/LUCAUS.png', venue:'Design + Analysis · Spring 2025',
+   title:'LUCAUS 2025: Chung-Ang University Festival Platform',
+   desc:'Designed the food-truck log, map, and stamp game, then studied the post-launch behavior logs.', links:[]},
+  {img:'images/Danim.png', venue:'Design · Dec 2023 – Feb 2024',
+   title:'Danim (다님): AI Travel Curation',
+   desc:'Hidden-destination travel curation with taste analysis and a simplified conversational UI.', links:[]},
+  {img:'images/VEBE.png', venue:'Design · Jul – Aug 2023',
+   title:'VEBE: Vegan Cosmetics for Expats',
+   desc:'Bilingual vegan-cosmetics discovery for foreign residents in Korea, with a full style system.', links:[]},
+];
+const product = [
+  {img:'images/ClosetSwap.png', venue:'Designer &amp; co-PM · Launched 2024',
+   title:'Closet Swap (니옷내옷): Peer-to-Peer Clothing Exchange',
+   desc:'Self-picked price badges and AI-written listings make swapping simple; two people interested at the same tier are connected right away.', links:[]},
+  {img:'images/plugin-multi-ai.png', venue:'Obsidian plugin',
+   title:'Multi-AI Assistant',
+   desc:'A multi-provider AI assistant inside Obsidian.', links:[]},
+  {img:'images/plugin-toolbar.png', venue:'Obsidian plugin',
+   title:'Notion Selection Toolbar',
+   desc:'A Notion-style formatting toolbar that appears when you select text.', links:[]},
+  {img:'images/plugin-extended-base.png', venue:'Obsidian plugin · fork of GoodBases (MIT)',
+   title:'Extended Base',
+   desc:'Adds List and Board views, nested folder-aware groups, and column controls to GoodBases by Umberto Francesco Carolini.', links:[]},
+  {img:'images/plugin-comments.png', venue:'Obsidian plugin · fork of Document Comments (MIT)',
+   title:'Notion-style Comments',
+   desc:'Builds on Document Comments by Kyle McDonald so you can leave notes on what still needs fixing while you write.', links:[]},
+];
+/* ---------------------------------------- */
 
-const html = document.documentElement;
+const ICON = {
+  code:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>',
+  paper:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 1h4l3 3v7H3z M7 1v3h3"/></svg>',
+  web:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>'
+};
+const LABEL = {code:'Code', paper:'Paper', web:'Webpage'};
+const row = p => `<article class="item">
+  <div class="thumb"><img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${p.title.split(':')[0].replace(/'/g,'')}'}))"></div>
+  <div><div class="venue">${p.venue}</div><div class="title">${p.title}</div><p class="desc">${p.desc}</p>
+  ${p.links.length?`<div class="links">${p.links.map(([k,u])=>`<a href="${u}">${ICON[k]}${LABEL[k]}</a>`).join('')}</div>`:''}</div>
+</article>`;
+document.getElementById('research-list').innerHTML = research.map(row).join('');
+document.getElementById('ml-list').innerHTML = ml.map(row).join('');
+document.getElementById('design-list').innerHTML = design.map(row).join('');
+document.getElementById('product-list').innerHTML = product.map(row).join('');
 
+/* menu */
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
 
+/* ---------- attention greeting ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* [text, muted?] ; ids are the lowercased word */
+const TOK = [['Hi,',0],["I'm",0],['Jiwoo',0],['지우.',0],
+  ['I',1],['use',1],['cognitive',1],['psychology',1],['to',1],['understand',1],['how',1],['AI',1],['behaves.',1]];
+const ATT = { /* query -> {key: weight} */
+  0:{1:.45,2:.9}, 1:{2:.8,0:.35}, 2:{3:1,1:.5,4:.6}, 3:{2:1,4:.3},
+  4:{2:.8,5:.45,3:.35}, 5:{7:.7,6:.5,4:.5}, 6:{7:1,9:.4}, 7:{6:.9,11:.6,9:.5},
+  8:{9:.85,5:.3}, 9:{10:.7,12:.55,7:.5}, 10:{12:.8,11:.45}, 11:{12:.95,7:.6,9:.3},
+  12:{11:1,10:.6,7:.4,6:.3}
+};
+const h1 = document.getElementById('att'), svg = document.getElementById('arcs'), hero = document.getElementById('hero');
+h1.innerHTML = TOK.map(([t,m],i)=>`<span class="tok${m?' m':''}" data-i="${i}" aria-hidden="true">${t}</span>`).join(' ');
+const toks = [...h1.querySelectorAll('.tok')];
+let cur = -1;
 
-
-// ── THEME ──
-const themeBtn = document.getElementById('theme-toggle');
-const savedTheme = localStorage.getItem('theme') || 'light';
-html.setAttribute('data-theme', savedTheme);
-themeBtn.textContent = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
-
-themeBtn.addEventListener('click', () => {
-  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', next);
-  themeBtn.textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
-  localStorage.setItem('theme', next);
-});
-
-// ── MODAL ──
-function openModal(id) {
-  const modal = document.getElementById(id);
-  if (!modal) return;
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeModal(modal) {
-  modal.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-document.querySelectorAll('.proj-card[data-modal]').forEach(card => {
-  card.addEventListener('click', () => openModal(card.dataset.modal));
-});
-
-document.querySelectorAll('.modal').forEach(modal => {
-  modal.querySelector('.modal-backdrop').addEventListener('click', () => closeModal(modal));
-  modal.querySelector('.modal-close').addEventListener('click', () => closeModal(modal));
-});
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal);
-});
-
-// ── FADE IN ──
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), i * 60);
+function show(q) {
+  cur = q;
+  const w = ATT[q] || {}, hb = hero.getBoundingClientRect();
+  toks.forEach((el,i) => {
+    const a = w[i] || 0;
+    el.classList.toggle('q', i === q);
+    el.classList.toggle('on', a > 0);
+    el.classList.toggle('hot', a > .55);
+    el.style.backgroundColor = a ? `rgba(28,57,142,${(a*.9).toFixed(2)})` : '';
   });
-}, { threshold: 0.07 });
-document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  if (q < 0) { svg.innerHTML = ''; return; }
+  const box = el => { const r = el.getBoundingClientRect(); return {x:r.left - hb.left + r.width/2, y:r.top - hb.top + 4}; };
+  const s = box(toks[q]);
+  svg.innerHTML = Object.entries(w).map(([k,a]) => {
+    const e = box(toks[k]), lift = Math.min(70, 18 + Math.abs(e.x - s.x) * .18 + Math.abs(e.y - s.y) * .2);
+    const cx = (s.x + e.x) / 2, cy = Math.min(s.y, e.y) - lift;
+    return `<path d="M${s.x},${s.y} Q${cx},${cy} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8 + a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25 + a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2 + a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3 + a*.6).toFixed(2)}"/>`;
+  }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
+}
+
+let touched = false;
+toks.forEach((el,i) => {
+  el.addEventListener('pointerenter', () => { touched = true; show(i); });
+  el.addEventListener('click', () => { touched = true; show(i); });
+});
+h1.addEventListener('pointerleave', () => { show(12); });
+addEventListener('resize', () => { if (cur >= 0) show(cur); });
+
+/* idle: an "attention head" scanning the sentence until the visitor takes over */
+const tour = [12, 7, 2, 11, 9];
+let t = 0;
+show(12);
+document.fonts && document.fonts.ready.then(() => show(cur));
+if (!reduce) setInterval(() => { if (!touched) show(tour[++t % tour.length]); }, 2600);
+}
 </script>
 </body>
 </html>
