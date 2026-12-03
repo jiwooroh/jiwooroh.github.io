@@ -710,11 +710,13 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
   }
   function update() {
     const active = document.body.dataset.layout === 'sidebar' && innerWidth >= 1000 && host.contains(photo) && frameEl() && frameEl().querySelector('img');
-    const past = intro.getBoundingClientRect().bottom < 60;
-    armed = !!(active && past); cv.classList.toggle('on', armed || mix > .02);
-    const want = armed && !hover ? 1 : 0;
+    /* starts once the greeting has scrolled away, complete when the intro has passed */
+    const hb = document.getElementById('hero').getBoundingClientRect().bottom, ib = intro.getBoundingClientRect().bottom;
+    const prog = Math.max(0, Math.min(1, (80 - hb) / Math.max(1, ib - hb - 20)));
+    armed = !!(active && prog > 0); cv.classList.toggle('on', armed || mix > .02);
+    const want = armed && !hover ? prog : 0;
     if (want && (!P.length || frameEl().querySelector('img').src !== src)) { if (!build()) return; }
-    if (want !== target) { target = want; if (!running) { running = true; requestAnimationFrame(tick); } }
+    if (Math.abs(want - target) > .001) { target = want; if (!running) { running = true; requestAnimationFrame(tick); } }
   }
   cv.addEventListener('pointerenter', () => { hover = true; update(); });
   cv.addEventListener('pointerleave', () => { hover = false; update(); });
