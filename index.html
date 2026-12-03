@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .menu.open{display:block}
 .menu ul{list-style:none;margin:0 auto;max-width:var(--w);padding:6px 25px 16px;display:grid;gap:2px}
 .menu a{display:block;padding:6px 0;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
-.menu a:hover{color:var(--navy)}
+.menu a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .menu .sep{height:1px;background:var(--line);margin:6px 0}
 @media(max-width:700px){.fx{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 
@@ -123,6 +123,7 @@ section{margin-bottom:48px}
 .item.click .title a{text-decoration:none;color:inherit}
 .item.click .title a::after{content:"";position:absolute;inset:0}
 .item.click:hover .title{color:var(--navy)}
+.item.click:hover .title a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .item.click:hover .thumb img{transform:scale(1.02)}
 .thumb img{transition:transform .3s}
 .links a{position:relative;z-index:1}
@@ -137,13 +138,13 @@ section{margin-bottom:48px}
 .desc b{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
 .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);padding:4px 0}
-.links a:hover{color:var(--navy)}
+.links a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .links svg{width:12px;height:12px}
 @media(max-width:900px){.item{grid-template-columns:220px minmax(0,1fr);gap:22px}}
 @media(max-width:640px){.item{grid-template-columns:1fr;gap:12px}.thumb{max-width:420px}}
 
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-footer a{text-decoration:none}footer a:hover{color:var(--navy)}
+footer a{text-decoration:none}footer a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* ---------- layouts ---------- */
 .spacer{flex:1}
@@ -180,9 +181,9 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .photo{--pw:260px}
   body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:6px;margin-top:auto}
   body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0}
-  body[data-layout=sidebar] .side-nav a:hover{color:var(--navy)}
+  body[data-layout=sidebar] .side-nav a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] .side-links{font-size:13px;color:var(--mute)}
-  body[data-layout=sidebar] .side-links a{text-decoration:none}body[data-layout=sidebar] .side-links a:hover{color:var(--navy)}
+  body[data-layout=sidebar] .side-links a{text-decoration:none}body[data-layout=sidebar] .side-links a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] main.wrap{max-width:none;padding:0}
   body[data-layout=sidebar] .hero{padding:40px 0 10px;min-height:0}
   body[data-layout=sidebar] h1{font-size:clamp(28px,2.9vw,38px);max-width:21em}
