@@ -481,7 +481,7 @@ FX.attention = { label: 'Attention', mount() {
   };
   const setCap = () => {
     if (mine) { capTxt.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; capCtl.innerHTML = '<button type="button" class="try">Try yourself →</button>'; }
-    else { capTxt.innerHTML = 'Your sentence, mapped by a toy attention model in your browser (word similarity, distance, simple grammar cues). <em>Hover a word.</em>'; capCtl.innerHTML = ''; }
+    else { capTxt.innerHTML = 'Your sentence. <em>Hover a word.</em>'; capCtl.innerHTML = ''; }
   };
   const openTry = () => { mine = false; touched = true; form.hidden = false; setCap(); input.focus(); if (input.value.trim()) update(); };
   const backMine = () => { mine = true; touched = false; form.hidden = true; setCap(); render(MY_TOK, MY_ATT); };
