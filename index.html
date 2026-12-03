@@ -178,7 +178,7 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(min-width:1000px){
   body[data-layout=sidebar] header{display:none}
   body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
-  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;padding:36px 0 28px;overflow:auto}
+  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;padding:26px 0 28px;overflow:auto}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
   body[data-layout=sidebar] .photo{--pw:260px}
   body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:6px;margin-top:auto}
@@ -187,7 +187,7 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .side-links{font-size:13px;color:var(--mute)}
   body[data-layout=sidebar] .side-links a{text-decoration:none}body[data-layout=sidebar] .side-links a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] main.wrap{max-width:none;padding:0}
-  body[data-layout=sidebar] .hero{padding:40px 0 10px;min-height:0}
+  body[data-layout=sidebar] .hero{padding:30px 0 10px;min-height:0}
   body[data-layout=sidebar] h1{font-size:clamp(28px,2.9vw,38px);max-width:21em}
   body[data-layout=sidebar] .sphere-row canvas{width:120px;height:120px;margin-top:-6px}
 }
@@ -218,7 +218,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 /* sidebar photo dissolves into floating dots after the intro */
 .side-photo{position:relative}
 .dots{position:absolute;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s}
-.dots.on{pointer-events:auto;opacity:1;cursor:pointer}
+.dots.on{opacity:1}
 .side-photo.dissolved .frame{background-color:transparent}
 
 
@@ -865,9 +865,9 @@ addEventListener('resize', placePhoto);
     if (want && (!P.length || frameEl().querySelector('img').src !== src)) { if (!build()) return; }
     if (Math.abs(want - target) > .001) { target = want; if (!running) { running = true; requestAnimationFrame(tick); } }
   }
-  cv.addEventListener('pointerenter', () => { hover = true; update(); });
-  cv.addEventListener('pointerleave', () => { hover = false; update(); });
-  host.addEventListener('pointerleave', () => { if (hover) { hover = false; update(); } });
+  /* only the photo's own area reveals the photo: the canvas is wider than it, and brushing its margins made the chips blink */
+  host.addEventListener('pointerenter', () => { hover = true; update(); });
+  host.addEventListener('pointerleave', () => { hover = false; update(); });
   addEventListener('scroll', update, {passive: true});
   addEventListener('resize', () => { P = []; update(); });
   const prebuild = () => { const img = frameEl() && frameEl().querySelector('img'); if (!img) return;
