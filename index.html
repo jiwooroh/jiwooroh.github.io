@@ -34,6 +34,9 @@ TYPE    Inter Tight throughout
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-snap-type:y proximity}
+.lead,.intro,section>h2,.item{scroll-snap-align:start}
+body[data-layout=sidebar] .item{scroll-margin-top:24px}
 body{margin:0;background:var(--bg);color:var(--body);font:350 16px/1.65 "Inter Tight",system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 b,strong{font-weight:500;color:var(--ink)}
