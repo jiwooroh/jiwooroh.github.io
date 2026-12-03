@@ -67,9 +67,9 @@ h1 .m{color:var(--mute)}
 .seg button{font:500 12px/1 "Inter Tight",sans-serif;border:0;background:none;color:var(--mute);padding:6px 10px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .melt{display:block;width:100%;touch-action:pan-y}
-.sphere-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:24px;align-items:center}
-.sphere-row canvas{width:100%;aspect-ratio:1;display:block}
-@media(max-width:700px){.sphere-row{grid-template-columns:1fr}.sphere-row canvas{max-width:300px;margin:0 auto}}
+.sphere-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.sphere-row canvas{flex:none;width:170px;height:170px;margin-top:-18px;display:block}
+@media(max-width:700px){.sphere-row canvas{width:96px;height:96px;margin-top:-6px}}
 
 /* intro row */
 .intro{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
@@ -193,14 +193,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
 const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
-  {img:'images/chart_p6.png', venue:'CUAI Summer Conference 2026 · Short paper',
+  {img:'images/chart_p6.png', venue:'CUAI Summer Conference · Aug 2026',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
-   desc:'Borrows human memory strategies to compress long documents for LLM QA. A purely extractive pipeline <b>ties a strong RAG baseline on accuracy with 14% fewer tokens</b>, across four genres.',
+   desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the seams <b>tied RAG at 254/579 with 14% fewer tokens</b>.',
    links:[['code',GH+'fit-over-depth']]},
-  {img:'images/chart_p5.png', venue:'Research · 2026',
-   title:'Beyond Demographics: Do LLM-Generated Personas Represent People?',
-   desc:'Psychographic clustering of 1M synthetic Korean personas, tracing how LLM persona biases carry into recommendation simulation.',
-   links:[['code',GH+'beyond-demographics-kr']]},
+  {img:'images/chart_p5.png', venue:'Independent research · Summer 2026',
+   title:'Beyond Demographics: Do Personas Predict Taste?',
+   desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
+   links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean persona study']]},
+  {img:'', venue:'Research · Nov 2026 · In progress',
+   title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
+   desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
+   links:[['code',GH+'llm-personalization']]},
 ];
 const ml = [
   {img:'images/chart_p1.png', venue:'Data science · 2025–26',
@@ -214,39 +218,44 @@ const ml = [
   {img:'images/chart_p2.png', venue:'ML · Recommender',
    title:'MovieLens Behavioral Recommender',
    desc:'Matrix factorization from scratch on 25M ratings: NDCG@10 of 0.95, yet <b>0.07% catalog coverage</b>.',
-   links:[['code',GH+'movielens-behavioral-recommender']]},
+   links:[]},
   {img:'images/chart_p3.png', venue:'Behavioral log analysis · 2025',
    title:'Festival Drop-off Analysis',
-   desc:'Real LUCAUS 2025 logs: stamp-game users engaged <b>3.5× more</b>, then left the moment the game ended.',
+   desc:'Server logs from about 14k LUCAUS 2025 visitors: stamp-game users stayed <b>3.5× longer</b>, then left the moment the game ended.',
    links:[['code',GH+'festival-behavioral-analytics']]},
 ];
 const design = [
-  {img:'images/ClosetSwap.png', venue:'Designer &amp; co-PM · Launched 2024',
-   title:'Niot Naeot (니옷내옷): Peer-to-Peer Clothing Swap',
-   desc:'Self-picked price badges and AI-written listings make swapping simple; two people interested at the same tier are connected right away.', links:[]},
-  {img:'images/LUCAUS.png', venue:'Design + Analysis · Spring 2025',
-   title:'LUCAUS 2025: Chung-Ang University Festival Platform',
-   desc:'Designed the food-truck log, map, and stamp game, then studied the post-launch behavior logs.', links:[]},
-  {img:'images/Danim.png', venue:'Design · Dec 2023 – Feb 2024',
-   title:'Danim (다님): AI Travel Curation',
-   desc:'Hidden-destination travel curation with taste analysis and a simplified conversational UI.', links:[]},
+  {img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
+   title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
+   desc:'In a 300-person survey, 64% of owned clothes went unworn, and 45 interviews showed trust and price blocked swaps. <b>Seven price-tier badges replace haggling</b>, a mutual like connects two people right away, and an LLM writes the listing from a link or item name.', links:[]},
+  {img:'images/LUCAUS.png', venue:'Design + log analysis · Feb – May 2025',
+   title:'LUCAUS: Keeping the Momentum',
+   desc:'Designed the Chung-Ang festival site, five bottom-nav sections with one view per day. In the logs, <b>71% of stamp-game sessions ended on the Stamp page</b>, so I proposed a next-action modal right after the stamp step.',
+   links:[['code',GH+'festival-behavioral-analytics']]},
+  {img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
+   title:'Danim (다님): AI Travel Curation for Hidden Gems',
+   desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[]},
 ];
 const product = [
-  {img:'images/ClassAgent.png', venue:'Team lead · Ideation, design, clickable prototype',
-   title:'Class Agent: An AI Tutor for the Whole Class',
-   desc:'Guides students with questions instead of answers. Each question is classified onto the student’s own learning trail and a class dashboard for the professor.', links:[]},
-  {img:'images/plugin-multi-ai.png', venue:'Obsidian plugin',
-   title:'Multi-AI Assistant',
-   desc:'A multi-provider AI assistant inside Obsidian.', links:[]},
-  {img:'images/plugin-toolbar.png', venue:'Obsidian plugin',
-   title:'Notion Selection Toolbar',
-   desc:'A Notion-style formatting toolbar that appears when you select text.', links:[]},
-  {img:'images/plugin-extended-base.png', venue:'Obsidian plugin · fork of GoodBases (MIT)',
+  {img:'images/ClassAgent.png', venue:'Team lead · Course project · Spring 2026',
+   title:'Class Agent: A Professor-Led AI Tutor',
+   desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
+  {img:'images/plugin-extended-base.png', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
    title:'Extended Base',
-   desc:'Adds List and Board views, nested folder-aware groups, and column controls to GoodBases by Umberto Francesco Carolini.', links:[]},
-  {img:'images/plugin-comments.png', venue:'Obsidian plugin · fork of Document Comments (MIT)',
+   desc:'Adds List and Board views, nested folder-aware groups and column controls on top of GoodBases by Umberto Francesco Carolini. <b>3,131 downloads</b>, 17 releases, v1.6.0.',
+   links:[['code',GH+'extended-base']]},
+  {img:'images/plugin-toolbar.png', venue:'Obsidian plugin · Built from scratch',
+   title:'Notion Selection Toolbar',
+   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>705 downloads</b>, 17 releases.',
+   links:[['code',GH+'notion-selection-toolbar']]},
+  {img:'images/plugin-comments.png', venue:'Obsidian plugin · Fork of Document Comments (MIT)',
    title:'Notion-style Comments',
-   desc:'Builds on Document Comments by Kyle McDonald so you can leave notes on what still needs fixing while you write.', links:[]},
+   desc:'Margin comments stored inside the Markdown file. Building on Kyle McDonald’s plugin, my fork adds a formatting toolbar, highlight colors, an underline style and Suggesting mode. <b>516 downloads</b>.',
+   links:[['code',GH+'notion-document-comments']]},
+  {img:'images/plugin-multi-ai.png', venue:'Obsidian plugin · Built from scratch',
+   title:'Multi-AI Assistant',
+   desc:'A sidebar that grounds Chat, Quiz and Flashcards in your notes, PDFs and images, with six providers.',
+   links:[['code',GH+'multi-ai-assistant']]},
 ];
 /* ====================================================== */
 
@@ -257,9 +266,9 @@ const ICON = {
 };
 const LABEL = {code:'Code', paper:'Paper', web:'Webpage'};
 const row = p => `<article class="item">
-  <div class="thumb"><img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${p.title.split(':')[0].replace(/'/g,'')}'}))"></div>
+  <div class="thumb">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
   <div><div class="venue">${p.venue}</div><div class="title">${p.title}</div><p class="desc">${p.desc}</p>
-  ${p.links.length?`<div class="links">${p.links.map(([k,u])=>`<a href="${u}">${ICON[k]}${LABEL[k]}</a>`).join('')}</div>`:''}</div>
+  ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
 [['research-list',research],['ml-list',ml],['design-list',design],['product-list',product]]
   .forEach(([id,list]) => document.getElementById(id).innerHTML = list.map(row).join(''));
@@ -338,44 +347,54 @@ FX.codeswitch = { label: '한/EN', mount() {
   if (!reduce) every(4200, () => { if (!locked) go(lang === 'en' ? 'ko' : 'en'); });
 }};
 
-/* 3. melting text */
+/* 3. melting text: readable text until the cursor melts it */
 FX.melt = { label: 'Melt', mount() {
   hero.innerHTML = `<canvas class="melt" role="img" aria-label="${LEAD} ${REST}"></canvas>`;
-  note.innerHTML = `<span>move across the outline and it <b>drips</b></span>`;
+  note.innerHTML = `<span>move across the words and they <b>drip</b></span>`;
   plainPhoto();
   const cv = hero.querySelector('canvas');
-  let P = [], W = 0, H = 0, ctx, mouse = null;
+  let W = 0, H = 0, ctx, dpr = 1, text, tc, mask, mc, drops = [], mouse = null, last = null;
   const build = () => {
     const f = h1Font(); W = hero.clientWidth; const maxW = Math.min(W, f.max);
-    ctx = cv.getContext('2d'); ctx.font = f.font;
+    const m = document.createElement('canvas').getContext('2d'); m.font = f.font;
     const words = [...LEAD.split(' ').map(w => [w,0]), ...REST.split(' ').map(w => [w,1])];
-    const lines = [[]]; let x = 0; const sp = ctx.measureText(' ').width;
-    words.forEach(([w,m]) => { const ww = ctx.measureText(w).width; if (x + ww > maxW && x > 0) { lines.push([]); x = 0; } lines[lines.length-1].push([w,m,x]); x += ww + sp; });
-    H = Math.ceil(lines.length * f.lh + f.size * .3);
-    ctx = fitCanvas(cv, W, H);
-    const o = document.createElement('canvas'); o.width = W; o.height = H; const oc = o.getContext('2d', {willReadFrequently:true});
-    oc.font = f.font; oc.textBaseline = 'middle'; oc.lineWidth = 1.1;
-    lines.forEach((ln, li) => ln.forEach(([w,m,x]) => { oc.strokeStyle = m ? '#00f' : '#f00'; oc.strokeText(w, x, li * f.lh + f.lh/2); }));
-    const d = oc.getImageData(0, 0, W, H).data; P = [];
-    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const i = (y*W + x)*4; if (d[i+3] > 90) P.push({hx:x, hy:y, x, y, vy:0, s:0, a:1, m: d[i+2] > d[i] ? 1 : 0, t:0}); }
+    const lines = [[]]; let x = 0; const sp = m.measureText(' ').width;
+    words.forEach(([w,k]) => { const ww = m.measureText(w).width; if (x + ww > maxW && x > 0) { lines.push([]); x = 0; } lines[lines.length-1].push([w,k,x]); x += ww + sp; });
+    H = Math.ceil(lines.length * f.lh + 10);
+    ctx = fitCanvas(cv, W, H + 140); cv.style.marginBottom = '-140px';
+    dpr = Math.min(2, devicePixelRatio || 1);
+    text = document.createElement('canvas'); text.width = W*dpr; text.height = H*dpr; tc = text.getContext('2d', {willReadFrequently:true});
+    tc.scale(dpr, dpr); tc.font = f.font; tc.textBaseline = 'middle';
+    lines.forEach((ln, li) => ln.forEach(([w,k,x]) => { tc.fillStyle = k ? '#7c87a3' : '#111'; tc.fillText(w, x, li * f.lh + f.lh/2); }));
+    mask = document.createElement('canvas'); mask.width = text.width; mask.height = text.height; mc = mask.getContext('2d');
+    mc.fillStyle = '#000'; mc.fillRect(0, 0, mask.width, mask.height);
   };
   build(); if (document.fonts) document.fonts.ready.then(() => hero.contains(cv) && build());
   listen(window, 'resize', build);
+  const melt = (x, y) => {
+    const g = mc.createRadialGradient(x*dpr, y*dpr, 0, x*dpr, y*dpr, 18*dpr);
+    g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    mc.globalCompositeOperation = 'destination-out'; mc.fillStyle = g; mc.beginPath(); mc.arc(x*dpr, y*dpr, 18*dpr, 0, 7); mc.fill();
+    mc.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 6; i++) { const px = x + (Math.random() - .5) * 30, py = y + (Math.random() - .5) * 30;
+      if (py < 0 || py >= H || px < 0 || px >= W) continue;
+      const d = tc.getImageData(px*dpr|0, py*dpr|0, 1, 1).data; if (d[3] < 120) continue;
+      drops.push({x:px, y:py, vy:.3 + Math.random(), r:1 + Math.random()*1.6, c:`rgb(${d[0]},${d[1]},${d[2]})`, a:1}); }
+  };
   listen(cv, 'pointermove', e => { const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; });
-  listen(cv, 'pointerleave', () => { mouse = null; });
-  animate(now => {
-    ctx.clearRect(0, 0, W, H + 400);
-    for (const p of P) {
-      if (p.s === 0 && mouse) { const dx = p.hx - mouse.x, dy = p.hy - mouse.y; if (dx*dx + dy*dy < 500 && Math.random() < .5) { p.s = 1; p.vy = .4 + Math.random()*1.2; p.t = now; } }
-      if (p.s === 1) { p.vy += .22; p.y += p.vy; p.a = Math.max(0, 1 - (p.y - p.hy) / 180);
-        if (p.a <= 0) { p.s = 2; p.t = now + 1200 + Math.random()*2000; } }
-      if (p.s === 2 && now > p.t) { p.s = 3; p.y = p.hy; p.a = 0; }
-      if (p.s === 3) { p.a += .03; if (p.a >= 1) { p.a = 1; p.s = 0; } }
-      if (p.s === 2) continue;
-      ctx.globalAlpha = p.a;
-      if (p.s === 1) { ctx.fillStyle = '#3B5BC4'; const L = Math.min(9, 1.5 + p.vy*.9); ctx.beginPath(); ctx.ellipse(p.hx, p.y, 1.1, L, 0, 0, 7); ctx.fill(); }
-      else { ctx.fillStyle = p.m ? '#7c87a3' : '#111'; ctx.fillRect(p.hx - .75, p.y - .75, 1.5, 1.5); }
-    }
+  listen(cv, 'pointerleave', () => { mouse = null; last = null; });
+  animate(() => {
+    if (mouse && mouse.y < H) { if (last) { const n = Math.ceil(Math.hypot(mouse.x-last.x, mouse.y-last.y) / 8); for (let i = 1; i <= n; i++) melt(last.x + (mouse.x-last.x)*i/n, last.y + (mouse.y-last.y)*i/n); } else melt(mouse.x, mouse.y); last = {...mouse}; }
+    mc.fillStyle = 'rgba(0,0,0,.012)'; mc.fillRect(0, 0, mask.width, mask.height);   /* slowly heals */
+    ctx.clearRect(0, 0, W, H + 140);
+    tc.save(); tc.setTransform(1,0,0,1,0,0);
+    const tmp = melt.tmp || (melt.tmp = document.createElement('canvas')); tmp.width = text.width; tmp.height = text.height;
+    const t2 = tmp.getContext('2d'); t2.drawImage(text, 0, 0); t2.globalCompositeOperation = 'destination-in'; t2.drawImage(mask, 0, 0);
+    tc.restore();
+    ctx.drawImage(tmp, 0, 0, W, H);
+    drops = drops.filter(d => d.a > 0);
+    for (const d of drops) { d.vy += .18; d.y += d.vy; d.a -= .012; ctx.globalAlpha = Math.max(0, d.a); ctx.fillStyle = d.c;
+      ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r, d.r * (1 + Math.min(3, d.vy * .5)), 0, 0, 7); ctx.fill(); }
     ctx.globalAlpha = 1;
   });
 }};
@@ -383,7 +402,7 @@ FX.melt = { label: 'Melt', mount() {
 /* 4. dot sphere */
 FX.sphere = { label: 'Sphere', mount() {
   hero.innerHTML = `<div class="sphere-row">${staticH1()}<canvas aria-hidden="true"></canvas></div>`;
-  note.innerHTML = `<span>a breathing sphere of points; move over it</span>`;
+  note.innerHTML = '';
   plainPhoto();
   const cv = hero.querySelector('canvas'); let S = 300, ctx; const N = 720, pts = [];
   for (let i = 0; i < N; i++) { const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y*y), th = i * 2.39996; pts.push([Math.cos(th)*r, y, Math.sin(th)*r, Math.random() < .05]); }
