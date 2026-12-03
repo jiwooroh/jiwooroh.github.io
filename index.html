@@ -788,13 +788,13 @@ addEventListener('resize', placePhoto);
     });
     src = img.src; return true;
   }
-  const KW = ['Machine Psychology', 'Interpretability', 'Cognitive Science', 'Human–AI', 'LLM Behavior', 'Cross-lingual', 'UX Design', 'Psychology'].map((t, i, A) => {
+  const KW = ['Machine Psychology', 'Cognition', 'Interpretability', 'UX Design', 'Memory', 'Human–AI', 'Cognitive Science', 'Personalization', 'UI Design', 'LLM Behavior', 'Attention', 'Cross-lingual', 'Emotion', 'Psychology', 'Persona', 'Language'].map((t, i, A) => {
     const y = 1 - (i + .5) / A.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .6;
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
   function drawChip(w, x, y, depth, a) {
     /* front: a full chip. toward the left/right edges it shrinks faster, and at the back it is just a dot like the rest */
-    const k = 1 / (1 + Math.exp(-(depth - .5) * 9)), kk = Math.min(1, k * a);
+    const k = 1 / (1 + Math.exp(-(depth - .5) * 22)), kk = Math.min(1, k * a);
     ctx.font = '500 11px Inter, system-ui, sans-serif';
     const tw = w.tw || (w.tw = ctx.measureText(w.t).width);
     const big = .78 + .3 * depth, D = 3;                       /* D: diameter of an ordinary dot */
@@ -804,7 +804,7 @@ addEventListener('resize', placePhoto);
     ctx.fillStyle = '#111'; ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(x - W2 / 2, y - H2 / 2, W2, H2, H2 / 2); else ctx.rect(x - W2 / 2, y - H2 / 2, W2, H2);
     ctx.fill();
-    const ta = Math.max(0, Math.min(1, (kk - .55) / .3));      /* words fade in and out, never pop */
+    const ta = Math.max(0, Math.min(1, (kk - .6) / .2));      /* words fade in and out, never pop */
     if (ta > 0) {
       const sc = (H2 / 21); ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
       ctx.globalAlpha *= ta; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
