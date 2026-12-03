@@ -790,8 +790,9 @@ addEventListener('resize', placePhoto);
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
   function drawChip(w, x, y, depth, a) {
-    const d3 = depth * depth * (3 - 2 * depth);
-    const s = (.3 + 1.0 * d3) * a, fs = 11 * s;           /* front = large, back = small (depth 1 = front) */
+    /* gentle change across the front and the back, a sharp drop at the sphere's left and right edges (depth .5) */
+    const f = .18 * depth + .82 / (1 + Math.exp(-(depth - .5) * 16));
+    const s = (.12 + 1.0 * f) * a, fs = 11 * s;
     ctx.font = `500 ${Math.max(1, fs)}px Inter, system-ui, sans-serif`;
     const tw = ctx.measureText(w.t).width, h = Math.max(4, 21 * s), wd = Math.max(h, tw + 16 * s);
     const g = Math.min(1, a * 1.4);                           /* still a dot while it starts to grow */
