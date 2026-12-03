@@ -197,6 +197,13 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .tags span{display:inline-flex;align-items:center;gap:5px}
 .tags .ic{margin:0;color:var(--ink);width:13px;height:13px}
 
+
+/* sidebar photo dissolves into floating dots after the intro */
+.side-photo{position:relative}
+.dots{position:absolute;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.dots.on{pointer-events:auto;opacity:1;cursor:pointer}
+.photo .frame img{transition:opacity .5s}
+
 /* preview panel (temporary, for choosing) */
 .tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
 .tweak-toggle{font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:4px 0 8px;cursor:pointer}
@@ -560,9 +567,9 @@ FX.polaroid = { label: 'Polaroid', mount() {
 /* switcher */
 const fxNav = document.getElementById('fx');
 const KEYS = Object.keys(FX);
-fxNav.innerHTML = KEYS.map(k => `<button data-k="${k}" aria-pressed="false">${FX[k].label}</button>`).join('');
+fxNav.innerHTML = ['attention'].map(k => `<button data-k="${k}" aria-pressed="false">${FX[k].label}</button>`).join('');
 function use(k) {
-  if (!FX[k]) k = 'attention';
+  if (!FX[k] || k !== 'attention') k = 'attention';
   cleanup.forEach(f => f()); cleanup = [];
   fxNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   FX[k].mount();
@@ -616,7 +623,7 @@ addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, {passive
 addEventListener('touchmove', cubeGo, {passive:false});
 
 /* layout options */
-const LAYOUTS = { sidebar:'Sidebar', cube:'Sidebar + cube turn', split:'Photo + title', compact:'Compact', stacked:'Stacked' };
+const LAYOUTS = { sidebar:'Sidebar', cube:'Sidebar + cube turn' };
 const lyNav = document.getElementById('lyNav');
 lyNav.innerHTML = Object.entries(LAYOUTS).map(([k,v]) => `<button data-l="${k}" aria-pressed="false">${v}</button>`).join('');
 const slots = { sidebar: document.getElementById('sidePhoto'), cube: document.getElementById('sidePhoto'), split: document.getElementById('topPhoto'), compact: intro, stacked: intro };
@@ -643,6 +650,69 @@ addEventListener('resize', placePhoto);
 lyNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) layout(b.dataset.l); });
 const tw = document.getElementById('tweak'), tt = document.getElementById('tweakToggle');
 tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt.setAttribute('aria-expanded', !c); });
+
+/* ---------- sidebar photo → floating dots ---------- */
+{
+  const host = document.getElementById('sidePhoto');
+  const cv = document.createElement('canvas'); cv.className = 'dots'; cv.setAttribute('aria-hidden', 'true'); host.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let P = [], W = 0, H = 0, mix = 0, target = 0, hover = false, running = false, src = '', armed = false;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  function frameEl() { return host.querySelector('.frame'); }
+  function build() {
+    const fr = frameEl(), img = fr && fr.querySelector('img');
+    if (!img || !img.complete || !img.naturalWidth) return false;
+    W = fr.clientWidth; H = fr.clientHeight; if (!W || !H) return false;
+    cv.style.left = fr.offsetLeft + 'px'; cv.style.top = fr.offsetTop + 'px';
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const o = document.createElement('canvas'); o.width = W; o.height = H; const oc = o.getContext('2d');
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), sw = W / s, sh = H / s;
+    oc.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * .35, sw, sh, 0, 0, W, H);
+    let d; try { d = oc.getImageData(0, 0, W, H).data; } catch (e) { return false; }
+    P = []; const step = 5;
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+      const i = (y * W + x) * 4, r = d[i], g = d[i+1], b = d[i+2], l = (r + g + b) / 765;
+      if (l > .93) continue;                       /* skip the white backdrop */
+      P.push({hx: x, hy: y, fx: Math.random() * W, fy: Math.random() * H, ph: Math.random() * 6.28, sp: .3 + Math.random() * .7,
+              c: `rgb(${r},${g},${b})`, r: 1.1 + (1 - l) * 1.4, accent: Math.random() < .04});
+    }
+    src = img.src; return true;
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const T = t / 1000;
+    for (const p of P) {
+      const wx = p.fx + Math.sin(T * p.sp + p.ph) * 14, wy = p.fy + Math.cos(T * p.sp * .8 + p.ph) * 14;
+      const x = p.hx + (wx - p.hx) * mix, y = p.hy + (wy - p.hy) * mix;
+      ctx.globalAlpha = .35 + .65 * (1 - mix * .5);
+      ctx.fillStyle = mix > .5 && p.accent ? '#ff4fa3' : mix > .5 ? '#1C398E' : p.c;
+      ctx.beginPath(); ctx.arc(x, y, p.r * (1 - mix * .35), 0, 6.3); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function tick(t) {
+    mix += (target - mix) * (reduce ? 1 : .06);
+    const img = frameEl() && frameEl().querySelector('img');
+    if (img) img.style.opacity = Math.max(0, 1 - mix * 1.6);
+    cv.classList.toggle('on', armed || mix > .02);
+    draw(t);
+    if (Math.abs(target - mix) > .002 || target > 0) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, W, H); if (img) img.style.opacity = ''; }
+  }
+  function update() {
+    const active = document.body.dataset.layout === 'sidebar' && innerWidth >= 1000 && host.contains(photo) && frameEl() && frameEl().querySelector('img');
+    const past = intro.getBoundingClientRect().bottom < 60;
+    armed = !!(active && past); cv.classList.toggle('on', armed || mix > .02);
+    const want = armed && !hover ? 1 : 0;
+    if (want && (!P.length || frameEl().querySelector('img').src !== src)) { if (!build()) return; }
+    if (want !== target) { target = want; if (!running) { running = true; requestAnimationFrame(tick); } }
+  }
+  cv.addEventListener('pointerenter', () => { hover = true; update(); });
+  cv.addEventListener('pointerleave', () => { hover = false; update(); });
+  host.addEventListener('pointerleave', () => { if (hover) { hover = false; update(); } });
+  addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', () => { P = []; update(); });
+}
+
 const qs = new URLSearchParams(location.search);
 layout(qs.get('layout') || 'sidebar');
 use(qs.get('fx') || 'attention');
