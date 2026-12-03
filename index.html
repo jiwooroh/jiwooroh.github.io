@@ -790,8 +790,8 @@ addEventListener('resize', placePhoto);
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
   function drawChip(w, x, y, depth, a) {
-    const breathe = .62 + .5 * (.5 + .5 * Math.sin(w.T * 1.5 + w.ph));   /* each chip swells and shrinks on its own beat */
-    const s = (.4 + .75 * depth) * breathe * a, fs = 11 * s;           /* depth 1 = front */
+    const d3 = depth * depth * (3 - 2 * depth);
+    const s = (.3 + 1.0 * d3) * a, fs = 11 * s;           /* front = large, back = small (depth 1 = front) */
     ctx.font = `500 ${Math.max(1, fs)}px Inter, system-ui, sans-serif`;
     const tw = ctx.measureText(w.t).width, h = Math.max(4, 21 * s), wd = Math.max(h, tw + 16 * s);
     const g = Math.min(1, a * 1.4);                           /* still a dot while it starts to grow */
