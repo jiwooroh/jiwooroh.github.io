@@ -779,26 +779,39 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
     const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), sw = W / s, sh = H / s;
     oc.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * .35, sw, sh, 0, 0, W, H);
     let d; try { d = oc.getImageData(0, 0, W, H).data; } catch (e) { return false; }
-    P = []; const step = 5;
+    P = []; const step = 4;
     for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
       const i = (y * W + x) * 4, r = d[i], g = d[i+1], b = d[i+2], l = (r + g + b) / 765;
-      if (l > .93) continue;                       /* skip the white backdrop */
-      const gs = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;   /* soft, centre-heavy cloud */
-      P.push({hx: x + PADX, hy: y + PADY, fx: CW / 2 + gs() * CW * .55, fy: CH / 2 + gs() * CH * .6, ph: Math.random() * 6.28, sp: .3 + Math.random() * .7,
-              c: `rgb(${r},${g},${b})`, r: 1.1 + (1 - l) * 1.4, accent: Math.random() < .04});
+      if (l > .9) continue;                         /* skip the white backdrop */
+      const k = v => Math.round(255 * Math.pow(v / 255, 1.7));   /* push darks darker: more explicit light/shade */
+      const u = x / W - .5, v = y / H - .5;          /* the photo wraps the front of a sphere */
+      P.push({hx: x + PADX, hy: y + PADY, lon: u * Math.PI * .95, lat: v * Math.PI * .8,
+              c: `rgb(${k(r)},${k(g)},${k(b)})`, dark: 1 - l, r: .7 + Math.pow(1 - l, 1.3) * 2.6});
     }
     src = img.src; return true;
   }
+  let hoverRot = 0;
   function draw(t) {
     ctx.clearRect(0, 0, CW, CH);
-    const T = t / 1000;
+    const T = reduce ? 0 : t / 1000;
+    const rot = Math.sin(T * .45) * .75 + hoverRot, tilt = Math.sin(T * .3) * .12;
+    const R = (Math.min(CW, CH * .8) / 2 - 10) / 1.36, cx = CW / 2, cy = CH / 2 + 6, breathe = 1 + Math.sin(T * 1.3) * .025;
+    const ct = Math.cos(tilt), st = Math.sin(tilt);
+    const pts = [];
     for (const p of P) {
-      const wx = p.fx + Math.sin(T * p.sp + p.ph) * 14, wy = p.fy + Math.cos(T * p.sp * .8 + p.ph) * 14;
-      const x = p.hx + (wx - p.hx) * mix, y = p.hy + (wy - p.hy) * mix;
-      const ex = Math.min(x, CW - x) / 28, ey = Math.min(y, CH - y) / 40, edge = Math.max(0, Math.min(1, ex, ey));
-      ctx.globalAlpha = (.35 + .65 * (1 - mix * .5)) * (mix > .02 ? edge : 1);
-      ctx.fillStyle = p.c;   /* every dot keeps its own pixel colour from the photo */
-      ctx.beginPath(); ctx.arc(x, y, p.r * (1 - mix * .35), 0, 6.3); ctx.fill();
+      let X = Math.cos(p.lat) * Math.sin(p.lon + rot), Y = Math.sin(p.lat), Z = Math.cos(p.lat) * Math.cos(p.lon + rot);
+      const Y2 = Y * ct - Z * st, Z2 = Y * st + Z * ct;
+      const persp = 3.8 / (3.8 - Z2), sx = cx + X * R * persp * breathe, sy = cy + Y2 * R * persp * breathe;
+      const x = p.hx + (sx - p.hx) * mix, y = p.hy + (sy - p.hy) * mix;
+      const front = (Z2 + 1) / 2;                   /* 0 back … 1 front */
+      pts.push([Z2, x, y, p, front]);
+    }
+    if (mix > .02) pts.sort((a, b) => a[0] - b[0]);  /* back dots first */
+    for (const [, x, y, p, front] of pts) {
+      const depth = mix > .02 ? .25 + .75 * front : 1;
+      ctx.globalAlpha = Math.min(1, (.25 + .9 * p.dark) * (1 - mix) + (.15 + .95 * p.dark) * depth * mix);
+      ctx.fillStyle = p.c;                           /* each dot keeps its own pixel colour */
+      ctx.beginPath(); ctx.arc(x, y, p.r * (1 - mix * (1 - depth) * .6), 0, 6.3); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
