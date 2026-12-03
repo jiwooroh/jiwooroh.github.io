@@ -4,7 +4,7 @@
 <link rel="icon" href="../favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" href="../favicon-32.png?v=3" sizes="32x32"><link rel="icon" type="image/png" href="../favicon-512.png?v=3" sizes="512x512"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@350;400;500;600&display=swap" rel="stylesheet">
-<style>:root{--ink:#111;--body:#222;--mute:#7c87a3;--line:#e8eaf0;--soft:#f5f6f9;--navy:#1C398E;--pink:#ff4fa3}
+<style>:root{--ink:#111;--body:#2a2a2a;--mute:#7a7a7f;--line:#e8e8ea;--soft:#f5f5f6;--accent:#111;--accent-soft:#f5f5f6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--body);font:350 16px/1.7 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -16,11 +16,11 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop
 header .wrap{max-width:1024px;display:flex;align-items:center;gap:16px;height:52px}
 .brand{font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
 .back{margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none}
-.back:hover{color:var(--navy)}
+.back:hover{color:var(--accent)}
 .cv{font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:7px 10px}
 .cv:hover{background:var(--ink);color:#fff}
-a:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
-.kicker{margin-top:56px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.kicker{margin-top:56px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 h1{margin:8px 0 26px;font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
 h1 span{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.02em;margin-top:6px}
 .meta{margin:0 0 28px;border-top:1px solid var(--line)}
@@ -28,10 +28,10 @@ h1 span{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.02em;ma
 .mrow dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
 .mrow dd{margin:0}
 .mrow a{font-weight:500;color:var(--ink);text-underline-offset:3px}
-.mrow a:hover{color:var(--navy)}
+.mrow a:hover{color:var(--accent)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
-.stat{background:var(--soft);border-radius:8px;padding:14px 16px}
-.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--navy);line-height:1.2;white-space:nowrap}
+.stat{background:var(--accent-soft);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--accent);line-height:1.2;white-space:nowrap}
 .stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
 section{margin:0 0 44px}
 h2{font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
@@ -41,25 +41,36 @@ ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
 .rows{margin:0 0 16px}
 .rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
 .rows>div:last-child{border-bottom:1px solid var(--line)}
-.rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--navy);padding-top:2px}
+.rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--accent);padding-top:2px}
 .rows dd{margin:0}
 figure{margin:18px 0 22px}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 figure a{display:block}
 figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.5}
 .pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
-.pn a{text-decoration:none;color:var(--mute)}.pn a:hover{color:var(--navy)}
+.pn a{text-decoration:none;color:var(--mute)}.pn a:hover{color:var(--accent)}
 footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 footer a{text-decoration:none}
 @media(max-width:600px){.rows>div,.mrow{grid-template-columns:1fr;gap:2px}.kicker{margin-top:32px}}
-</style></head><body>
+
+section b,section strong{color:var(--accent);font-weight:500}
+section a{text-decoration-color:var(--accent)}
+.mrow a{text-decoration-color:var(--accent)}
+::selection{background:var(--accent-soft)}
+li::marker{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) var(--fw);gap:32px;align-items:start}
+.split figure{margin-top:4px}
+.pair{display:grid;gap:20px;align-items:start;margin:18px 0 22px}
+.pair figure{margin:0}
+@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}.split figure{max-width:var(--fw)}}
+:root{--accent:#1f4fd8;--accent-soft:#ebf0fc}</style></head><body>
 <header><div class="wrap"><a class="brand" href="../">Jiwoo Roh</a><a class="back" href="../#design">← All projects</a><a class="cv" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></div></header>
 <main class="wrap">
 <div class="kicker">UX/UI · Feb – May 2025 · Chung-Ang University Festival</div>
 <h1>LUCAUS<span>Keeping the Momentum</span></h1>
 <dl class="meta"><div class="mrow"><dt>Role</dt><dd>UX/UI designer and log analyst; team of 4 developers, 2 project managers, 1 designer (me)</dd></div><div class="mrow"><dt>Stack</dt><dd>Figma · Python (Pandas) · Jupyter Notebook</dd></div><div class="mrow"><dt>Links</dt><dd><a href="https://github.com/jiwooroh/festival-behavioral-analytics">Log analysis</a> · <a href="https://lucaus.co.kr">Live site</a></dd></div></dl>
 <div class="stats"><div class="stat"><b>3.5×</b><span>longer sessions for stamp users than other visitors (16.1 vs 4.6)</span></div><div class="stat"><b>≈71%</b><span>of stamp users’ sessions ended on the Stamp page</span></div><div class="stat"><b>4,639</b><span>stamp actions at the 15:00 peak, the busiest hour</span></div></div>
-<section><h2>Question</h2><p>After launch, the team found fewer users than predicted. I read the server logs to see why: the most engaged users, the Stamp Tour participants, mostly left from the Stamp page. <b>Could a design change keep them moving?</b></p><p>A five-day festival (May 19–23) used on phones by thousands of visitors at once; stamp completion was not logged.</p><figure><a href="../images/p/lu-work.jpg" target="_blank"><img src="../images/p/lu-work.jpg" alt="How the work unfolded: discover, design, log analysis, redesign." loading="lazy"></a><figcaption>How the work unfolded: discover, design, log analysis, redesign.</figcaption></figure></section><section><h2>01 · Where do the most engaged users leave?</h2><dl class="rows"><div><dt>Why</dt><dd>Launch traffic was below the team’s prediction, and I did not know where visitors dropped out.</dd></div><div><dt>Did</dt><dd>Read the server access logs (start page, end page, session length and hour of day) for about 14k users.</dd></div><div><dt>Result</dt><dd>Stamp users’ sessions ran 16.1 vs 4.6 for other visitors, about 3.5× longer. Stamp activity peaked at 15:00 (4,639 hits).</dd></div><div><dt>Issue</dt><dd><b>About 71% of stamp users’ sessions ended on the Stamp page: the UI may treat stamping as the end of the journey.</b></dd></div></dl><figure><a href="../images/p/lu-logs.jpg" target="_blank"><img src="../images/p/lu-logs.jpg" alt="Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025." loading="lazy"></a><figcaption>Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025.</figcaption></figure></section><section><h2>02 · Offer a next action after the stamp</h2><dl class="rows"><div><dt>Did</dt><dd>Added a modal after the stamp step that offers a next action, such as the food trucks, instead of ending on the Stamp page.</dd></div><div><dt>Why</dt><dd>About 71% of stamp users’ sessions ended on the Stamp page, and stamp activity peaked at 15:00, which fits a snack window (not tested).</dd></div><div><dt>Risk</dt><dd>Not yet tested. A prompt right after a reward can feel like an ad. I would A/B test it and track food-truck clicks.</dd></div></dl><figure><a href="../images/p/lu-modal.jpg" target="_blank"><img src="../images/p/lu-modal.jpg" alt="The Stamp Tour page, and the stamp-complete modal before (top) and after (bottom)." loading="lazy"></a><figcaption>The Stamp Tour page, and the stamp-complete modal before (top) and after (bottom).</figcaption></figure></section><section><h2>03 · Five bottom-nav sections, one view per festival day</h2><dl class="rows"><div><dt>Did</dt><dd>Organized schedules, booths and lineups into five bottom-nav sections, each viewable by festival day.</dd></div><div><dt>Why</dt><dd>Which booths run changes from day to day, so visitors needed to see what is open today and where to find it, fast.</dd></div><div><dt>Risk</dt><dd>With limited development resources, each day shows only that day’s booths; visitors could not see booths on other days.</dd></div></dl><figure><a href="../images/p/lu-screens.jpg" target="_blank"><img src="../images/p/lu-screens.jpg" alt="Stage: the day’s lineup by category. Street Fair: booths and one-tap overviews. Food Truck: menu, hours, location, reviews." loading="lazy"></a><figcaption>Stage: the day’s lineup by category. Street Fair: booths and one-tap overviews. Food Truck: menu, hours, location, reviews.</figcaption></figure></section><section><h2>Limitations</h2><ul><li>Stamp completion was not logged, so drop-off before finishing is not measured.</li><li>Stamp users chose to join, so 3.5× describes who they are, not an effect of stamping.</li><li>The 15:00 snack-window reading is a guess; this is a descriptive analysis of one festival.</li></ul></section><section><h2>Takeaway</h2><p>Logs show where users leave, not why. Next: log stamp completion, A/B test the prompt, interview users.</p></section>
+<section><h2>Question</h2><p>After launch, the team found fewer users than predicted. I read the server logs to see why: the most engaged users, the Stamp Tour participants, mostly left from the Stamp page. <b>Could a design change keep them moving?</b></p><p>A five-day festival (May 19–23) used on phones by thousands of visitors at once; stamp completion was not logged.</p><figure style="max-width:796px"><a href="../images/p/lu-work.jpg" target="_blank"><img src="../images/p/lu-work.jpg" alt="How the work unfolded: discover, design, log analysis, redesign." loading="lazy"></a><figcaption>How the work unfolded: discover, design, log analysis, redesign.</figcaption></figure></section><section><h2>01 · Where do the most engaged users leave?</h2><dl class="rows"><div><dt>Why</dt><dd>Launch traffic was below the team’s prediction, and I did not know where visitors dropped out.</dd></div><div><dt>Did</dt><dd>Read the server access logs (start page, end page, session length and hour of day) for about 14k users.</dd></div><div><dt>Result</dt><dd>Stamp users’ sessions ran 16.1 vs 4.6 for other visitors, about 3.5× longer. Stamp activity peaked at 15:00 (4,639 hits).</dd></div><div><dt>Issue</dt><dd><b>About 71% of stamp users’ sessions ended on the Stamp page: the UI may treat stamping as the end of the journey.</b></dd></div></dl><figure><a href="../images/p/lu-logs.jpg" target="_blank"><img src="../images/p/lu-logs.jpg" alt="Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025." loading="lazy"></a><figcaption>Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025.</figcaption></figure></section><section><h2>02 · Offer a next action after the stamp</h2><dl class="rows"><div><dt>Did</dt><dd>Added a modal after the stamp step that offers a next action, such as the food trucks, instead of ending on the Stamp page.</dd></div><div><dt>Why</dt><dd>About 71% of stamp users’ sessions ended on the Stamp page, and stamp activity peaked at 15:00, which fits a snack window (not tested).</dd></div><div><dt>Risk</dt><dd>Not yet tested. A prompt right after a reward can feel like an ad. I would A/B test it and track food-truck clicks.</dd></div></dl><figure style="max-width:374px"><a href="../images/p/lu-modal.jpg" target="_blank"><img src="../images/p/lu-modal.jpg" alt="The Stamp Tour page, and the stamp-complete modal before (top) and after (bottom)." loading="lazy"></a><figcaption>The Stamp Tour page, and the stamp-complete modal before (top) and after (bottom).</figcaption></figure></section><section><h2>03 · Five bottom-nav sections, one view per festival day</h2><dl class="rows"><div><dt>Did</dt><dd>Organized schedules, booths and lineups into five bottom-nav sections, each viewable by festival day.</dd></div><div><dt>Why</dt><dd>Which booths run changes from day to day, so visitors needed to see what is open today and where to find it, fast.</dd></div><div><dt>Risk</dt><dd>With limited development resources, each day shows only that day’s booths; visitors could not see booths on other days.</dd></div></dl><figure><a href="../images/p/lu-screens.jpg" target="_blank"><img src="../images/p/lu-screens.jpg" alt="Stage: the day’s lineup by category. Street Fair: booths and one-tap overviews. Food Truck: menu, hours, location, reviews." loading="lazy"></a><figcaption>Stage: the day’s lineup by category. Street Fair: booths and one-tap overviews. Food Truck: menu, hours, location, reviews.</figcaption></figure></section><section><h2>Limitations</h2><ul><li>Stamp completion was not logged, so drop-off before finishing is not measured.</li><li>Stamp users chose to join, so 3.5× describes who they are, not an effect of stamping.</li><li>The 15:00 snack-window reading is a guess; this is a descriptive analysis of one festival.</li></ul></section><section><h2>Takeaway</h2><p>Logs show where users leave, not why. Next: log stamp completion, A/B test the prompt, interview users.</p></section>
 <nav class="pn"><a href="beyond-demographics.html">← Beyond Demographics</a><a href="niot-naeot.html">니옷내옷 (Niot Naeot) →</a></nav>
 <footer>© 2026 Jiwoo (Lucy) Roh · <a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a></footer>
 </main></body></html>

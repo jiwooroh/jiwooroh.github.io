@@ -328,18 +328,18 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
-  {img:'images/p/thumb-coming-soon.jpg', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
+  {img:'images/p/thumb-soon-hfpsych.jpg', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
    title:'Can LLMs Keep Up When a Person\u2019s Priorities Shift?',
    desc:'Personas hold competing values, such as honesty versus a white lie, whose order changes with the situation. LLMs predict each persona\u2019s choice when the priority does not shift, shifts explicitly, or shifts only by implication, and we compare those predictions with real human choices. <b>I design the scenarios and the implicit-shift condition.</b>', links:[]},
-  {slug:'stated-vs-revealed', img:'images/p/thumb-coming-soon.jpg', venue:'Research · Nov 2026 · In progress',
+  {slug:'stated-vs-revealed', img:'images/p/thumb-soon-stated.jpg', venue:'Research · Nov 2026 · In progress',
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
-  {slug:'fit-over-depth', img:'images/chart_p6.png', venue:'CUAI Summer Conference · Aug 2026',
+  {slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth.jpg', venue:'CUAI Summer Conference · Aug 2026',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
    desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the seams <b>tied RAG at 254/579 with 14% fewer tokens</b>.',
    links:[['code',GH+'fit-over-depth']]},
-  {slug:'beyond-demographics', img:'images/chart_p5.png', venue:'Independent research · Summer 2026',
+  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics.jpg', venue:'Independent research · Summer 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean persona study']]},
@@ -354,7 +354,7 @@ const design = [
    desc:'In a 300-person survey, 64% of owned clothes went unworn, and 45 interviews showed trust and price blocked swaps. <b>Seven price-tier badges replace haggling</b>, a mutual like connects two people right away, and an LLM writes the listing from a link or item name.', links:[]},
   {slug:'danim', img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
    title:'Danim (다님): AI Travel Curation for Hidden Gems',
-   desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[]},
+   desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[['prototype','https://www.figma.com/proto/hV6FxqiifEG2X85qc1tJoG/DANIM?node-id=84-8061&starting-point-node-id=84%3A8061&scaling=contain&content-scaling=responsive&show-proto-sidebar=1&page-id=33%3A2']]},
 ];
 const product = [
   {slug:'class-agent', img:'images/p/thumb-class-agent.jpg?v=2', venue:'Team lead · Course project · Spring 2026',
@@ -378,9 +378,10 @@ const product = [
 const ICON = {
   code:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>',
   paper:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 1h4l3 3v7H3z M7 1v3h3"/></svg>',
-  web:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>'
+  web:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>',
+  prototype:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1" width="6" height="10" rx="1.2"/><path d="M5.2 9h1.6"/></svg>'
 };
-const LABEL = {code:'Code', paper:'Paper', web:'Webpage'};
+const LABEL = {code:'Code', paper:'Paper', web:'Webpage', prototype:'Prototype'};
 const row = p => `<article class="item${p.slug ? ' click' : ''}">
   <div class="thumb">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
   <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
