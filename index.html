@@ -795,6 +795,11 @@ addEventListener('resize', placePhoto);
     const y = 1 - (i + .5) / A.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .6;
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
+  /* key words get a twin on the exact opposite side of the sphere: shown twice as often, never both at once
+     (only the front cap opens a chip, and a point and its 180° twin can't both be in it) */
+  ['HCI', 'Human–AI', 'Cognitive Science'].forEach(t => {
+    const o = KW.find(k => k.t === t); KW.push({t, x: -o.x, y: o.y, z: -o.z, ph: o.ph + 3.1});
+  });
   function drawChip(w, x, y, depth, a) {
     /* front: a full chip. toward the left/right edges it shrinks faster, and at the back it is just a dot like the rest */
     /* a chip is either open (front) or a dot: past ~70% of the way to the edge it snaps closed in ~0.15 s, and opens just as fast */
