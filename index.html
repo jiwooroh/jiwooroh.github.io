@@ -829,6 +829,7 @@ addEventListener('resize', placePhoto);
 }
 
 const qs = new URLSearchParams(location.search);
+if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 layout('cube');
 
 use('attention');
