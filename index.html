@@ -789,7 +789,7 @@ addEventListener('resize', placePhoto);
     });
     src = img.src; return true;
   }
-  const KW = ['Machine Psychology', 'Cognition', 'Interpretability', 'UX/UI', 'Human–AI', 'Cognitive Science', 'Personalization', 'Design', 'LLM Behavior', 'Attention', 'Emotion', 'Psychology', 'Language', 'HCI', 'Perception', 'Decision Making', 'Social Cognition'].map((t, i, A) => {
+  const KW = ['Machine Psychology', 'Cognition', 'Interpretability', 'UX/UI', 'Human–AI', 'Cognitive Science', 'Personalization', 'Design', 'LLM Behavior', 'Attention', 'Emotion', 'Psychology', 'Language', 'HCI', 'Perception', 'Social Cognition'].map((t, i, A) => {
     const y = 1 - (i + .5) / A.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .6;
     return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
