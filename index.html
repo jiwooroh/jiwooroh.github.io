@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .menu.open{display:block}
 .menu ul{list-style:none;margin:0 auto;max-width:var(--w);padding:6px 25px 16px;display:grid;gap:2px}
 .menu a{display:block;padding:6px 0;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
-.menu a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.menu a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .menu .sep{height:1px;background:var(--line);margin:6px 0}
 @media(max-width:700px){.fx{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 
@@ -99,7 +99,7 @@ h1 .m{color:var(--mute)}
 /* bio */
 .bio p{margin:0 0 18px}
 .bio a{font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.bio a:hover{color:var(--navy)}
+.bio a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .logo{height:15px;width:auto;vertical-align:-2px;margin:0 4px 0 2px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .tags span{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:4px 8px}
@@ -122,7 +122,6 @@ section{margin-bottom:48px}
 .item.click{position:relative}
 .item.click .title a{text-decoration:none;color:inherit}
 .item.click .title a::after{content:"";position:absolute;inset:0}
-.item.click:hover .title{color:var(--navy)}
 .item.click:hover .title a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .item.click:hover .thumb img{transform:scale(1.02)}
 .thumb img{transition:transform .3s}
@@ -138,13 +137,13 @@ section{margin-bottom:48px}
 .desc b{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
 .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);padding:4px 0}
-.links a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.links a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .links svg{width:12px;height:12px}
 @media(max-width:900px){.item{grid-template-columns:220px minmax(0,1fr);gap:22px}}
 @media(max-width:640px){.item{grid-template-columns:1fr;gap:12px}.thumb{max-width:420px}}
 
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-footer a{text-decoration:none}footer a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* ---------- layouts ---------- */
 .spacer{flex:1}
@@ -181,9 +180,9 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .photo{--pw:260px}
   body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:6px;margin-top:auto}
   body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0}
-  body[data-layout=sidebar] .side-nav a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] .side-links{font-size:13px;color:var(--mute)}
-  body[data-layout=sidebar] .side-links a{text-decoration:none}body[data-layout=sidebar] .side-links a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  body[data-layout=sidebar] .side-links a{text-decoration:none}body[data-layout=sidebar] .side-links a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] main.wrap{max-width:none;padding:0}
   body[data-layout=sidebar] .hero{padding:40px 0 10px;min-height:0}
   body[data-layout=sidebar] h1{font-size:clamp(28px,2.9vw,38px);max-width:21em}
@@ -756,7 +755,7 @@ addEventListener('resize', placePhoto);
   const host = document.getElementById('sidePhoto');
   const cv = document.createElement('canvas'); cv.className = 'dots'; cv.setAttribute('aria-hidden', 'true'); host.appendChild(cv);
   const ctx = cv.getContext('2d');
-  const PADX = 20, PADY = 36; let CW = 0, CH = 0;
+  const PADX = 56, PADY = 40; let CW = 0, CH = 0;
   let P = [], W = 0, H = 0, mix = 0, target = 0, hover = false, running = false, src = '', armed = false;
   const dpr = Math.min(2, devicePixelRatio || 1);
   function frameEl() { return host.querySelector('.frame'); }
@@ -786,12 +785,29 @@ addEventListener('resize', placePhoto);
     });
     src = img.src; return true;
   }
+  const KW = ['Machine Psychology', 'Interpretability', 'Cognitive Science', 'Human–AI', 'LLM Behavior', 'Cross-lingual', 'UX Design', 'Psychology'].map((t, i, A) => {
+    const y = 1 - (i + .5) / A.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .6;
+    return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r};
+  });
+  function drawChip(w, x, y, depth, a) {
+    const s = (.5 + .58 * depth) * a, fs = 11 * s;           /* depth 1 = front */
+    ctx.font = `500 ${Math.max(1, fs)}px Inter, system-ui, sans-serif`;
+    const tw = ctx.measureText(w.t).width, h = Math.max(4, 21 * s), wd = Math.max(h, tw + 16 * s);
+    const g = Math.min(1, a * 1.4);                           /* still a dot while it starts to grow */
+    const W2 = 4 + (wd - 4) * g, H2 = 4 + (h - 4) * g;
+    x = Math.max(PADX + W2 / 2 + 1, Math.min(PADX + W - W2 / 2 - 1, x));   /* the sidebar clips at the photo's edges */
+    ctx.globalAlpha = (.28 + .72 * depth) * Math.min(1, a * 2);
+    ctx.fillStyle = '#111'; ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x - W2 / 2, y - H2 / 2, W2, H2, H2 / 2); else ctx.rect(x - W2 / 2, y - H2 / 2, W2, H2);
+    ctx.fill();
+    if (g > .85 && fs > 5) { ctx.globalAlpha *= (g - .85) / .15; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(w.t, x, y + .5); }
+  }
   let hoverRot = 0;
   function draw(t) {
     ctx.clearRect(0, 0, CW, CH);
     const T = reduce ? 0 : t / 1000;
     const ry = T * .25, rx = .35, cy_ = Math.cos(ry), sy_ = Math.sin(ry), cx_ = Math.cos(rx), sx_ = Math.sin(rx);
-    const R = Math.min(CW, CH) * .36, cx = CW / 2, cy = CH / 2;
+    const R = Math.min(W + 40, CH) * .36, cx = CW / 2, cy = CH / 2;
     const em = mix * mix * (3 - 2 * mix);         /* smoothstep: no lurch at the start or end */
     const pts = [];
     for (const p of P) {
@@ -802,8 +818,18 @@ addEventListener('resize', placePhoto);
       const depth = (1 - Z) / 2;                    /* 1 = near the viewer */
       pts.push([depth, p.hx + (sx - p.hx) * em, p.hy + (sy - p.hy) * em, p]);
     }
+    /* keywords: a dot swells into a black chip that rides the sphere — small and faint at the back, large in front */
+    const ap = Math.max(0, Math.min(1, (mix - .55) / .4)), ae = ap * ap * (3 - 2 * ap);
+    if (ae > 0) KW.forEach((w, i) => {
+      const n = 1.04 + .05 * Math.sin(T * 1.3 + i * 1.7);
+      let X = w.x * n, Y = w.y * n, Z = w.z * n;
+      [X, Z] = [X * cy_ - Z * sy_, X * sy_ + Z * cy_]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
+      const k = 3 / (3 + Z);
+      pts.push([(1 - Z) / 2, cx + X * R * k, cy + Y * R * k + Math.sin(T * .9 + i) * 2, {chip: w, a: ae}]);
+    });
     if (mix > .02) pts.sort((a, b) => a[0] - b[0]);
     for (const [depth, x, y, p] of pts) {
+      if (p.chip) { drawChip(p.chip, x, y, depth, p.a); continue; }
       const dd = mix > .02 ? .2 + .8 * depth : 1;
       ctx.globalAlpha = Math.min(1, (.3 + .7 * p.dark) * (1 - mix) + (.12 + .85 * p.dark) * dd * mix + .05);
       ctx.fillStyle = p.c;                           /* each dot keeps its pixel colour; the face itself is scrambled */
