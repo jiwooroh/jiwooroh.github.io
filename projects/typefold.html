@@ -11,30 +11,30 @@ body{margin:0;background:#fff;color:var(--body);font:350 16px/1.7 "Inter Tight",
 a{color:inherit}
 b,strong{font-weight:500;color:var(--ink)}
 code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
-.wrap{max-width:860px;margin:0 auto;padding:0 25px}
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header .wrap{max-width:1024px;display:flex;align-items:center;gap:16px;height:52px}
-.brand{font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.back{margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none}
-.back:hover{color:var(--accent)}
-.cv{font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:7px 10px}
-.cv:hover{background:var(--ink);color:#fff}
+
+
+header 
+
+
+
+
+
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.kicker{margin-top:56px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{margin:8px 0 26px;font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
-h1 span{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.02em;margin-top:6px}
-.meta{margin:0 0 28px;border-top:1px solid var(--line)}
-.mrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.mrow dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
-.mrow dd{margin:0}
-.mrow a{font-weight:500;color:var(--ink);text-underline-offset:3px}
-.mrow a:hover{color:var(--accent)}
+
+
+
+
+
+
+
+
+
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
 .stat{background:var(--accent-soft);border-radius:8px;padding:14px 16px}
 .stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--accent);line-height:1.2;white-space:nowrap}
 .stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
 section{margin:0 0 44px}
-h2{font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+
 section p{margin:0 0 14px}
 section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
@@ -43,35 +43,65 @@ ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
 .rows>div:last-child{border-bottom:1px solid var(--line)}
 .rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--accent);padding-top:2px}
 .rows dd{margin:0}
-figure{margin:18px 0 22px}
+
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 figure a{display:block}
-figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.5}
+
 .pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
 .pn a{text-decoration:none;color:var(--mute)}.pn a:hover{color:var(--accent)}
-footer{font-size:13px;color:var(--mute);padding:0 0 40px}
-footer a{text-decoration:none}
-@media(max-width:600px){.rows>div,.mrow{grid-template-columns:1fr;gap:2px}.kicker{margin-top:32px}}
+
+
+@media(max-width:600px){.rows>div,}
 
 section b,section strong{color:var(--accent);font-weight:500}
 section a{text-decoration-color:var(--accent)}
-.mrow a{text-decoration-color:var(--accent)}
+
 ::selection{background:var(--accent-soft)}
 li::marker{color:var(--accent)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) var(--fw);gap:36px;align-items:start}
 .split .rows>div{grid-template-columns:72px minmax(0,1fr);gap:14px}
-.split figure{margin-top:4px}
+.split 
 .pair{display:grid;gap:20px;align-items:start;margin:18px 0 22px}
-.pair figure{margin:0}
-@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}.split figure{max-width:var(--fw)}}
+.pair 
+@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}.split }
+
+.shell{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,900px) minmax(40px,.35fr);gap:0 56px;max-width:1440px;margin:0 auto;padding:0 40px}
+.side{position:sticky;top:0;height:100vh;padding:44px 0 36px;display:flex;flex-direction:column}
+.side .name{font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
+.snav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:6px}
+.snav a{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;align-self:flex-start;border-bottom:1px solid transparent}
+.snav a:hover,.snav a.on{border-bottom-color:var(--ink)}
+.sfoot{font-size:13px;color:var(--mute);line-height:1.8}.sfoot a{text-decoration:none}.sfoot a:hover{color:var(--accent)}
+.main{padding:38px 0 0}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left}
+h1{margin:34px auto 22px;max-width:860px;text-align:center;font-weight:600;font-size:clamp(22px,2.4vw,26px);line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:0 0 22px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);text-decoration:none}
+.links a svg{width:12px;height:12px}
+.links a:hover{color:var(--accent)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;text-align:center}
+.info dt{font-size:14px;color:var(--mute)}
+.info dd{margin:4px 0 0;font-size:16px;color:var(--ink)}
+.extra{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:13px;color:var(--mute)}
+.extra div{display:flex;gap:6px}.extra dt{font-weight:500;color:var(--mute)}.extra dd{margin:0}
+hr.top{border:0;border-top:1px solid var(--line);margin:26px 0 34px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+figure{margin:24px auto 28px;text-align:center}
+figure img{display:block;margin:0 auto;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text-align:center}
+.pn{margin-bottom:48px}
+@media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:26px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}.info{grid-template-columns:1fr;gap:10px}.rows>div{grid-template-columns:1fr;gap:2px}}
 :root{--accent:#15803D;--accent-soft:#EDF7F2}</style></head><body>
-<header><div class="wrap"><a class="brand" href="../">Jiwoo Roh</a><a class="back" href="../#product">← All projects</a><a class="cv" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></div></header>
-<main class="wrap">
-<div class="kicker">Product · Obsidian plugin · Nov 2026</div>
-<h1>Typefold<span>Folders become object types in Obsidian</span></h1>
-<dl class="meta"><div class="mrow"><dt>Role</dt><dd>Solo developer, built from scratch</dd></div><div class="mrow"><dt>Stack</dt><dd>JavaScript · Obsidian API · Bases</dd></div><div class="mrow"><dt>Links</dt><dd><a href="https://github.com/jiwooroh/obsidian-typefold">GitHub</a></dd></div></dl>
+<div class="shell">
+<aside class="side"><a class="name" href="../">Jiwoo Roh</a>
+<nav class="snav"><a href="../#about">About</a><a href="../#research">Research</a><a href="../#design">UX/UI</a><a href="../#product" class="on">Product</a><a href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+<div class="sfoot"><a href="mailto:lucyroh529@gmail.com">Email</a> · <a href="https://github.com/jiwooroh" target="_blank" rel="noopener">GitHub</a><br>© 2026 Jiwoo Roh</div></aside>
+<main class="main">
+<div class="kicker">Product</div>
+<h1>Typefold: Folders become object types in Obsidian</h1>
+<div class="links"><a href="https://github.com/jiwooroh/obsidian-typefold" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Code</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Developer and designer</dd></div><div><dt>Project Period</dt><dd>Nov 2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>JavaScript · Obsidian API · Bases</dd></div></dl>
+<hr class="top">
 <div class="stats"><div class="stat"><b>251</b><span>downloads since its Nov 25 release</span></div><div class="stat"><b>13</b><span>releases in the first week</span></div><div class="stat"><b>9</b><span>GitHub stars</span></div></div>
 <section><h2>Idea</h2><p>Inspired by object-based note apps: <b>a note’s type is the folder it lives in</b>, with no frontmatter required. Register a folder as a type (People, Books, Projects, School…) and Typefold gives it a home in the sidebar, a page with a live board of everything in it, a banner and chips on every note, a Home dashboard, a calendar with your tasks, and a Notion-like search panel in every new tab.</p><figure style="max-width:694px"><a href="../images/p/tf-home.jpg" target="_blank"><img src="../images/p/tf-home.jpg" alt="Home dashboard." loading="lazy"></a><figcaption>Home dashboard.</figcaption></figure></section><section><h2>Designed for a first run</h2><p>The first time you open Typefold, “Start here” lists your top-level folders. Tick the ones you want as object types, choose what to show, and press one button. Almost every part can be switched off.</p><figure style="max-width:694px"><a href="../images/p/tf-start.jpg" target="_blank"><img src="../images/p/tf-start.jpg" alt="Start here." loading="lazy"></a><figcaption>Start here.</figcaption></figure></section><section><h2>Features</h2><ul><li>Sidebar navigator: types with their own icon and color, the full folder tree, Home, Inbox, Calendar, Favorites and Recents.</li><li>Type pages and folder boards built on Bases.</li><li>Calendar and tasks from TaskNotes, Tasks or plain checkboxes, in Today, Week, Month and All views.</li><li>One dialog to create a type: folders, icon and color, and the properties every new note starts with, suggested from the notes already there.</li></ul><figure style="max-width:694px"><a href="../images/p/tf-sidebar.jpg" target="_blank"><img src="../images/p/tf-sidebar.jpg" alt="Sidebar and a type page." loading="lazy"></a><figcaption>Sidebar and a type page.</figcaption></figure><figure style="max-width:694px"><a href="../images/p/tf-calendar.jpg" target="_blank"><img src="../images/p/tf-calendar.jpg" alt="Calendar: Today." loading="lazy"></a><figcaption>Calendar: Today.</figcaption></figure></section>
 <nav class="pn"><a href="class-agent.html">← Class Agent</a><a href="notion-selection-toolbar.html">Notion Selection Toolbar →</a></nav>
-<footer>© 2026 Jiwoo (Lucy) Roh · <a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a></footer>
-</main></body></html>
+</main></div></body></html>

@@ -11,30 +11,30 @@ body{margin:0;background:#fff;color:var(--body);font:350 16px/1.7 "Inter Tight",
 a{color:inherit}
 b,strong{font-weight:500;color:var(--ink)}
 code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
-.wrap{max-width:860px;margin:0 auto;padding:0 25px}
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header .wrap{max-width:1024px;display:flex;align-items:center;gap:16px;height:52px}
-.brand{font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.back{margin-left:auto;font-size:13px;color:var(--mute);text-decoration:none}
-.back:hover{color:var(--accent)}
-.cv{font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:7px 10px}
-.cv:hover{background:var(--ink);color:#fff}
+
+
+header 
+
+
+
+
+
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.kicker{margin-top:56px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{margin:8px 0 26px;font-weight:500;font-size:clamp(32px,5vw,46px);line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
-h1 span{display:block;color:var(--mute);font-size:.62em;letter-spacing:-.02em;margin-top:6px}
-.meta{margin:0 0 28px;border-top:1px solid var(--line)}
-.mrow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
-.mrow dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
-.mrow dd{margin:0}
-.mrow a{font-weight:500;color:var(--ink);text-underline-offset:3px}
-.mrow a:hover{color:var(--accent)}
+
+
+
+
+
+
+
+
+
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
 .stat{background:var(--accent-soft);border-radius:8px;padding:14px 16px}
 .stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--accent);line-height:1.2;white-space:nowrap}
 .stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
 section{margin:0 0 44px}
-h2{font-size:21px;font-weight:500;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+
 section p{margin:0 0 14px}
 section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
@@ -43,35 +43,65 @@ ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
 .rows>div:last-child{border-bottom:1px solid var(--line)}
 .rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--accent);padding-top:2px}
 .rows dd{margin:0}
-figure{margin:18px 0 22px}
+
 figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 figure a{display:block}
-figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.5}
+
 .pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
 .pn a{text-decoration:none;color:var(--mute)}.pn a:hover{color:var(--accent)}
-footer{font-size:13px;color:var(--mute);padding:0 0 40px}
-footer a{text-decoration:none}
-@media(max-width:600px){.rows>div,.mrow{grid-template-columns:1fr;gap:2px}.kicker{margin-top:32px}}
+
+
+@media(max-width:600px){.rows>div,}
 
 section b,section strong{color:var(--accent);font-weight:500}
 section a{text-decoration-color:var(--accent)}
-.mrow a{text-decoration-color:var(--accent)}
+
 ::selection{background:var(--accent-soft)}
 li::marker{color:var(--accent)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) var(--fw);gap:36px;align-items:start}
 .split .rows>div{grid-template-columns:72px minmax(0,1fr);gap:14px}
-.split figure{margin-top:4px}
+.split 
 .pair{display:grid;gap:20px;align-items:start;margin:18px 0 22px}
-.pair figure{margin:0}
-@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}.split figure{max-width:var(--fw)}}
+.pair 
+@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}.split }
+
+.shell{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,900px) minmax(40px,.35fr);gap:0 56px;max-width:1440px;margin:0 auto;padding:0 40px}
+.side{position:sticky;top:0;height:100vh;padding:44px 0 36px;display:flex;flex-direction:column}
+.side .name{font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
+.snav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:6px}
+.snav a{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;align-self:flex-start;border-bottom:1px solid transparent}
+.snav a:hover,.snav a.on{border-bottom-color:var(--ink)}
+.sfoot{font-size:13px;color:var(--mute);line-height:1.8}.sfoot a{text-decoration:none}.sfoot a:hover{color:var(--accent)}
+.main{padding:38px 0 0}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left}
+h1{margin:34px auto 22px;max-width:860px;text-align:center;font-weight:600;font-size:clamp(22px,2.4vw,26px);line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:0 0 22px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);text-decoration:none}
+.links a svg{width:12px;height:12px}
+.links a:hover{color:var(--accent)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;text-align:center}
+.info dt{font-size:14px;color:var(--mute)}
+.info dd{margin:4px 0 0;font-size:16px;color:var(--ink)}
+.extra{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:13px;color:var(--mute)}
+.extra div{display:flex;gap:6px}.extra dt{font-weight:500;color:var(--mute)}.extra dd{margin:0}
+hr.top{border:0;border-top:1px solid var(--line);margin:26px 0 34px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+figure{margin:24px auto 28px;text-align:center}
+figure img{display:block;margin:0 auto;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text-align:center}
+.pn{margin-bottom:48px}
+@media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:26px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}.info{grid-template-columns:1fr;gap:10px}.rows>div{grid-template-columns:1fr;gap:2px}}
 :root{--accent:#c2680a;--accent-soft:#fbf1e4}</style></head><body>
-<header><div class="wrap"><a class="brand" href="../">Jiwoo Roh</a><a class="back" href="../#research">← All projects</a><a class="cv" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></div></header>
-<main class="wrap">
-<div class="kicker">Research · Independent research · Apr – Aug 2026 · Studies 1–2 complete</div>
-<h1>Beyond Demographics<span>Do Personas Predict Taste?</span></h1>
-<dl class="meta"><div class="mrow"><dt>Role</dt><dd>Independent project: I framed the questions, designed and analyzed the studies.</dd></div><div class="mrow"><dt>Stack</dt><dd>Python · Claude API · Surprise SVD · all-MiniLM-L6-v2 · Nemotron-Personas-USA · MovieLens 1M</dd></div><div class="mrow"><dt>Links</dt><dd><a href="https://github.com/jiwooroh/nemotron-persona-fidelity">Code</a> · <a href="https://github.com/jiwooroh/beyond-demographics-kr">Earlier Korean persona study</a></dd></div></dl>
+<div class="shell">
+<aside class="side"><a class="name" href="../">Jiwoo Roh</a>
+<nav class="snav"><a href="../#about">About</a><a href="../#research" class="on">Research</a><a href="../#design">UX/UI</a><a href="../#product">Product</a><a href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+<div class="sfoot"><a href="mailto:lucyroh529@gmail.com">Email</a> · <a href="https://github.com/jiwooroh" target="_blank" rel="noopener">GitHub</a><br>© 2026 Jiwoo Roh</div></aside>
+<main class="main">
+<div class="kicker">Research</div>
+<h1>Beyond Demographics: Do Personas Predict Taste?</h1>
+<div class="links"><a href="https://github.com/jiwooroh/nemotron-persona-fidelity" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Code</a><a href="https://github.com/jiwooroh/beyond-demographics-kr" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Korean study code</a><a href="https://github.com/jiwooroh/beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 1h4l3 3v7H3z M7 1v3h3"/></svg>Korean study report</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Independent researcher</dd></div><div><dt>Project Period</dt><dd>Apr 2026 – Aug 2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>Python · Claude API · Surprise SVD · all-MiniLM-L6-v2 · Nemotron-Personas-USA · MovieLens 1M</dd></div></dl>
+<hr class="top">
 <div class="stats"><div class="stat"><b>0.681</b><span>no-persona baseline (films ranked by average rating): above LLM-direct 0.607, level with the CF bridge 0.674</span></div><div class="stat"><b>0.800 vs 0.823</b><span>persona-only vs demographic-only inside the CF bridge: no measured difference</span></div><div class="stat"><b>0.07</b><span>cosine between projected and true preference vectors, persona text → CF space</span></div></div>
 <section><h2>Question</h2><p>Synthetic persona datasets stand in for real users, for example in cold-start recommendation. A persona is written text, but taste lives in ratings. <b>Can NVIDIA’s Nemotron-Personas-USA predict real MovieLens users’ taste better than plain demographics, and through which architecture?</b></p><p>The question grew out of my earlier study of Nemotron-Personas-Korea: the text clustered cleanly but wrote sociality 16× more often than autonomy, and in a loose first test LLM-played value personas sat farther from real ratings than demographic profiles. Prior work found that more persona detail lowered fidelity (Synthetic Voices, UMAP 2025); whether persona text predicts taste had not been tested.</p></section><section><h2>How the research unfolded</h2><p>Each of 6,040 MovieLens users got the Nemotron persona that best matched them (age 40%, gender 25%, job 25%, state 10%). I hid 50 users’ ratings and predicted their taste two ways: Route A asks an AI to guess from the description alone; Route B uses the persona only to find look-alike real users and ranks films by what they liked.</p><figure><a href="../images/p/bd-routes.jpg" target="_blank"><img src="../images/p/bd-routes.jpg" alt="Two routes from the same persona, scored with NDCG@5 against what each person actually rated highest. Route A 0.607, Route B 0.674; ranking by average rating with no persona scored 0.681." loading="lazy"></a><figcaption>Two routes from the same persona, scored with NDCG@5 against what each person actually rated highest. Route A 0.607, Route B 0.674; ranking by average rating with no persona scored 0.681.</figcaption></figure></section><section><h2>01 · First hypothesis: richer personas predict better</h2><div class="split" style="--fw:340px"><div><dl class="rows"><div><dt>Why</dt><dd>Persona text holds more than age and gender, so an LLM should rank films better.</dd></div><div><dt>Did</dt><dd>Claude Sonnet ranked films for 50 MovieLens users in 7 conditions; Nemotron personas were matched to users by demographics.</dd></div><div><dt>Result</dt><dd>NDCG@5 was 0.646 with demographics only and 0.602 with persona only (p = 0.25). Only persona vs demographic + persona differed (p = 0.024). <b>No gain from richer personas; more detail hurt.</b></dd></div></dl></div><figure><a href="../images/p/bd-h1.jpg" target="_blank"><img src="../images/p/bd-h1.jpg" alt="LLM direct: every persona-only input ranks below every input with demographics. NDCG@5, 50 users." loading="lazy"></a><figcaption>LLM direct: every persona-only input ranks below every input with demographics. NDCG@5, 50 users.</figcaption></figure></div></section><section><h2>02 · Diagnosis: persona or channel at fault?</h2><div class="split" style="--fw:340px"><div><dl class="rows"><div><dt>Issue</dt><dd>More persona text raised rating error: RMSE 1.16 (demographics) → 1.32 → 1.36 → 1.51.</dd></div><div><dt>Did</dt><dd>Ratings cluster at 3–4 (mean 3.58, sd 1.12), a narrow signal that LLMs drift toward the middle.</dd></div><div><dt>Result</dt><dd>I suspected the LLM channel, not the persona text. <b>The channel, not the persona, became the suspect.</b></dd></div></dl></div><figure><a href="../images/p/bd-channel.jpg" target="_blank"><img src="../images/p/bd-channel.jpg" alt="The more persona text the LLM reads, the worse it predicts ratings. RMSE on 500 predicted ratings per input." loading="lazy"></a><figcaption>The more persona text the LLM reads, the worse it predicts ratings. RMSE on 500 predicted ratings per input.</figcaption></figure></div></section><section><h2>03 · Second hypothesis: route persona through CF</h2><div class="split" style="--fw:340px"><div><dl class="rows"><div><dt>Why</dt><dd>Collaborative filtering already knows taste; the persona only has to find similar users.</dd></div><div><dt>Did</dt><dd>Ran SVD on 5,990 warm users. The persona plus demographics picks the nearest warm users, and I borrowed their matrix-factorization vectors to rank films.</dd></div><div><dt>Result</dt><dd>On the same 10 films, NDCG@5 0.674 vs 0.607 for the best LLM method (p = 0.047). Persona-only 0.800 vs demographic-only 0.823: no measured gap (p = 0.72). <b>Real ratings beat the LLM, but only up to a no-persona baseline (films by average rating, 0.681).</b></dd></div></dl></div><figure><a href="../images/p/bd-cf.jpg" target="_blank"><img src="../images/p/bd-cf.jpg" alt="Blending persona similarity into the CF bridge barely moves NDCG@5." loading="lazy"></a><figcaption>Blending persona similarity into the CF bridge barely moves NDCG@5.</figcaption></figure></div></section><section><h2>04 · Second diagnosis: does persona text map to taste?</h2><dl class="rows"><div><dt>Issue</dt><dd>Persona meaning may not map to taste, and I chose the matching weights.</dd></div><div><dt>Did</dt><dd>Projected persona text (MiniLM embedding, ridge / MLP) onto a taste vector.</dd></div><div><dt>Result</dt><dd>Cosine to the true preference vector was 0.07, yet the projection still kept 86% of the true vector’s NDCG@5. <b>Study 2 mostly measures demographic matching.</b></dd></div></dl><figure><a href="../images/p/bd-diag.jpg" target="_blank"><img src="../images/p/bd-diag.jpg" alt="Persona text → taste vector: it keeps 86% of the NDCG@5 while barely pointing the same way." loading="lazy"></a><figcaption>Persona text → taste vector: it keeps 86% of the NDCG@5 while barely pointing the same way.</figcaption></figure></section><section><h2>Why the route mattered</h2><p>The persona itself did not predict taste; the route determined what information became available. LLM-direct had to infer preferences from text, while the CF bridge used the persona to find similar users and borrow their observed ratings. That closed the gap to a no-persona baseline (0.681) but did not pass it, so the gain likely came from observed ratings of how films are generally received, not from knowing the person.</p><figure><a href="../images/p/bd-fair.jpg" target="_blank"><img src="../images/p/bd-fair.jpg" alt="The fair comparison on the same 10 films per user. Wilcoxon signed-rank, n = 50, no correction." loading="lazy"></a><figcaption>The fair comparison on the same 10 films per user. Wilcoxon signed-rank, n = 50, no correction.</figcaption></figure><figure><a href="../images/p/bd-users.jpg" target="_blank"><img src="../images/p/bd-users.jpg" alt="User by user: 27 users scored higher with look-alikes, 19 lower, 4 no change." loading="lazy"></a><figcaption>User by user: 27 users scored higher with look-alikes, 19 lower, 4 no change.</figcaption></figure><figure><a href="../images/p/bd-route.jpg" target="_blank"><img src="../images/p/bd-route.jpg" alt="Same 50 cold-start users: the route moves NDCG@5, the persona does not." loading="lazy"></a><figcaption>Same 50 cold-start users: the route moves NDCG@5, the persona does not.</figcaption></figure></section><section><h2>Takeaway</h2><ul><li>A persona is not a predictor; how films are rated mattered more than who the person is.</li><li>Each diagnosis exposed an untested assumption.</li></ul></section><section><h2>Limitations</h2><ul><li>50 pilot users, single run; p = 0.047 would not survive correction for two tests.</li><li>“No difference” is not equivalence. CF used about 1M ratings, LLM-direct text only.</li><li>Matching weights were my choice.</li></ul></section><section><h2>What comes next · Study 3 (in progress)</h2><p>Flip the direction: write each persona from what a person actually listens to (Last.fm), then test whether it can beat a no-persona baseline. Pool and sample are built; persona generation is tested on 5 of 200 users; the ALS model and the comparison are not run yet.</p><figure><a href="../images/p/bd-next.jpg" target="_blank"><img src="../images/p/bd-next.jpg" alt="Study 3 pipeline, with one persona Claude wrote from a listener’s top artists." loading="lazy"></a><figcaption>Study 3 pipeline, with one persona Claude wrote from a listener’s top artists.</figcaption></figure></section>
 <nav class="pn"><a href="fit-over-depth.html">← Fit Over Depth</a><a href="lucaus.html">LUCAUS →</a></nav>
-<footer>© 2026 Jiwoo (Lucy) Roh · <a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a></footer>
-</main></body></html>
+</main></div></body></html>
