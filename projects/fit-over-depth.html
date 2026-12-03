@@ -93,6 +93,12 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 @media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:26px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}.info{grid-template-columns:1fr;gap:10px}.rows>div{grid-template-columns:1fr;gap:2px}}
 
 .sidefigs figure{margin:4px 0 18px}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;margin:20px 0 24px}
+.gallery figure{margin:0}
+.gallery img{border-radius:0;background:transparent}
+.gallery figcaption{font-size:12.5px;margin-top:6px}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)!important}}
 :root{--accent:#4a4fc4;--accent-soft:#efeffb}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
