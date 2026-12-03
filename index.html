@@ -217,12 +217,21 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 
 .att-cur{position:absolute;z-index:3;font:500 12px/1 "Inter Tight",sans-serif;color:#fff;background:var(--ink);border-radius:999px;padding:6px 10px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .15s}
 .att-cur.on{opacity:1}
-.att-cap{font-size:13px;color:var(--mute);margin:0 0 48px;font-style:normal}
-.att-cap em{font-style:normal;color:var(--ink);box-shadow:inset 0 -2px 0 var(--pink)}
 .att-peek{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;font:400 13px/1 "Inter Tight",sans-serif;color:var(--mute);opacity:0;transform:translateX(-6px);transition:opacity .6s,transform .6s;pointer-events:none;white-space:nowrap}
 .att-peek.on{opacity:1;transform:none}
 .att-peek .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.6);opacity:.4}}
+
+
+.att-cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--mute);margin:0 0 48px}
+.att-cap em{font-style:normal;color:var(--ink);box-shadow:inset 0 -2px 0 var(--pink)}
+.att-cap .try,.att-try .back{font:500 12px/1 "Inter Tight",sans-serif;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 11px;cursor:pointer}
+.att-cap .try:hover{background:var(--ink);color:#fff}
+.att-try{display:flex;gap:8px;align-items:center;margin:-36px 0 48px}
+.att-try[hidden]{display:none}
+.att-try input{flex:1;max-width:520px;font:400 16px/1.2 "Inter Tight",sans-serif;color:var(--ink);border:0;border-bottom:1.5px solid var(--ink);padding:8px 2px;background:transparent;outline:none}
+.att-try input:focus{border-color:var(--pink)}
+.att-try .back{border-color:var(--line);color:var(--mute)}
 
 /* preview panel (temporary, for choosing) */
 .tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
@@ -317,7 +326,6 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   <div class="tweak-body">
     <div class="tweak-row"><span>Layout</span><div id="lyNav"></div></div>
     <div class="tweak-row"><span>Effect</span><div id="fx"></div></div>
-    <div class="tweak-row"><span>Hint</span><div id="hintNav"></div></div>
   </div>
 </div>
 
@@ -356,21 +364,21 @@ const design = [
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[]},
 ];
 const product = [
-  {slug:'typefold', img:'images/p/tf-home.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
-   title:'Typefold: Folders Become Object Types',
-   desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
-   links:[['code',GH+'obsidian-typefold']]},
-  {slug:'notion-selection-toolbar', img:'images/p/nt-toolbar.jpg', venue:'Obsidian plugin · Built from scratch',
-   title:'Notion Selection Toolbar',
-   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
-   links:[['code',GH+'notion-selection-toolbar']]},
-  {slug:'extended-base', img:'images/p/eb-intro.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
-   title:'Extended Base: Notion-Style Views for Obsidian Bases',
-   desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
-   links:[['code',GH+'extended-base']]},
   {slug:'class-agent', img:'images/ClassAgent-works.png', venue:'Team lead · Course project · Spring 2026',
    title:'Class Agent: A Professor-Led AI Tutor',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
+  {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
+   title:'Typefold: Folders Become Object Types',
+   desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
+   links:[['code',GH+'obsidian-typefold']]},
+  {slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', venue:'Obsidian plugin · Built from scratch',
+   title:'Notion Selection Toolbar',
+   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
+   links:[['code',GH+'notion-selection-toolbar']]},
+  {slug:'extended-base', img:'images/p/thumb-extended-base.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
+   title:'Extended Base: Notion-Style Views for Obsidian Bases',
+   desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
+   links:[['code',GH+'extended-base']]},
 ];
 /* ====================================================== */
 
@@ -413,16 +421,48 @@ const h1Font = () => { const el = document.createElement('h1'); el.style.visibil
 const FX = {};
 
 /* 1. attention */
+/* toy attention for visitors' own sentences: word similarity + distance + a few grammar cues (not a trained model) */
+const STOPW = new Set("a an the to of in on and or but is are was were be been am i im i'm me my you your we our they their it its this that these those with for as at by from so not no do does did have has had will would can could should just very really there here what who".split(' '));
+const PRON = new Set(['he','she','it','they','him','her','them','his','its','their','this','that','these','those']);
+const ADJ = /(ive|al|ous|ful|ic|able|ible|less|ish|ary)$/;
+const normW = w => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
+const grams = w => { const t = `#${w}#`, g = new Set(); for (let i = 0; i < t.length - 2; i++) g.add(t.slice(i, i + 3)); return g; };
+const simW = (a, b) => { if (!a || !b) return 0; const A = grams(a), B = grams(b); let n = 0; A.forEach(x => B.has(x) && n++); return n / Math.sqrt(A.size * B.size); };
+function toyAttention(words) {
+  const n = words.map(normW), stop = n.map(w => STOPW.has(w) || w.length < 2), A = {};
+  for (let i = 0; i < n.length; i++) {
+    const sc = [];
+    for (let j = 0; j < n.length; j++) {
+      if (i === j || !n[j]) continue;
+      const d = Math.abs(i - j); let v = .5 * Math.exp(-d / 2.5) + 1.1 * simW(n[i], n[j]);
+      if (!stop[i] && !stop[j]) v += .35 * Math.exp(-d / 6);
+      if (stop[i] && !stop[j] && j > i) v += .35 * Math.exp(-(d - 1) / 1.5);
+      if (PRON.has(n[i]) && j < i && !stop[j]) v += .6 * Math.exp(-d / 5);
+      if (ADJ.test(n[i]) && j === i + 1 && !stop[j]) v += .6;
+      if (stop[j]) v *= .35;
+      sc.push([j, v]);
+    }
+    sc.sort((x, y) => y[1] - x[1]);
+    const top = sc.slice(0, 4), mx = top.length ? top[0][1] : 1; A[i] = {};
+    top.forEach(([j, v]) => { const r = v / mx; if (r > .3) A[i][j] = +r.toFixed(2); });
+  }
+  return A;
+}
+
 FX.attention = { label: 'Attention', mount() {
-  const TOK = [['Hi,',0],["I'm",0],['Jiwoo',0],['지우.',0],['I',1],['use',1],['cognitive',1],['psychology',1],['to',1],['understand',1],['how',1],['AI',1],['behaves.',1]];
-  const ATT = {0:{1:.45,2:.9},1:{2:.8,0:.35},2:{3:1,1:.5,4:.6},3:{2:1,4:.3},4:{2:.8,5:.45,3:.35},5:{7:.7,6:.5,4:.5},6:{7:1,9:.4},7:{6:.9,11:.6,9:.5},8:{9:.85,5:.3},9:{10:.7,12:.55,7:.5},10:{12:.8,11:.45},11:{12:.95,7:.6,9:.3},12:{11:1,10:.6,7:.4,6:.3}};
-  hero.innerHTML = `<svg class="arcs" aria-hidden="true"></svg><h1 aria-label="${LEAD} ${REST}">${TOK.map(([t,m],i)=>`<span class="tok${m?' m':''}" data-i="${i}" aria-hidden="true">${t}</span>`).join(' ')}</h1>`;
+  const MY_TOK = [['Hi,',0],["I'm",0],['Jiwoo',0],['지우.',0],['I',1],['use',1],['cognitive',1],['psychology',1],['to',1],['understand',1],['how',1],['AI',1],['behaves.',1]];
+  const MY_ATT = {0:{1:.45,2:.9},1:{2:.8,0:.35},2:{3:1,1:.5,4:.6},3:{2:1,4:.3},4:{2:.8,5:.45,3:.35},5:{7:.7,6:.5,4:.5},6:{7:1,9:.4},7:{6:.9,11:.6,9:.5},8:{9:.85,5:.3},9:{10:.7,12:.55,7:.5},10:{12:.8,11:.45},11:{12:.95,7:.6,9:.3},12:{11:1,10:.6,7:.4,6:.3}};
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  hero.innerHTML = `<div class="att-cap"><span class="cap-txt"></span><span class="cap-ctl"></span></div>
+    <form class="att-try" hidden><input type="text" maxlength="140" aria-label="Type a sentence to map" placeholder="Type any sentence…" autocomplete="off" spellcheck="false"><button type="button" class="back">Back to mine</button></form>
+    <svg class="arcs" aria-hidden="true"></svg><h1 aria-label="${LEAD} ${REST}"></h1>`;
   note.innerHTML = '';
-  const tip = document.createElement('div'); tip.className = 'att-tip'; tip.setAttribute('aria-hidden', 'true'); hero.appendChild(tip);
   plainPhoto();
-  const svg = hero.querySelector('svg'), toks = [...hero.querySelectorAll('.tok')];
-  let cur = -1, touched = false;
+  const svg = hero.querySelector('svg'), h1el = hero.querySelector('h1'), capTxt = hero.querySelector('.cap-txt'), capCtl = hero.querySelector('.cap-ctl');
+  const form = hero.querySelector('.att-try'), input = form.querySelector('input');
+  let TOK = MY_TOK, ATT = MY_ATT, toks = [], cur = -1, touched = false, mine = true;
   const show = q => {
+    if (q < 0 || q >= toks.length) { svg.innerHTML = ''; return; }
     cur = q; const w = ATT[q] || {}, hb = hero.getBoundingClientRect();
     toks.forEach((el,i) => { const a = w[i] || 0; el.classList.toggle('q', i === q); el.classList.toggle('on', a > 0); el.classList.toggle('hot', a > .55); el.style.backgroundColor = a ? `rgba(28,57,142,${(a*.9).toFixed(2)})` : ''; });
     const box = el => { const r = el.getBoundingClientRect(); return {x:r.left - hb.left + r.width/2, y:r.top - hb.top + 4}; };
@@ -430,48 +470,31 @@ FX.attention = { label: 'Attention', mount() {
     svg.innerHTML = Object.entries(w).map(([k,a]) => { const e = box(toks[k]), lift = Math.min(70, 18 + Math.abs(e.x - s.x)*.18 + Math.abs(e.y - s.y)*.2);
       return `<path d="M${s.x},${s.y} Q${(s.x+e.x)/2},${Math.min(s.y,e.y)-lift} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8+a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25+a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2+a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3+a*.6).toFixed(2)}"/>`; }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
   };
-  const clean = t => t.replace(/[.,]/g, '');
-  const keysOf = i => Object.entries(ATT[i] || {}).sort((a, b) => b[1] - a[1]);
-  const h1el = hero.querySelector('h1'), hb = () => hero.getBoundingClientRect();
-  const mode = window.HINT || 'peek';
-  let hovered = false;
-  /* 1. tooltip under the hovered word */
-  const tipFor = i => {
-    tip.className = 'att-tip';
-    tip.innerHTML = `<b>${clean(TOK[i][0])}</b> attends to ` + keysOf(i).map(([k, a]) => `<span style="--a:${a}">${clean(TOK[k][0])}</span>`).join('');
-    const r = toks[i].getBoundingClientRect();
-    tip.style.left = Math.max(0, Math.min(r.left - hb().left, hero.clientWidth - tip.offsetWidth)) + 'px';
-    tip.style.top = (r.bottom - hb().top + 6) + 'px';
-    tip.classList.add('on');
+  const render = (T, A) => {
+    TOK = T; ATT = A;
+    h1el.innerHTML = T.map(([t,m],i) => `<span class="tok${m?' m':''}" data-i="${i}" aria-hidden="true">${esc(t)}</span>`).join(' ');
+    toks = [...h1el.querySelectorAll('.tok')];
+    toks.forEach((el,i) => { const go = () => { touched = true; show(i); }; el.addEventListener('pointerenter', go); el.addEventListener('click', go); });
+    let start = T.length - 1; while (start > 0 && STOPW.has(normW(T[start][0]))) start--;
+    show(start);
   };
-  /* 2. a small label that follows the cursor */
-  const cursorFor = (i, e) => {
-    tip.className = 'att-cur on';
-    tip.innerHTML = `${clean(TOK[i][0])} → ${keysOf(i).slice(0, 2).map(([k]) => clean(TOK[k][0])).join(', ')}`;
-    if (e) { tip.style.left = (e.clientX - hb().left + 14) + 'px'; tip.style.top = (e.clientY - hb().top + 16) + 'px'; }
+  const setCap = () => {
+    if (mine) { capTxt.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; capCtl.innerHTML = '<button type="button" class="try">Try yourself →</button>'; }
+    else { capTxt.innerHTML = 'Your sentence, mapped by a toy attention model in your browser (word similarity, distance, simple grammar cues). <em>Hover a word.</em>'; capCtl.innerHTML = ''; }
   };
-  /* 3. a quiet caption above the sentence, like a figure label */
-  if (mode === 'caption') { const c = document.createElement('div'); c.className = 'att-cap'; c.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; hero.insertBefore(c, h1el); }
-  /* 4. a hint that peeks in after a few idle seconds, then never again once you hover */
-  if (mode === 'peek') {
-    tip.className = 'att-peek'; tip.innerHTML = '<span class="dot"></span>hover a word';
-    const place = () => { const last = toks[toks.length - 1].getBoundingClientRect(), x = last.right - hb().left + 16, w = tip.offsetWidth || 100;
-      if (x + w <= hero.clientWidth) { tip.style.left = x + 'px'; tip.style.top = (last.top - hb().top + last.height / 2 - 7) + 'px'; }
-      else { tip.style.left = (last.left - hb().left) + 'px'; tip.style.top = (last.bottom - hb().top + 4) + 'px'; } };
-    const t = setTimeout(() => { if (!hovered) { place(); tip.classList.add('on'); } }, 2500); onCleanup(() => clearTimeout(t));
-    listen(window, 'resize', () => tip.classList.contains('on') && place());
-  }
-  toks.forEach((el,i) => {
-    const go = e => { touched = true; hovered = true; show(i);
-      if (mode === 'tooltip') tipFor(i); else if (mode === 'cursor') cursorFor(i, e); else if (mode === 'peek') tip.classList.remove('on'); };
-    el.addEventListener('pointerenter', go); el.addEventListener('click', go);
-    el.addEventListener('pointermove', e => { if (mode === 'cursor') cursorFor(i, e); });
-  });
-  h1el.addEventListener('pointerleave', () => { if (mode === 'tooltip' || mode === 'cursor') tip.classList.remove('on'); });
+  const openTry = () => { mine = false; touched = true; form.hidden = false; setCap(); input.focus(); if (input.value.trim()) update(); };
+  const backMine = () => { mine = true; touched = false; form.hidden = true; setCap(); render(MY_TOK, MY_ATT); };
+  let deb;
+  const update = () => { const words = input.value.trim().split(/\s+/).filter(Boolean).slice(0, 24); if (!words.length) return; render(words.map(w => [w, 0]), toyAttention(words)); };
+  capCtl.addEventListener('click', e => { if (e.target.closest('.try')) openTry(); });
+  form.addEventListener('submit', e => { e.preventDefault(); update(); });
+  input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(update, 250); });
+  form.querySelector('.back').addEventListener('click', backMine);
+  setCap(); render(MY_TOK, MY_ATT);
   listen(window, 'resize', () => show(cur));
-  show(12); if (document.fonts) document.fonts.ready.then(() => cur >= 0 && hero.contains(svg) && show(cur));
+  if (document.fonts) document.fonts.ready.then(() => hero.contains(svg) && show(cur));
   const tour = [12,7,2,11,9]; let t = 0;
-  if (!reduce) every(2600, () => { if (!touched) show(tour[++t % tour.length]); });
+  if (!reduce) every(2600, () => { if (!touched && mine) show(tour[++t % tour.length]); });
 }};
 
 /* 2. code-switching */
@@ -784,16 +807,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
 
 const qs = new URLSearchParams(location.search);
 layout(qs.get('layout') || 'sidebar');
-const HINTS = { peek:'Peek', tooltip:'Tooltip', cursor:'Cursor label', caption:'Caption', none:'None' };
-const hintNav = document.getElementById('hintNav');
-hintNav.innerHTML = Object.entries(HINTS).map(([k,v]) => `<button data-k="h-${k}" aria-pressed="false">${v}</button>`).join('');
-function hint(k) {
-  if (!HINTS[k]) k = 'peek'; window.HINT = k;
-  hintNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === 'h-' + k));
-  try { const u = new URL(location); u.searchParams.set('hint', k); history.replaceState(null, '', u); } catch (e) {}
-}
-hintNav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hint(b.dataset.k.slice(2)); use('attention'); });
-hint(qs.get('hint'));
+
 use(qs.get('fx') || 'attention');
 }
 </script>
