@@ -704,7 +704,14 @@ function turn(to) {
   });
   setTimeout(() => {
     turning = false; cubeState = to; coolUntil = performance.now() + 450;
-    if (to === 'intro') toFlatIntro(); else { cubeIn.style.transition = 'none'; }
+    if (to === 'intro') {
+      /* flatten without a visible jump: keep the intro exactly where the turned face left it */
+      const before = intro.getBoundingClientRect().top;
+      toFlat(); cubeState = 'done';
+      const after = intro.getBoundingClientRect().top;
+      const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
+      scrollBy(0, after - before); html.style.scrollBehavior = prev;
+    } else { cubeIn.style.transition = 'none'; }
     dispatchEvent(new Event('resize'));
   }, 880);
 }
@@ -718,7 +725,6 @@ function cubeGo(e) {
   else if (e.type === 'touchmove') { if (touchY === null) return; const d = touchY - e.touches[0].clientY; dir = d > 12 ? 1 : d < -12 ? -1 : 0; }
   if (!dir) return;
   if (cubeState === 'title' && dir > 0) { e.preventDefault(); turn('intro'); }
-  else if (cubeState === 'intro' && dir < 0 && scrollY <= 0) { e.preventDefault(); turn('title'); }
 }
 addEventListener('wheel', cubeGo, {passive:false});
 addEventListener('keydown', cubeGo);
@@ -809,7 +815,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
   function update() {
     const active = document.body.dataset.layout === 'sidebar' && innerWidth >= 1000 && host.contains(photo) && frameEl() && frameEl().querySelector('img');
     /* starts once the greeting has scrolled away, complete when the intro has passed */
-    const hb = document.body.classList.contains('cube-flipped') ? intro.getBoundingClientRect().top + 80 : document.getElementById('hero').getBoundingClientRect().bottom, ib = intro.getBoundingClientRect().bottom;
+    const hb = document.getElementById('hero').getBoundingClientRect().bottom, ib = intro.getBoundingClientRect().bottom;
     const prog = Math.max(0, Math.min(1, (80 - hb) / Math.max(1, ib - hb - 20)));
     armed = !!(active && prog > 0); cv.classList.toggle('on', armed || mix > .02);
     const want = armed && !hover ? prog : 0;
