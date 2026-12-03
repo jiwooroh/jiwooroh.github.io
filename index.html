@@ -205,8 +205,6 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .side-photo{position:relative}
 .dots{position:absolute;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s}
 .dots.on{pointer-events:auto;opacity:1;cursor:pointer}
-.photo .frame img{transition:opacity .5s}
-.side-photo .frame{transition:background-color .5s}
 .side-photo.dissolved .frame{background-color:transparent}
 
 
@@ -799,6 +797,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
     const T = reduce ? 0 : t / 1000;
     const ry = T * .25, rx = .35, cy_ = Math.cos(ry), sy_ = Math.sin(ry), cx_ = Math.cos(rx), sx_ = Math.sin(rx);
     const R = Math.min(CW, CH) * .36, cx = CW / 2, cy = CH / 2;
+    const em = mix * mix * (3 - 2 * mix);         /* smoothstep: no lurch at the start or end */
     const pts = [];
     for (const p of P) {
       const n = (1 + .07 * Math.sin(T * 1.6 + p.sx * 4 + p.sy * 3) + .05 * Math.sin(T * 1.1 + p.sz * 5 + p.ph)) * p.out;
@@ -806,7 +805,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
       [X, Z] = [X * cy_ - Z * sy_, X * sy_ + Z * cy_]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
       const k = 3 / (3 + Z), sx = cx + X * R * k, sy = cy + Y * R * k;
       const depth = (1 - Z) / 2;                    /* 1 = near the viewer */
-      pts.push([depth, p.hx + (sx - p.hx) * mix, p.hy + (sy - p.hy) * mix, p]);
+      pts.push([depth, p.hx + (sx - p.hx) * em, p.hy + (sy - p.hy) * em, p]);
     }
     if (mix > .02) pts.sort((a, b) => a[0] - b[0]);
     for (const [depth, x, y, p] of pts) {
@@ -818,7 +817,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
     ctx.globalAlpha = 1;
   }
   function tick(t) {
-    mix += (target - mix) * (reduce ? 1 : .06);
+    mix += (target - mix) * (reduce ? 1 : .12);
     const img = frameEl() && frameEl().querySelector('img');
     if (img) img.style.opacity = Math.max(0, 1 - mix * 1.6);
     cv.classList.toggle('on', armed || mix > .02);
@@ -841,6 +840,10 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
   host.addEventListener('pointerleave', () => { if (hover) { hover = false; update(); } });
   addEventListener('scroll', update, {passive: true});
   addEventListener('resize', () => { P = []; update(); });
+  const prebuild = () => { const img = frameEl() && frameEl().querySelector('img'); if (!img) return;
+    const go = () => (window.requestIdleCallback || setTimeout)(() => { if (!P.length) build(); });
+    if (img.complete) go(); else img.addEventListener('load', go, {once: true}); };
+  addEventListener('load', prebuild);
 }
 
 const qs = new URLSearchParams(location.search);
