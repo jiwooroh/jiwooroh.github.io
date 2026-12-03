@@ -188,6 +188,7 @@ body.cube-ready .cube-inner{position:relative;height:100%;transform-style:preser
 body.cube-ready .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 body.cube-ready .f1 .hero{padding:0}
 body.cube-ready .f2 .intro{grid-template-columns:1fr}
+body.cube-flipped .intro{padding-top:40px}
 .cube-hint{display:none}
 body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);animation:hint 1.8s ease-in-out infinite}
 @keyframes hint{50%{transform:translateY(5px)}}
@@ -364,7 +365,7 @@ const design = [
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[]},
 ];
 const product = [
-  {slug:'class-agent', img:'images/ClassAgent-works.png', venue:'Team lead · Course project · Spring 2026',
+  {slug:'class-agent', img:'images/p/thumb-class-agent.jpg', venue:'Team lead · Course project · Spring 2026',
    title:'Class Agent: A Professor-Led AI Tutor',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
   {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
@@ -663,44 +664,57 @@ function use(k) {
 fxNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) use(b.dataset.k); });
 
 
-/* cube turn on first scroll */
+/* cube turn: the greeting face turns to the intro face and back, only at the very top; no page jump */
 const cubeEl = document.getElementById('cube'), cubeIn = document.getElementById('cubeInner');
 const f1 = document.getElementById('face1'), f2 = document.getElementById('face2');
 const topRowEl = document.getElementById('topRow'), mainEl = document.getElementById('top');
-let cubeDone = false, turning = false, touchY = null;
+let cubeState = 'title', turning = false, touchY = null, coolUntil = 0;
 const hOff = () => getComputedStyle(document.querySelector('header')).display === 'none' ? 0 : 52;
-function flatten() {
-  document.body.classList.remove('cube-ready');
-  mainEl.insertBefore(topRowEl, mainEl.firstChild); mainEl.insertBefore(intro, cubeEl);
-  [cubeIn, f1, f2].forEach(el => { el.style.transform = el.style.transition = el.style.opacity = ''; });
+const resetFaces = () => [cubeIn, f1, f2].forEach(el => { el.style.transform = el.style.transition = el.style.opacity = ''; });
+function faces(deg) { const h = cubeIn.clientHeight; f1.style.transform = `translateZ(${h/2}px)`; f2.style.transform = `rotateX(-90deg) translateZ(${h/2}px)`; cubeIn.style.transform = `translateZ(${-h/2}px) rotateX(${deg}deg)`; }
+function toFlat() {               /* normal page: greeting + intro in flow */
+  document.body.classList.remove('cube-ready', 'cube-flipped');
+  mainEl.insertBefore(topRowEl, mainEl.firstChild); mainEl.insertBefore(intro, cubeEl); resetFaces();
+}
+function toFlatIntro() {          /* after the turn: intro sits where the cube was, greeting tucked away */
+  document.body.classList.remove('cube-ready'); document.body.classList.add('cube-flipped');
+  mainEl.insertBefore(intro, cubeEl); resetFaces();
 }
 function cubeArm() {
-  const on = document.body.dataset.cube === 'on' && !cubeDone && !reduce && scrollY < 10;
-  if (!on) { if (document.body.classList.contains('cube-ready')) flatten(); return; }
+  if (document.body.dataset.cube !== 'on' || reduce) { toFlat(); cubeState = 'title'; return; }
+  document.body.classList.remove('cube-flipped');
   document.body.style.setProperty('--hoff', hOff() + 'px');
   document.body.classList.add('cube-ready');
   f1.prepend(topRowEl); f2.appendChild(intro);
-  const h = cubeIn.clientHeight;
-  cubeIn.style.transition = 'none';
-  f1.style.transform = `translateZ(${h/2}px)`; f2.style.transform = `rotateX(-90deg) translateZ(${h/2}px)`;
-  cubeIn.style.transform = `translateZ(${-h/2}px) rotateX(0deg)`;
+  cubeIn.style.transition = 'none'; faces(0); cubeState = 'title';
+}
+function turn(to) {
+  turning = true;
+  if (to === 'title') {            /* rebuild the cube showing the intro face, then turn back */
+    document.body.classList.remove('cube-flipped'); document.body.classList.add('cube-ready');
+    f2.appendChild(intro); cubeIn.style.transition = 'none'; f1.style.opacity = '.25'; faces(90); void cubeIn.offsetHeight;
+  }
+  requestAnimationFrame(() => {
+    cubeIn.style.transition = 'transform .85s cubic-bezier(.65,0,.35,1)'; f1.style.transition = 'opacity .85s';
+    f1.style.opacity = to === 'intro' ? '.25' : '1'; faces(to === 'intro' ? 90 : 0);
+  });
+  setTimeout(() => {
+    turning = false; cubeState = to; coolUntil = performance.now() + 450;
+    if (to === 'intro') toFlatIntro(); else { cubeIn.style.transition = 'none'; }
+    dispatchEvent(new Event('resize'));
+  }, 880);
 }
 function cubeGo(e) {
-  if (!document.body.classList.contains('cube-ready')) return;
-  if (turning) { e.preventDefault(); return; }
-  if (e.type === 'wheel' && e.deltaY <= 0) return;
-  if (e.type === 'keydown' && !['ArrowDown','PageDown',' '].includes(e.key)) return;
-  if (e.type === 'touchmove') { if (touchY === null || touchY - e.touches[0].clientY < 12) return; }
-  e.preventDefault(); turning = true;
-  const h = cubeIn.clientHeight;
-  cubeIn.style.transition = 'transform .9s cubic-bezier(.65,0,.35,1)';
-  f1.style.transition = 'opacity .9s'; f1.style.opacity = '.25';
-  cubeIn.style.transform = `translateZ(${-h/2}px) rotateX(90deg)`;
-  setTimeout(() => {
-    cubeDone = true; turning = false; flatten();
-    scrollTo(0, intro.getBoundingClientRect().top + scrollY - hOff() - 28);
-    dispatchEvent(new Event('resize'));
-  }, 930);
+  if (document.body.dataset.cube !== 'on' || reduce) return;
+  if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
+  if (turning || performance.now() < coolUntil) { if (scrollY <= 0 && e.cancelable) e.preventDefault(); return; }
+  let dir = 0;
+  if (e.type === 'wheel') dir = Math.sign(e.deltaY);
+  else if (e.type === 'keydown') dir = ['ArrowDown','PageDown',' '].includes(e.key) ? 1 : ['ArrowUp','PageUp'].includes(e.key) ? -1 : 0;
+  else if (e.type === 'touchmove') { if (touchY === null) return; const d = touchY - e.touches[0].clientY; dir = d > 12 ? 1 : d < -12 ? -1 : 0; }
+  if (!dir) return;
+  if (cubeState === 'title' && dir > 0) { e.preventDefault(); turn('intro'); }
+  else if (cubeState === 'intro' && dir < 0 && scrollY <= 0) { e.preventDefault(); turn('title'); }
 }
 addEventListener('wheel', cubeGo, {passive:false});
 addEventListener('keydown', cubeGo);
@@ -721,7 +735,7 @@ function layout(k) {
   document.body.dataset.cube = k === 'cube' ? 'on' : 'off';
   placePhoto();
   lyNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === k));
-  cubeDone = false; cubeArm();
+  cubeArm();
   try { const u = new URL(location); u.searchParams.set('layout', k); history.replaceState(null, '', u); } catch (e) {}
   requestAnimationFrame(() => dispatchEvent(new Event('resize')));
 }
@@ -774,7 +788,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
       const x = p.hx + (wx - p.hx) * mix, y = p.hy + (wy - p.hy) * mix;
       const ex = Math.min(x, CW - x) / 28, ey = Math.min(y, CH - y) / 40, edge = Math.max(0, Math.min(1, ex, ey));
       ctx.globalAlpha = (.35 + .65 * (1 - mix * .5)) * (mix > .02 ? edge : 1);
-      ctx.fillStyle = mix > .5 && p.accent ? '#ff4fa3' : mix > .5 ? '#1C398E' : p.c;
+      ctx.fillStyle = p.c;   /* every dot keeps its own pixel colour from the photo */
       ctx.beginPath(); ctx.arc(x, y, p.r * (1 - mix * .35), 0, 6.3); ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -791,7 +805,7 @@ tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt
   function update() {
     const active = document.body.dataset.layout === 'sidebar' && innerWidth >= 1000 && host.contains(photo) && frameEl() && frameEl().querySelector('img');
     /* starts once the greeting has scrolled away, complete when the intro has passed */
-    const hb = document.getElementById('hero').getBoundingClientRect().bottom, ib = intro.getBoundingClientRect().bottom;
+    const hb = document.body.classList.contains('cube-flipped') ? intro.getBoundingClientRect().top + 80 : document.getElementById('hero').getBoundingClientRect().bottom, ib = intro.getBoundingClientRect().bottom;
     const prog = Math.max(0, Math.min(1, (80 - hb) / Math.max(1, ib - hb - 20)));
     armed = !!(active && prog > 0); cv.classList.toggle('on', armed || mix > .02);
     const want = armed && !hover ? prog : 0;
