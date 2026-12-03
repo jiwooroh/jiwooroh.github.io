@@ -834,9 +834,9 @@ addEventListener('resize', placePhoto);
     /* keywords: a dot swells into a black chip that rides the sphere — small and faint at the back, large in front */
     const ap = Math.max(0, Math.min(1, (mix - .55) / .4)), ae = ap * ap * (3 - 2 * ap);
     if (ae > 0) KW.forEach((w, i) => {
-      const n = 1.04, cr = Math.cos(T * .11), sr = Math.sin(T * .11);   /* chips orbit slower than the dots */
+      const n = 1.04;   /* chips ride the sphere at the dots' speed */
       let X = w.x * n, Y = w.y * n, Z = w.z * n;
-      [X, Z] = [X * cr - Z * sr, X * sr + Z * cr]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
+      [X, Z] = [X * cy_ - Z * sy_, X * sy_ + Z * cy_]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
       const k = 3 / (3 + Z);
       w.T = T; pts.push([(1 - Z) / 2, cx + X * R * k, cy + Y * R * k + Math.sin(T * .5 + i) * 1.5, {chip: w, a: ae}]);
     });
