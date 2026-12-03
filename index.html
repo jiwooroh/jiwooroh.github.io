@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;350;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;350;400;500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE   quiet academic homepage, one column, lots of air
-IDEA    a lab notebook page whose headline behaves like an attention map
-PICTURE the greeting itself, with attention arcs between words; pink marks the query word
-COLOUR  white ground, ink #111, muted grey-blue for secondary text, navy #1C398E accent
-TYPE    Inter Tight throughout, 26 / 20 / 16 / 11px
+IDEA    a lab notebook page; the headline area hosts one interactive "specimen"
+PICTURE switchable hero effects (attention, code-switching, melt, sphere, memory, polaroid)
+COLOUR  white ground, ink #111, muted grey-blue for secondary text, navy #1C398E accent, pink/yellow sparks
+TYPE    Inter Tight throughout
 */
 :root{
   --bg:#fff; --ink:#111; --body:#222; --mute:#7c87a3; --line:#e8eaf0; --soft:#f5f6f9;
@@ -30,41 +30,67 @@ b,strong{font-weight:500;color:var(--ink)}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 25px}
 
 /* header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:48px}
-.brand{font-weight:400;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.burger{width:44px;height:44px;margin-right:-12px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
-.burger:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
-.menu{position:absolute;left:0;right:0;top:48px;background:#fff;border-bottom:1px solid var(--line);display:none}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:14px;height:52px}
+.brand{flex:none;font-weight:400;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.fx{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;justify-content:center;padding:4px 0}
+.fx::-webkit-scrollbar{display:none}
+.fx button{flex:none;font:500 12px/1 "Inter Tight",sans-serif;color:var(--mute);background:none;border:1px solid transparent;border-radius:999px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.fx button:hover{color:var(--ink);border-color:var(--line)}
+.fx button[aria-pressed=true]{color:#fff;background:var(--navy)}
+.cv{flex:none;font:500 12px/1 "Inter Tight",sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:7px 10px}
+.cv:hover{background:var(--ink);color:#fff}
+.burger{flex:none;width:40px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+.menu{position:absolute;left:0;right:0;top:52px;background:#fff;border-bottom:1px solid var(--line);display:none}
 .menu.open{display:block}
 .menu ul{list-style:none;margin:0 auto;max-width:var(--w);padding:6px 25px 16px;display:grid;gap:2px}
 .menu a{display:block;padding:6px 0;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .menu a:hover{color:var(--navy)}
 .menu .sep{height:1px;background:var(--line);margin:6px 0}
+@media(max-width:700px){.fx{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 
-/* hero: attention greeting */
-.hero{position:relative;padding:clamp(56px,9vw,96px) 0 14px}
-.hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* hero */
+.hero{position:relative;padding:clamp(56px,9vw,96px) 0 14px;min-height:300px}
+.hero svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 h1{position:relative;margin:0;font-weight:500;font-size:clamp(30px,5.2vw,50px);line-height:1.5;letter-spacing:-.03em;color:var(--ink);max-width:17em}
+h1 .m{color:var(--mute)}
 .tok{position:relative;display:inline-block;padding:0 .08em;margin:0 -.02em;border-radius:.14em;cursor:default;transition:background-color .25s,color .25s}
 .tok.m{color:var(--mute)}
-.tok.q{color:var(--ink);box-shadow:inset 0 -.09em 0 var(--pink)}
 .tok.on{color:var(--ink)}
+.tok.q{color:var(--ink);box-shadow:inset 0 -.09em 0 var(--pink)}
 .tok.hot{color:#fff}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--mute);margin:0 0 30px}
-.legend .bar{width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(28,57,142,.06),#1C398E)}
-.legend b{font-weight:500;color:var(--ink)}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--mute);margin:0 0 30px;min-height:20px}
+.note .bar{width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(28,57,142,.06),#1C398E)}
+.note b{font-weight:500;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{font:500 12px/1 "Inter Tight",sans-serif;border:0;background:none;color:var(--mute);padding:6px 10px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.melt{display:block;width:100%;touch-action:pan-y}
+.sphere-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:24px;align-items:center}
+.sphere-row canvas{width:100%;aspect-ratio:1;display:block}
+@media(max-width:700px){.sphere-row{grid-template-columns:1fr}.sphere-row canvas{max-width:300px;margin:0 auto}}
 
 /* intro row */
-.intro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
-.photo{width:200px;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--soft)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
-@media(max-width:700px){.intro{grid-template-columns:1fr;gap:20px}.photo{width:150px}}
+.intro{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+.photo{position:relative;width:200px}
+.photo .frame{width:200px;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--soft)}
+.photo img,.photo canvas{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.photo .cap{font-size:12px;color:var(--mute);margin-top:6px;display:flex;align-items:center;gap:8px}
+.photo .cap i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;font-style:normal}
+.photo .cap i span{display:block;height:100%;background:var(--navy)}
+.pola{background:#fff;padding:10px 10px 0;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(28,57,142,.14);transform:rotate(-3deg);border-radius:2px}
+.pola .frame{border-radius:0}
+.pola p{margin:0;font:400 26px/1.6 "Nanum Pen Script",cursive;color:#333;text-align:center;padding:2px 0 4px}
+.sticker{position:absolute;z-index:3;font:600 13px/1 "Inter Tight",sans-serif;padding:8px 11px;border-radius:999px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab;user-select:none;touch-action:none;white-space:nowrap}
+.sticker:active{cursor:grabbing}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:20px}.photo,.photo .frame{width:160px}}
 
 /* bio */
 .bio p{margin:0 0 18px}
 .bio a{font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .bio a:hover{color:var(--navy)}
+.logo{height:15px;width:auto;vertical-align:-2px;margin:0 4px 0 2px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
 .tags span{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:4px 8px}
 
@@ -105,6 +131,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
 <header>
   <div class="wrap">
     <a class="brand" href="#top">Jiwoo Roh</a>
+    <nav class="fx" id="fx" aria-label="Hero effect"></nav>
+    <a class="cv" href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener">CV</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1h14M1 6h14M1 11h14"/></svg>
     </button>
@@ -116,7 +144,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
       <li><a href="#ml">ML &amp; Data</a></li>
       <li><a href="#design">UX/UI</a></li>
       <li><a href="#product">Product</a></li>
-      <li><a href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing">CV</a></li>
+      <li><a href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener">CV</a></li>
       <li class="sep" role="separator"></li>
       <li><a href="https://github.com/jiwooroh">GitHub</a></li>
       <li><a href="https://medium.com/@lucyroh529">Medium</a></li>
@@ -126,24 +154,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
 </header>
 
 <main class="wrap" id="top">
-  <div class="hero" id="hero">
-    <svg id="arcs" aria-hidden="true"></svg>
-    <h1 id="att" aria-label="Hi, I'm Jiwoo 지우. I use cognitive psychology to understand how AI behaves."></h1>
-  </div>
-  <div class="legend" aria-hidden="true">
-    <span>hover a word: what it <b>attends to</b></span>
-    <span class="bar"></span>
-    <span>hand-tuned weights, not a real model</span>
-  </div>
+  <div class="hero" id="hero"></div>
+  <div class="note" id="note"></div>
 
-  <div class="intro">
-  <div class="photo"><img src="images/profile.jpg" alt="Portrait of Jiwoo Roh" onerror="this.remove()"></div>
-  <div class="bio">
-    <p>I am an undergraduate at <a href="https://www.cau.ac.kr">Chung-Ang University</a>, triple-majoring in <b>Psychology</b>, <b>English Literature</b>, and <b>Technology Arts</b> (software convergence track). I am a research assistant at the <a href="https://hfpsych.snu.ac.kr">Human Factors Psychology Lab</a> at Seoul National University with <a href="https://hfpsych.snu.ac.kr/People.html">Prof. Sowon Hahn</a>, and I do research with <b>CUAI</b>, Chung-Ang's AI society.</p>
-    <p>I treat theories from cognitive psychology as <b>hypotheses about AI</b>. Memory, appraisal, and social cognition give me testable predictions about how language models should behave, and the places where they don't are what I study, especially <b>why the same model answers differently across languages</b> and what cultural features each language carries with it. Before research I was a <b>UX/UI designer</b>, so I keep asking where model behavior meets the people using it.</p>
-    <div class="tags"><span>Machine Psychology</span><span>Interpretability</span><span>Human–AI Interaction</span></div>
-    <p>Outside research, I build <b>Obsidian plugins</b> that people actually use, and write on <a href="https://medium.com/@lucyroh529">Medium</a> and <a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <a href="https://github.com/jiwooroh">@jiwooroh</a>!</p>
-  </div>
+  <div class="intro" id="intro">
+    <div class="photo" id="photo"></div>
+    <div class="bio">
+      <p>I am an undergraduate at <img class="logo" src="images/logo-cau.png" alt=""><a href="https://www.cau.ac.kr">Chung-Ang University</a>, triple-majoring in <b>Psychology</b>, <b>English Literature</b>, and <b>Technology Arts</b> (software convergence track). I am a research assistant at the <img class="logo" src="images/logo-hfpsych.png" alt=""><a href="https://hfpsych.snu.ac.kr">Human Factors Psychology Lab</a> at Seoul National University with <a href="https://hfpsych.snu.ac.kr/People.html">Prof. Sowon Hahn</a>, and I do research with <b>CUAI</b>, Chung-Ang's AI society.</p>
+      <p>I treat theories from cognitive psychology as <b>hypotheses about AI</b>. Memory, appraisal, and social cognition give me testable predictions about how language models should behave, and the places where they don't are what I study, especially <b>why the same model answers differently across languages</b> and what cultural features each language carries with it. Before research I was a <b>UX/UI designer</b>, so I keep asking where model behavior meets the people using it.</p>
+      <div class="tags"><span>Machine Psychology</span><span>Interpretability</span><span>Human–AI Interaction</span></div>
+      <p>Outside research, I build <b>Obsidian plugins</b> that people actually use, and write on <a href="https://medium.com/@lucyroh529">Medium</a> and <a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <a href="https://github.com/jiwooroh">@jiwooroh</a>!</p>
+    </div>
   </div>
 
   <details class="news">
@@ -155,25 +176,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
     </ul>
   </details>
 
-  <section id="research" aria-labelledby="h-research">
-    <h2 id="h-research">Research</h2>
-    <div id="research-list"></div>
-  </section>
-
-  <section id="ml" aria-labelledby="h-ml">
-    <h2 id="h-ml">ML &amp; Data Projects</h2>
-    <div id="ml-list"></div>
-  </section>
-
-  <section id="design" aria-labelledby="h-design">
-    <h2 id="h-design">UX/UI Design</h2>
-    <div id="design-list"></div>
-  </section>
-
-  <section id="product" aria-labelledby="h-product">
-    <h2 id="h-product">Product</h2>
-    <div id="product-list"></div>
-  </section>
+  <section id="research" aria-labelledby="h-research"><h2 id="h-research">Research</h2><div id="research-list"></div></section>
+  <section id="ml" aria-labelledby="h-ml"><h2 id="h-ml">ML &amp; Data Projects</h2><div id="ml-list"></div></section>
+  <section id="design" aria-labelledby="h-design"><h2 id="h-design">UX/UI Design</h2><div id="design-list"></div></section>
+  <section id="product" aria-labelledby="h-product"><h2 id="h-product">Product</h2><div id="product-list"></div></section>
 
   <footer>
     <span>© 2026 Jiwoo (Lucy) Roh · Seoul</span>
@@ -183,8 +189,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--navy)}
 
 <script>
 {
-/* ---------- content: edit here ---------- */
+/* ================= content: edit here ================= */
 const GH = 'https://github.com/jiwooroh/';
+const PHOTO = 'images/profile.jpg';
 const research = [
   {img:'images/chart_p6.png', venue:'CUAI Summer Conference 2026 · Short paper',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
@@ -214,20 +221,20 @@ const ml = [
    links:[['code',GH+'festival-behavioral-analytics']]},
 ];
 const design = [
+  {img:'images/ClosetSwap.png', venue:'Designer &amp; co-PM · Launched 2024',
+   title:'Niot Naeot (니옷내옷): Peer-to-Peer Clothing Swap',
+   desc:'Self-picked price badges and AI-written listings make swapping simple; two people interested at the same tier are connected right away.', links:[]},
   {img:'images/LUCAUS.png', venue:'Design + Analysis · Spring 2025',
    title:'LUCAUS 2025: Chung-Ang University Festival Platform',
    desc:'Designed the food-truck log, map, and stamp game, then studied the post-launch behavior logs.', links:[]},
   {img:'images/Danim.png', venue:'Design · Dec 2023 – Feb 2024',
    title:'Danim (다님): AI Travel Curation',
    desc:'Hidden-destination travel curation with taste analysis and a simplified conversational UI.', links:[]},
-  {img:'images/VEBE.png', venue:'Design · Jul – Aug 2023',
-   title:'VEBE: Vegan Cosmetics for Expats',
-   desc:'Bilingual vegan-cosmetics discovery for foreign residents in Korea, with a full style system.', links:[]},
 ];
 const product = [
-  {img:'images/ClosetSwap.png', venue:'Designer &amp; co-PM · Launched 2024',
-   title:'Closet Swap (니옷내옷): Peer-to-Peer Clothing Exchange',
-   desc:'Self-picked price badges and AI-written listings make swapping simple; two people interested at the same tier are connected right away.', links:[]},
+  {img:'images/ClassAgent.png', venue:'Team lead · Ideation, design, clickable prototype',
+   title:'Class Agent: An AI Tutor for the Whole Class',
+   desc:'Guides students with questions instead of answers. Each question is classified onto the student’s own learning trail and a class dashboard for the professor.', links:[]},
   {img:'images/plugin-multi-ai.png', venue:'Obsidian plugin',
    title:'Multi-AI Assistant',
    desc:'A multi-provider AI assistant inside Obsidian.', links:[]},
@@ -241,7 +248,7 @@ const product = [
    title:'Notion-style Comments',
    desc:'Builds on Document Comments by Kyle McDonald so you can leave notes on what still needs fixing while you write.', links:[]},
 ];
-/* ---------------------------------------- */
+/* ====================================================== */
 
 const ICON = {
   code:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>',
@@ -254,67 +261,212 @@ const row = p => `<article class="item">
   <div><div class="venue">${p.venue}</div><div class="title">${p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u])=>`<a href="${u}">${ICON[k]}${LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
-document.getElementById('research-list').innerHTML = research.map(row).join('');
-document.getElementById('ml-list').innerHTML = ml.map(row).join('');
-document.getElementById('design-list').innerHTML = design.map(row).join('');
-document.getElementById('product-list').innerHTML = product.map(row).join('');
+[['research-list',research],['ml-list',ml],['design-list',design],['product-list',product]]
+  .forEach(([id,list]) => document.getElementById(id).innerHTML = list.map(row).join(''));
 
 /* menu */
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); };
 burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-/* ---------- attention greeting ---------- */
+/* ================= hero effects ================= */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* [text, muted?] ; ids are the lowercased word */
-const TOK = [['Hi,',0],["I'm",0],['Jiwoo',0],['지우.',0],
-  ['I',1],['use',1],['cognitive',1],['psychology',1],['to',1],['understand',1],['how',1],['AI',1],['behaves.',1]];
-const ATT = { /* query -> {key: weight} */
-  0:{1:.45,2:.9}, 1:{2:.8,0:.35}, 2:{3:1,1:.5,4:.6}, 3:{2:1,4:.3},
-  4:{2:.8,5:.45,3:.35}, 5:{7:.7,6:.5,4:.5}, 6:{7:1,9:.4}, 7:{6:.9,11:.6,9:.5},
-  8:{9:.85,5:.3}, 9:{10:.7,12:.55,7:.5}, 10:{12:.8,11:.45}, 11:{12:.95,7:.6,9:.3},
-  12:{11:1,10:.6,7:.4,6:.3}
-};
-const h1 = document.getElementById('att'), svg = document.getElementById('arcs'), hero = document.getElementById('hero');
-h1.innerHTML = TOK.map(([t,m],i)=>`<span class="tok${m?' m':''}" data-i="${i}" aria-hidden="true">${t}</span>`).join(' ');
-const toks = [...h1.querySelectorAll('.tok')];
-let cur = -1;
+const hero = document.getElementById('hero'), note = document.getElementById('note');
+const photo = document.getElementById('photo'), intro = document.getElementById('intro');
+const LEAD = "Hi, I'm Jiwoo 지우.", REST = 'I use cognitive psychology to understand how AI behaves.';
+const staticH1 = () => `<h1>${LEAD} <span class="m">${REST}</span></h1>`;
+const plainPhoto = () => { photo.innerHTML = `<div class="frame"><img src="${PHOTO}" alt="Portrait of Jiwoo Roh"></div>`; };
+let cleanup = [];
+const onCleanup = f => cleanup.push(f);
+const every = (ms, f) => { const id = setInterval(f, ms); onCleanup(() => clearInterval(id)); };
+const listen = (t, ev, f, o) => { t.addEventListener(ev, f, o); onCleanup(() => t.removeEventListener(ev, f, o)); };
+function animate(step) { let id, live = true; const tick = t => { if (!live) return; step(t); id = requestAnimationFrame(tick); }; id = requestAnimationFrame(tick); onCleanup(() => { live = false; cancelAnimationFrame(id); }); }
+function fitCanvas(cv, w, h) { const d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.height = h + 'px'; const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return c; }
+const h1Font = () => { const el = document.createElement('h1'); el.style.visibility = 'hidden'; el.textContent = 'x'; hero.appendChild(el); const cs = getComputedStyle(el); const r = {size: parseFloat(cs.fontSize), lh: parseFloat(cs.lineHeight), font: `500 ${cs.fontSize} "Inter Tight", sans-serif`, max: parseFloat(cs.maxWidth) || 1e9}; el.remove(); return r; };
 
-function show(q) {
-  cur = q;
-  const w = ATT[q] || {}, hb = hero.getBoundingClientRect();
-  toks.forEach((el,i) => {
-    const a = w[i] || 0;
-    el.classList.toggle('q', i === q);
-    el.classList.toggle('on', a > 0);
-    el.classList.toggle('hot', a > .55);
-    el.style.backgroundColor = a ? `rgba(28,57,142,${(a*.9).toFixed(2)})` : '';
+const FX = {};
+
+/* 1. attention */
+FX.attention = { label: 'Attention', mount() {
+  const TOK = [['Hi,',0],["I'm",0],['Jiwoo',0],['지우.',0],['I',1],['use',1],['cognitive',1],['psychology',1],['to',1],['understand',1],['how',1],['AI',1],['behaves.',1]];
+  const ATT = {0:{1:.45,2:.9},1:{2:.8,0:.35},2:{3:1,1:.5,4:.6},3:{2:1,4:.3},4:{2:.8,5:.45,3:.35},5:{7:.7,6:.5,4:.5},6:{7:1,9:.4},7:{6:.9,11:.6,9:.5},8:{9:.85,5:.3},9:{10:.7,12:.55,7:.5},10:{12:.8,11:.45},11:{12:.95,7:.6,9:.3},12:{11:1,10:.6,7:.4,6:.3}};
+  hero.innerHTML = `<svg class="arcs" aria-hidden="true"></svg><h1 aria-label="${LEAD} ${REST}">${TOK.map(([t,m],i)=>`<span class="tok${m?' m':''}" data-i="${i}" aria-hidden="true">${t}</span>`).join(' ')}</h1>`;
+  note.innerHTML = `<span>hover a word: what it <b>attends to</b></span><span class="bar"></span>`;
+  plainPhoto();
+  const svg = hero.querySelector('svg'), toks = [...hero.querySelectorAll('.tok')];
+  let cur = -1, touched = false;
+  const show = q => {
+    cur = q; const w = ATT[q] || {}, hb = hero.getBoundingClientRect();
+    toks.forEach((el,i) => { const a = w[i] || 0; el.classList.toggle('q', i === q); el.classList.toggle('on', a > 0); el.classList.toggle('hot', a > .55); el.style.backgroundColor = a ? `rgba(28,57,142,${(a*.9).toFixed(2)})` : ''; });
+    const box = el => { const r = el.getBoundingClientRect(); return {x:r.left - hb.left + r.width/2, y:r.top - hb.top + 4}; };
+    const s = box(toks[q]);
+    svg.innerHTML = Object.entries(w).map(([k,a]) => { const e = box(toks[k]), lift = Math.min(70, 18 + Math.abs(e.x - s.x)*.18 + Math.abs(e.y - s.y)*.2);
+      return `<path d="M${s.x},${s.y} Q${(s.x+e.x)/2},${Math.min(s.y,e.y)-lift} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8+a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25+a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2+a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3+a*.6).toFixed(2)}"/>`; }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
+  };
+  toks.forEach((el,i) => { el.addEventListener('pointerenter', () => { touched = true; show(i); }); el.addEventListener('click', () => { touched = true; show(i); }); });
+  listen(window, 'resize', () => show(cur));
+  show(12); if (document.fonts) document.fonts.ready.then(() => cur >= 0 && hero.contains(svg) && show(cur));
+  const tour = [12,7,2,11,9]; let t = 0;
+  if (!reduce) every(2600, () => { if (!touched) show(tour[++t % tour.length]); });
+}};
+
+/* 2. code-switching */
+FX.codeswitch = { label: '한/EN', mount() {
+  const T = { en: [LEAD, REST], ko: ['안녕하세요, 지우예요.', '인지심리학의 눈으로 AI가 어떻게 행동하는지 이해합니다.'] };
+  hero.innerHTML = `<h1 aria-live="polite"><span class="a"></span> <span class="m b"></span></h1>`;
+  note.innerHTML = `<div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ko" aria-pressed="false">한</button></div><span>the same sentence, two languages</span>`;
+  plainPhoto();
+  const a = hero.querySelector('.a'), b = hero.querySelector('.b');
+  const POOL = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅓㅗㅜabcdefghijklmnopqrstuvwxyz';
+  let lang = 'en', raf = 0, locked = false;
+  const scramble = (el, from, to, t0, dur) => {
+    const n = Math.max(from.length, to.length);
+    return t => { const p = Math.min(1, (t - t0) / dur); let s = '';
+      for (let i = 0; i < n; i++) { const at = i / n * .75; if (p >= at + .25) s += to[i] || ''; else if (p >= at) s += to[i] === ' ' ? ' ' : POOL[(Math.random()*POOL.length)|0]; else s += from[i] || ''; }
+      el.textContent = s; return p >= 1; };
+  };
+  const go = next => { if (next === lang) return; const from = T[lang]; lang = next; const to = T[lang];
+    note.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === lang));
+    if (reduce) { a.textContent = to[0]; b.textContent = to[1]; return; }
+    cancelAnimationFrame(raf); const t0 = performance.now(); const fa = scramble(a, from[0], to[0], t0, 700), fb = scramble(b, from[1], to[1], t0 + 150, 1000);
+    const tick = t => { const d1 = fa(t), d2 = fb(t); if (!(d1 && d2)) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
+  onCleanup(() => cancelAnimationFrame(raf));
+  a.textContent = T.en[0]; b.textContent = T.en[1];
+  note.querySelectorAll('.seg button').forEach(x => x.addEventListener('click', () => { locked = true; go(x.dataset.l); }));
+  if (!reduce) every(4200, () => { if (!locked) go(lang === 'en' ? 'ko' : 'en'); });
+}};
+
+/* 3. melting text */
+FX.melt = { label: 'Melt', mount() {
+  hero.innerHTML = `<canvas class="melt" role="img" aria-label="${LEAD} ${REST}"></canvas>`;
+  note.innerHTML = `<span>move across the outline and it <b>drips</b></span>`;
+  plainPhoto();
+  const cv = hero.querySelector('canvas');
+  let P = [], W = 0, H = 0, ctx, mouse = null;
+  const build = () => {
+    const f = h1Font(); W = hero.clientWidth; const maxW = Math.min(W, f.max);
+    ctx = cv.getContext('2d'); ctx.font = f.font;
+    const words = [...LEAD.split(' ').map(w => [w,0]), ...REST.split(' ').map(w => [w,1])];
+    const lines = [[]]; let x = 0; const sp = ctx.measureText(' ').width;
+    words.forEach(([w,m]) => { const ww = ctx.measureText(w).width; if (x + ww > maxW && x > 0) { lines.push([]); x = 0; } lines[lines.length-1].push([w,m,x]); x += ww + sp; });
+    H = Math.ceil(lines.length * f.lh + f.size * .3);
+    ctx = fitCanvas(cv, W, H);
+    const o = document.createElement('canvas'); o.width = W; o.height = H; const oc = o.getContext('2d', {willReadFrequently:true});
+    oc.font = f.font; oc.textBaseline = 'middle'; oc.lineWidth = 1.1;
+    lines.forEach((ln, li) => ln.forEach(([w,m,x]) => { oc.strokeStyle = m ? '#00f' : '#f00'; oc.strokeText(w, x, li * f.lh + f.lh/2); }));
+    const d = oc.getImageData(0, 0, W, H).data; P = [];
+    for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const i = (y*W + x)*4; if (d[i+3] > 90) P.push({hx:x, hy:y, x, y, vy:0, s:0, a:1, m: d[i+2] > d[i] ? 1 : 0, t:0}); }
+  };
+  build(); if (document.fonts) document.fonts.ready.then(() => hero.contains(cv) && build());
+  listen(window, 'resize', build);
+  listen(cv, 'pointermove', e => { const r = cv.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; });
+  listen(cv, 'pointerleave', () => { mouse = null; });
+  animate(now => {
+    ctx.clearRect(0, 0, W, H + 400);
+    for (const p of P) {
+      if (p.s === 0 && mouse) { const dx = p.hx - mouse.x, dy = p.hy - mouse.y; if (dx*dx + dy*dy < 500 && Math.random() < .5) { p.s = 1; p.vy = .4 + Math.random()*1.2; p.t = now; } }
+      if (p.s === 1) { p.vy += .22; p.y += p.vy; p.a = Math.max(0, 1 - (p.y - p.hy) / 180);
+        if (p.a <= 0) { p.s = 2; p.t = now + 1200 + Math.random()*2000; } }
+      if (p.s === 2 && now > p.t) { p.s = 3; p.y = p.hy; p.a = 0; }
+      if (p.s === 3) { p.a += .03; if (p.a >= 1) { p.a = 1; p.s = 0; } }
+      if (p.s === 2) continue;
+      ctx.globalAlpha = p.a;
+      if (p.s === 1) { ctx.fillStyle = '#3B5BC4'; const L = Math.min(9, 1.5 + p.vy*.9); ctx.beginPath(); ctx.ellipse(p.hx, p.y, 1.1, L, 0, 0, 7); ctx.fill(); }
+      else { ctx.fillStyle = p.m ? '#7c87a3' : '#111'; ctx.fillRect(p.hx - .75, p.y - .75, 1.5, 1.5); }
+    }
+    ctx.globalAlpha = 1;
   });
-  if (q < 0) { svg.innerHTML = ''; return; }
-  const box = el => { const r = el.getBoundingClientRect(); return {x:r.left - hb.left + r.width/2, y:r.top - hb.top + 4}; };
-  const s = box(toks[q]);
-  svg.innerHTML = Object.entries(w).map(([k,a]) => {
-    const e = box(toks[k]), lift = Math.min(70, 18 + Math.abs(e.x - s.x) * .18 + Math.abs(e.y - s.y) * .2);
-    const cx = (s.x + e.x) / 2, cy = Math.min(s.y, e.y) - lift;
-    return `<path d="M${s.x},${s.y} Q${cx},${cy} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8 + a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25 + a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2 + a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3 + a*.6).toFixed(2)}"/>`;
-  }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
+}};
+
+/* 4. dot sphere */
+FX.sphere = { label: 'Sphere', mount() {
+  hero.innerHTML = `<div class="sphere-row">${staticH1()}<canvas aria-hidden="true"></canvas></div>`;
+  note.innerHTML = `<span>a breathing sphere of points; move over it</span>`;
+  plainPhoto();
+  const cv = hero.querySelector('canvas'); let S = 300, ctx; const N = 720, pts = [];
+  for (let i = 0; i < N; i++) { const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y*y), th = i * 2.39996; pts.push([Math.cos(th)*r, y, Math.sin(th)*r, Math.random() < .05]); }
+  const size = () => { S = cv.clientWidth || 300; ctx = fitCanvas(cv, S, S); };
+  size(); listen(window, 'resize', size);
+  let mx = 0, my = 0, hov = null, rot = 0;
+  listen(cv, 'pointermove', e => { const r = cv.getBoundingClientRect(); hov = {x: e.clientX - r.left, y: e.clientY - r.top}; mx = hov.x / S - .5; my = hov.y / S - .5; });
+  listen(cv, 'pointerleave', () => { hov = null; mx = my = 0; });
+  animate(t => {
+    const T = reduce ? 0 : t / 1000; rot += reduce ? 0 : .004 + mx * .03;
+    const ry = rot, rx = .35 + my * .8, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    ctx.clearRect(0, 0, S, S); const R = S * .34;
+    for (const [x0,y0,z0,acc] of pts) {
+      const n = 1 + .07 * Math.sin(T*1.8 + x0*4 + y0*3) + .04 * Math.sin(T*1.1 + z0*5);
+      let x = x0*n, y = y0*n, z = z0*n;
+      [x, z] = [x*cy - z*sy, x*sy + z*cy]; [y, z] = [y*cx - z*sx, y*sx + z*cx];
+      const k = 2.6 / (2.6 + z); let px = S/2 + x*R*k, py = S/2 + y*R*k;
+      if (hov) { const dx = px - hov.x, dy = py - hov.y, d = Math.hypot(dx, dy); if (d < 60 && z < 0) { const f = (60 - d) / 60 * 14; px += dx/d*f || 0; py += dy/d*f || 0; } }
+      const depth = (1 - z) / 2;
+      ctx.globalAlpha = .18 + depth * .8; ctx.fillStyle = acc ? '#ff4fa3' : '#1C398E';
+      const rr = (.6 + depth * 1.6) * (acc ? 1.3 : 1); ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  });
+}};
+
+/* 5. memory: photo fades unless rehearsed */
+FX.memory = { label: 'Memory', mount() {
+  hero.innerHTML = staticH1();
+  note.innerHTML = `<span>the photo is forgetting; <b>rehearse</b> it with your cursor</span>`;
+  photo.innerHTML = `<div class="frame"><canvas role="img" aria-label="Portrait of Jiwoo Roh that fades until you move over it"></canvas></div><div class="cap">retention <i><span></span></i><em style="font-style:normal" class="pct">100%</em></div>`;
+  const cv = photo.querySelector('canvas'), bar = photo.querySelector('.cap span'), pct = photo.querySelector('.pct');
+  const W = 200, H = Math.round(W * 4 / 3), GX = 20, GY = 27;
+  const ctx = fitCanvas(cv, W, H); cv.style.height = '100%';
+  const ret = new Float32Array(GX * GY).fill(1);
+  const mask = document.createElement('canvas'); mask.width = GX; mask.height = GY; const mc = mask.getContext('2d'); const md = mc.createImageData(GX, GY);
+  const layer = document.createElement('canvas'); layer.width = W * 2; layer.height = H * 2; const lc = layer.getContext('2d');
+  const img = new Image(); img.src = PHOTO; let ready = false, crop;
+  img.onload = () => { const s = Math.max(W / img.width, H / img.height), sw = W / s, sh = H / s; crop = [(img.width - sw) / 2, (img.height - sh) * .35, sw, sh]; ready = true; };
+  listen(cv, 'pointermove', e => { const r = cv.getBoundingClientRect(); const gx = (e.clientX - r.left) / r.width * GX, gy = (e.clientY - r.top) / r.height * GY;
+    for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { const d = Math.hypot(x + .5 - gx, y + .5 - gy); if (d < 3.2) { const i = y*GX + x; ret[i] = Math.max(ret[i], 1 - d / 3.2 * .5); } } });
+  animate(() => {
+    if (!ready) return;
+    let sum = 0; const k = reduce ? 1 : .9975;
+    for (let i = 0; i < ret.length; i++) { ret[i] = Math.max(.04, ret[i] * k); sum += ret[i]; md.data[i*4+3] = Math.round(ret[i] * 255); }
+    mc.putImageData(md, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.save(); ctx.filter = 'blur(7px) grayscale(.7)'; ctx.globalAlpha = .45; ctx.drawImage(img, ...crop, 0, 0, W, H); ctx.restore();
+    lc.globalCompositeOperation = 'source-over'; lc.clearRect(0, 0, layer.width, layer.height);
+    lc.drawImage(img, ...crop, 0, 0, layer.width, layer.height);
+    lc.globalCompositeOperation = 'destination-in'; lc.imageSmoothingEnabled = true; lc.drawImage(mask, 0, 0, layer.width, layer.height);
+    ctx.drawImage(layer, 0, 0, W, H);
+    const p = Math.round(sum / ret.length * 100); bar.style.width = p + '%'; pct.textContent = p + '%';
+  });
+}};
+
+/* 6. polaroid + stickers */
+FX.polaroid = { label: 'Polaroid', mount() {
+  hero.innerHTML = staticH1();
+  note.innerHTML = `<span>drag the stickers around</span>`;
+  photo.innerHTML = `<div class="pola"><div class="frame"><img src="${PHOTO}" alt="Portrait of Jiwoo Roh"></div><p>jiwoo, '26</p></div>`;
+  const ST = [['✦ memory','#ffd43b','#111',-8,-14,-8],['♡ HCI','#ff4fa3','#fff',150,40,10],['한 / EN','#1C398E','#fff',-14,200,-6],['LLM ≠ human','#fff','#1C398E',120,250,6]];
+  const els = ST.map(([t,bg,fg,x,y,r]) => { const s = document.createElement('div'); s.className = 'sticker'; s.textContent = t; s.style.cssText = `background:${bg};color:${fg};left:${x}px;top:${y}px;transform:rotate(${r}deg)`; intro.appendChild(s); return s; });
+  onCleanup(() => els.forEach(s => s.remove()));
+  els.forEach(s => { let ox, oy, sx, sy;
+    s.addEventListener('pointerdown', e => { s.setPointerCapture(e.pointerId); ox = e.clientX; oy = e.clientY; sx = s.offsetLeft; sy = s.offsetTop; s.style.zIndex = 4; });
+    s.addEventListener('pointermove', e => { if (!s.hasPointerCapture(e.pointerId)) return; s.style.left = sx + e.clientX - ox + 'px'; s.style.top = sy + e.clientY - oy + 'px'; });
+    s.addEventListener('pointerup', () => { s.style.zIndex = 3; }); });
+}};
+
+/* switcher */
+const fxNav = document.getElementById('fx');
+const KEYS = Object.keys(FX);
+fxNav.innerHTML = KEYS.map(k => `<button data-k="${k}" aria-pressed="false">${FX[k].label}</button>`).join('');
+function use(k) {
+  if (!FX[k]) k = 'attention';
+  cleanup.forEach(f => f()); cleanup = [];
+  fxNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  FX[k].mount();
+  try { const u = new URL(location); u.searchParams.set('fx', k); history.replaceState(null, '', u); } catch (e) {}
 }
-
-let touched = false;
-toks.forEach((el,i) => {
-  el.addEventListener('pointerenter', () => { touched = true; show(i); });
-  el.addEventListener('click', () => { touched = true; show(i); });
-});
-h1.addEventListener('pointerleave', () => { show(12); });
-addEventListener('resize', () => { if (cur >= 0) show(cur); });
-
-/* idle: an "attention head" scanning the sentence until the visitor takes over */
-const tour = [12, 7, 2, 11, 9];
-let t = 0;
-show(12);
-document.fonts && document.fonts.ready.then(() => show(cur));
-if (!reduce) setInterval(() => { if (!touched) show(tour[++t % tour.length]); }, 2600);
+fxNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) use(b.dataset.k); });
+use(new URLSearchParams(location.search).get('fx') || 'attention');
 }
 </script>
 </body>
