@@ -180,25 +180,22 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(max-width:700px){body[data-layout=sidebar] .intro,body[data-layout=compact] .intro{grid-template-columns:1fr}body[data-layout=sidebar] .photo{--pw:150px}}
 
 
-/* cube scroll */
+/* cube turn: title face turns over to the intro face on the first scroll, then everything is flat */
 .cube{display:none}
-body[data-layout=cube] .cube{display:block;height:230vh;position:relative;margin-bottom:24px}
-body[data-layout=cube] .cube-sticky{position:sticky;top:52px;height:calc(100vh - 52px);perspective:1800px;perspective-origin:50% 50%}
-body[data-layout=cube] .cube-inner{position:relative;height:100%;transform-style:preserve-3d}
-body[data-layout=cube] .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-body[data-layout=cube] .f1 .top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;align-items:center}
-body[data-layout=cube] .f1 .hero{padding:0;min-height:0}
-body[data-layout=cube] .f1 h1{font-size:clamp(30px,4.4vw,50px);max-width:17em}
-body[data-layout=cube] .photo{--pw:200px}
-body[data-layout=cube] .f2 .intro{grid-template-columns:1fr}
-body[data-layout=cube] .cube-hint{position:absolute;bottom:28px;left:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);animation:hint 1.8s ease-in-out infinite}
+body.cube-ready .cube{display:block;position:relative;height:calc(100vh - var(--hoff,52px));margin-bottom:28px}
+body.cube-ready .cube-sticky{height:100%;perspective:1800px}
+body.cube-ready .cube-inner{position:relative;height:100%;transform-style:preserve-3d}
+body.cube-ready .face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+body.cube-ready .f1 .hero{padding:0}
+body.cube-ready .f2 .intro{grid-template-columns:1fr}
+.cube-hint{display:none}
+body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);animation:hint 1.8s ease-in-out infinite}
 @keyframes hint{50%{transform:translateY(5px)}}
-body[data-layout=cube].cube-off .cube{height:auto}
-body[data-layout=cube].cube-off .cube-sticky{position:static;height:auto;perspective:none}
-body[data-layout=cube].cube-off .cube-inner{height:auto}
-body[data-layout=cube].cube-off .face{position:static;opacity:1!important;transform:none!important;padding:40px 0 10px}
-body[data-layout=cube].cube-off .cube-hint{display:none}
-@media(max-width:700px){body[data-layout=cube] .f1 .top{grid-template-columns:1fr;gap:18px}body[data-layout=cube] .photo{--pw:140px}}
+
+/* icons and brand marks before keywords */
+.ic{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin:0 4px 0 1px;color:var(--mute)}
+.tags span{display:inline-flex;align-items:center;gap:5px}
+.tags .ic{margin:0;color:var(--ink);width:13px;height:13px}
 
 /* preview panel (temporary, for choosing) */
 .tweak{position:fixed;right:16px;bottom:16px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(17,17,17,.12);padding:10px 12px;font-size:12px;max-width:calc(100vw - 32px)}
@@ -226,7 +223,7 @@ body[data-layout=cube].cube-off .cube-hint{display:none}
     <ul>
       <li><a href="#top">About</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#ml">ML &amp; Data</a></li>
+      <li></li>
       <li><a href="#design">UX/UI</a></li>
       <li><a href="#product">Product</a></li>
       <li><a href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener">CV</a></li>
@@ -243,7 +240,7 @@ body[data-layout=cube].cube-off .cube-hint{display:none}
   <a class="side-name" href="#top">Jiwoo Roh</a>
   <div class="side-photo" id="sidePhoto"></div>
   <nav class="side-nav">
-    <a href="#top">About</a><a href="#research">Research</a><a href="#ml">ML &amp; Data</a><a href="#design">UX/UI</a><a href="#product">Product</a>
+    <a href="#top">About</a><a href="#research">Research</a><a href="#design">UX/UI</a><a href="#product">Product</a>
     <a href="https://drive.google.com/file/d/1K0i79t91Ch7wFhR9zg2SXe1CHEN8sbNb/view?usp=sharing" target="_blank" rel="noopener">CV</a>
   </nav>
   <div class="side-links"><a href="mailto:lucyroh529@gmail.com">Email</a> · <a href="https://github.com/jiwooroh">GitHub</a> · <a href="https://medium.com/@lucyroh529">Medium</a></div>
@@ -257,10 +254,11 @@ body[data-layout=cube].cube-off .cube-hint{display:none}
   <div class="intro" id="intro">
     <div class="photo" id="photo"></div>
     <div class="bio">
-      <p>I am an undergraduate at <img class="logo" src="images/logo-cau.png" alt=""><a href="https://www.cau.ac.kr">Chung-Ang University</a>, triple-majoring in <b>Psychology</b>, <b>English Literature</b>, and <b>Technology Arts</b> (software convergence track). I am a research assistant at the <img class="logo" src="images/logo-hfpsych.png" alt=""><a href="https://hfpsych.snu.ac.kr">Human Factors Psychology Lab</a> at Seoul National University with <a href="https://hfpsych.snu.ac.kr/People.html">Prof. Sowon Hahn</a>, and I do research with <b>CUAI</b>, Chung-Ang's AI society. Before that, I spent March–April 2026 at the <a href="https://ux.snu.ac.kr">SNU User Experience Lab</a> with <a href="https://convergence.snu.ac.kr/en/ux_lab">Prof. Joongseek Lee</a>.</p>
-      <p>I treat theories from cognitive psychology as <b>hypotheses about AI</b>. Memory, appraisal, and social cognition give me testable predictions about how language models should behave, and the places where they don't are what I study, especially <b>why the same model answers differently across languages</b> and what cultural features each language carries with it. Before research I worked as a <b>UX/UI designer</b>, taking freelance branding and product projects and leading design teams in two campus tech clubs. I still design my own interfaces, prototypes and paper figures in <b>Figma</b> and <b>Adobe</b> tools, so I keep asking where model behavior meets the people using it.</p>
-      <div class="tags"><span>Machine Psychology</span><span>Interpretability</span><span>Human–AI Interaction</span><span>UX / Visual Design</span></div>
-      <p>Outside research, I build <b>Obsidian plugins</b> that people actually use, and write on <a href="https://medium.com/@lucyroh529">Medium</a> and <a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <a href="https://github.com/jiwooroh">@jiwooroh</a>!</p>
+      <p>I am an undergraduate at <img class="logo" src="images/logo-cau.png" alt=""><a href="https://www.cau.ac.kr">Chung-Ang University</a>, triple-majoring in <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3A2.5 2.5 0 0 0 7 5.5a3 3 0 0 0-2.5 4.4A3 3 0 0 0 6 15.5 3 3 0 0 0 9.5 21 2.5 2.5 0 0 0 12 18.5v-13A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3A2.5 2.5 0 0 1 17 5.5a3 3 0 0 1 2.5 4.4A3 3 0 0 1 18 15.5a3 3 0 0 1-3.5 5.5A2.5 2.5 0 0 1 12 18.5"/></svg><b>Psychology</b>, <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><b>English Literature</b>, and <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><b>Technology Arts</b> (software convergence track). I am a research assistant at the <img class="logo" src="images/logo-hfpsych.png" alt=""><a href="https://hfpsych.snu.ac.kr">Human Factors Psychology Lab</a> at Seoul National University with <a href="https://hfpsych.snu.ac.kr/People.html">Prof. Sowon Hahn</a>, and I do research with <b>CUAI</b>, Chung-Ang's AI society. Before that, I spent March–April 2026 at the <a href="https://ux.snu.ac.kr">SNU User Experience Lab</a> with <a href="https://convergence.snu.ac.kr/en/ux_lab">Prof. Joongseek Lee</a>.</p>
+      <p>I treat theories from cognitive psychology as <b>hypotheses about AI</b>. Memory, appraisal, and social cognition give me testable predictions about how language models should behave, and the places where they don't are what I study, especially <b>why the same model answers differently across languages</b> and what cultural features each language carries with it.</p>
+      <p>Before research I worked as a <b>UX/UI designer</b>: freelance branding and product projects, and design lead at <img class="logo" src="images/logo-likelion.png" alt=""><b>LIKELION</b> and the <b>BDAI</b> big data &amp; AI society. I still design my own interfaces, prototypes and paper figures in <svg class="ic" viewBox="0 0 38 57" aria-label="Figma"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><b>Figma</b> and <svg class="ic" viewBox="0 0 24 24" aria-label="Adobe"><path fill="#FA0F00" d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm6.232 0H24v21.248z"/></svg><b>Adobe</b> tools, so I keep asking where model behavior meets the people using it. Years of <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><b>English debate</b> through university taught me to keep asking “why?” and to argue from evidence.</p>
+      <div class="tags"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></svg>Machine Psychology</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Interpretability</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Human–AI Interaction</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>UX / Visual Design</span></div>
+      <p>Outside research, I build <svg class="ic" viewBox="0 0 24 24" aria-label="Obsidian"><path fill="#7C3AED" d="M12 1.5 5 6.5l1.6 10.3L12 22.5l5.4-5.7L19 6.5z"/><path fill="#A78BFA" d="M12 1.5 9.2 12.4 12 22.5l5.4-5.7z"/></svg><b>Obsidian plugins</b> that people actually use, and write on <svg class="ic" viewBox="0 0 24 24" aria-label="Medium"><path fill="#111" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg><a href="https://medium.com/@lucyroh529">Medium</a> and <svg class="ic" viewBox="0 0 24 24" aria-label="Velog"><rect width="24" height="24" rx="5" fill="#20C997"/><path d="M7 7.5l4.2 9.5L17 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <svg class="ic" viewBox="0 0 24 24" aria-label="GitHub"><path fill="#111" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><a href="https://github.com/jiwooroh">@jiwooroh</a>!</p>
     </div>
   </div>
 
@@ -278,7 +276,6 @@ body[data-layout=cube].cube-off .cube-hint{display:none}
   </details>
 
   <section id="research" aria-labelledby="h-research"><h2 id="h-research">Research</h2><div id="research-list"></div></section>
-  <section id="ml" aria-labelledby="h-ml"><h2 id="h-ml">ML &amp; Data Projects</h2><div id="ml-list"></div></section>
   <section id="design" aria-labelledby="h-design"><h2 id="h-design">UX/UI Design</h2><div id="design-list"></div></section>
   <section id="product" aria-labelledby="h-product"><h2 id="h-product">Product</h2><div id="product-list"></div></section>
 
@@ -315,12 +312,6 @@ const research = [
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
 ];
-const ml = [
-  {slug:'music-popularity', img:'images/chart_p1.png', venue:'Data science · Dec 2025 – Jan 2026',
-   title:'What Drives Music Popularity? Residual Analysis of Exposure Bias',
-   desc:'Audio features explain almost none of Spotify popularity (<b>R² = 0.003</b>); artist reputation and momentum explain more, and the residuals show niche genres are systematically underrated. Comes with a Streamlit app that gives producers feedback on their tracks.',
-   links:[['code',GH+'what-drives-music-popularity']]},
-];
 const design = [
   {slug:'niot-naeot', img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
@@ -334,7 +325,7 @@ const design = [
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[]},
 ];
 const product = [
-  {slug:'class-agent', img:'images/ClassAgent.png', venue:'Team lead · Course project · Spring 2026',
+  {slug:'class-agent', img:'images/ClassAgent-dashboard.png', venue:'Team lead · Course project · Spring 2026',
    title:'Class Agent: A Professor-Led AI Tutor',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
   {slug:'extended-base', img:'images/p/eb-intro.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
@@ -363,7 +354,7 @@ const row = p => `<article class="item${p.slug ? ' click' : ''}">
   <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
-[['research-list',research],['ml-list',ml],['design-list',design],['product-list',product]]
+[['research-list',research],['design-list',design],['product-list',product]]
   .forEach(([id,list]) => document.getElementById(id).innerHTML = list.map(row).join(''));
 
 /* menu */
@@ -580,47 +571,75 @@ function use(k) {
 fxNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) use(b.dataset.k); });
 
 
-/* cube scroll: the title face turns over to reveal the intro face */
+/* cube turn on first scroll */
 const cubeEl = document.getElementById('cube'), cubeIn = document.getElementById('cubeInner');
 const f1 = document.getElementById('face1'), f2 = document.getElementById('face2');
-let cubeH = 0;
-function cubeSize() {
-  document.body.classList.remove('cube-off');
-  if (document.body.dataset.layout !== 'cube') { cubeIn.style.transform = ''; return; }
-  cubeH = cubeIn.clientHeight;
-  const tooTall = f2.scrollHeight > cubeH + 2 || f1.scrollHeight > cubeH + 2 || reduce;
-  if (tooTall) { document.body.classList.add('cube-off'); cubeIn.style.transform = ''; f1.style.transform = f2.style.transform = ''; return; }
-  f1.style.transform = `translateZ(${cubeH/2}px)`; f2.style.transform = `rotateX(-90deg) translateZ(${cubeH/2}px)`;
-  cubeTurn();
+const topRowEl = document.getElementById('topRow'), mainEl = document.getElementById('top');
+let cubeDone = false, turning = false, touchY = null;
+const hOff = () => getComputedStyle(document.querySelector('header')).display === 'none' ? 0 : 52;
+function flatten() {
+  document.body.classList.remove('cube-ready');
+  mainEl.insertBefore(topRowEl, mainEl.firstChild); mainEl.insertBefore(intro, cubeEl);
+  [cubeIn, f1, f2].forEach(el => { el.style.transform = el.style.transition = el.style.opacity = ''; });
 }
-function cubeTurn() {
-  if (document.body.dataset.layout !== 'cube' || document.body.classList.contains('cube-off')) return;
-  const r = cubeEl.getBoundingClientRect(), span = cubeEl.offsetHeight - cubeIn.clientHeight;
-  let p = Math.min(1, Math.max(0, (-r.top + 52) / Math.max(1, span * .8)));
-  p = p < .5 ? 2*p*p : 1 - (-2*p + 2)**2 / 2;
-  cubeIn.style.transform = `translateZ(${-cubeH/2}px) rotateX(${p*90}deg)`;
-  f1.style.opacity = 1 - p * .6; f2.style.opacity = .4 + p * .6;
+function cubeArm() {
+  const on = document.body.dataset.cube === 'on' && !cubeDone && !reduce && scrollY < 10;
+  if (!on) { if (document.body.classList.contains('cube-ready')) flatten(); return; }
+  document.body.style.setProperty('--hoff', hOff() + 'px');
+  document.body.classList.add('cube-ready');
+  f1.prepend(topRowEl); f2.appendChild(intro);
+  const h = cubeIn.clientHeight;
+  cubeIn.style.transition = 'none';
+  f1.style.transform = `translateZ(${h/2}px)`; f2.style.transform = `rotateX(-90deg) translateZ(${h/2}px)`;
+  cubeIn.style.transform = `translateZ(${-h/2}px) rotateX(0deg)`;
 }
-addEventListener('scroll', cubeTurn, {passive:true});
-addEventListener('resize', cubeSize);
+function cubeGo(e) {
+  if (!document.body.classList.contains('cube-ready')) return;
+  if (turning) { e.preventDefault(); return; }
+  if (e.type === 'wheel' && e.deltaY <= 0) return;
+  if (e.type === 'keydown' && !['ArrowDown','PageDown',' '].includes(e.key)) return;
+  if (e.type === 'touchmove') { if (touchY === null || touchY - e.touches[0].clientY < 12) return; }
+  e.preventDefault(); turning = true;
+  const h = cubeIn.clientHeight;
+  cubeIn.style.transition = 'transform .9s cubic-bezier(.65,0,.35,1)';
+  f1.style.transition = 'opacity .9s'; f1.style.opacity = '.25';
+  cubeIn.style.transform = `translateZ(${-h/2}px) rotateX(90deg)`;
+  setTimeout(() => {
+    cubeDone = true; turning = false; flatten();
+    scrollTo(0, intro.getBoundingClientRect().top + scrollY - hOff() - 28);
+    dispatchEvent(new Event('resize'));
+  }, 930);
+}
+addEventListener('wheel', cubeGo, {passive:false});
+addEventListener('keydown', cubeGo);
+addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, {passive:true});
+addEventListener('touchmove', cubeGo, {passive:false});
 
 /* layout options */
-const LAYOUTS = { sidebar:'Sidebar', split:'Photo + title', cube:'Cube scroll', compact:'Compact', stacked:'Stacked' };
+const LAYOUTS = { sidebar:'Sidebar', cube:'Sidebar + cube turn', split:'Photo + title', compact:'Compact', stacked:'Stacked' };
 const lyNav = document.getElementById('lyNav');
 lyNav.innerHTML = Object.entries(LAYOUTS).map(([k,v]) => `<button data-l="${k}" aria-pressed="false">${v}</button>`).join('');
-const slots = { sidebar: document.getElementById('sidePhoto'), split: document.getElementById('topPhoto'), cube: document.getElementById('topPhoto'), compact: intro, stacked: intro };
+const slots = { sidebar: document.getElementById('sidePhoto'), cube: document.getElementById('sidePhoto'), split: document.getElementById('topPhoto'), compact: intro, stacked: intro };
+let curLayout = 'sidebar';
 function layout(k) {
   if (!LAYOUTS[k]) k = 'sidebar';
-  document.body.dataset.layout = k;
-  const slot = slots[k]; if (slot === intro) intro.insertBefore(photo, intro.firstChild); else slot.appendChild(photo);
+  curLayout = k;
+  const sb = k === 'sidebar' || k === 'cube';
+  document.body.dataset.layout = sb ? 'sidebar' : k;
+  document.body.dataset.cube = k === 'cube' ? 'on' : 'off';
+  placePhoto();
   lyNav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === k));
-  const topRow = document.getElementById('topRow'), main = document.getElementById('top'), cube = document.getElementById('cube');
-  if (k === 'cube') { document.getElementById('face1').prepend(topRow); document.getElementById('face2').appendChild(intro); }
-  else { main.insertBefore(topRow, main.firstChild); main.insertBefore(intro, cube); }
-  cubeSize();
+  cubeDone = false; cubeArm();
   try { const u = new URL(location); u.searchParams.set('layout', k); history.replaceState(null, '', u); } catch (e) {}
   requestAnimationFrame(() => dispatchEvent(new Event('resize')));
 }
+function placePhoto() {
+  let slot = slots[curLayout];
+  if ((curLayout === 'sidebar' || curLayout === 'cube') && innerWidth < 1000) slot = intro;
+  if (slot === intro) { if (photo.parentNode !== intro) intro.insertBefore(photo, intro.firstChild); }
+  else if (photo.parentNode !== slot) slot.appendChild(photo);
+}
+addEventListener('resize', placePhoto);
 lyNav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) layout(b.dataset.l); });
 const tw = document.getElementById('tweak'), tt = document.getElementById('tweakToggle');
 tt.addEventListener('click', () => { const c = tw.classList.toggle('closed'); tt.setAttribute('aria-expanded', !c); });
