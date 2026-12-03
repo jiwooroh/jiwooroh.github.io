@@ -10,11 +10,11 @@
 <meta property="og:title" content="Jiwoo Roh">
 <meta property="og:description" content="I use cognitive psychology to understand how AI behaves.">
 <meta property="og:url" content="https://jiwooroh.github.io/">
-<link rel="icon" href="favicon.ico?v=6" sizes="any">
-<link rel="icon" type="image/png" href="favicon-32.png?v=6" sizes="32x32">
-<link rel="icon" type="image/png" href="favicon-512.png?v=6" sizes="512x512">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
-<link rel="icon" type="image/png" href="favicon-16.png?v=6" sizes="16x16">
+<link rel="icon" href="icons/j.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/j-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="icons/j-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="icons/j-180.png">
+<link rel="icon" type="image/png" href="icons/j-16.png" sizes="16x16">
 <link rel="manifest" href="site.webmanifest?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -787,10 +787,11 @@ addEventListener('resize', placePhoto);
   }
   const KW = ['Machine Psychology', 'Interpretability', 'Cognitive Science', 'Human–AI', 'LLM Behavior', 'Cross-lingual', 'UX Design', 'Psychology'].map((t, i, A) => {
     const y = 1 - (i + .5) / A.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996 + .6;
-    return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r};
+    return {t, x: Math.cos(th) * r, y: y * .86, z: Math.sin(th) * r, ph: i * 1.9};
   });
   function drawChip(w, x, y, depth, a) {
-    const s = (.5 + .58 * depth) * a, fs = 11 * s;           /* depth 1 = front */
+    const breathe = .62 + .5 * (.5 + .5 * Math.sin(w.T * 1.5 + w.ph));   /* each chip swells and shrinks on its own beat */
+    const s = (.4 + .75 * depth) * breathe * a, fs = 11 * s;           /* depth 1 = front */
     ctx.font = `500 ${Math.max(1, fs)}px Inter, system-ui, sans-serif`;
     const tw = ctx.measureText(w.t).width, h = Math.max(4, 21 * s), wd = Math.max(h, tw + 16 * s);
     const g = Math.min(1, a * 1.4);                           /* still a dot while it starts to grow */
@@ -800,7 +801,7 @@ addEventListener('resize', placePhoto);
     ctx.fillStyle = '#111'; ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(x - W2 / 2, y - H2 / 2, W2, H2, H2 / 2); else ctx.rect(x - W2 / 2, y - H2 / 2, W2, H2);
     ctx.fill();
-    if (g > .85 && fs > 5) { ctx.globalAlpha *= (g - .85) / .15; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(w.t, x, y + .5); }
+    if (g > .85 && fs > 3) { ctx.globalAlpha *= (g - .85) / .15; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(w.t, x, y + .5); }
   }
   let hoverRot = 0;
   function draw(t) {
@@ -825,7 +826,7 @@ addEventListener('resize', placePhoto);
       let X = w.x * n, Y = w.y * n, Z = w.z * n;
       [X, Z] = [X * cy_ - Z * sy_, X * sy_ + Z * cy_]; [Y, Z] = [Y * cx_ - Z * sx_, Y * sx_ + Z * cx_];
       const k = 3 / (3 + Z);
-      pts.push([(1 - Z) / 2, cx + X * R * k, cy + Y * R * k + Math.sin(T * .9 + i) * 2, {chip: w, a: ae}]);
+      w.T = T; pts.push([(1 - Z) / 2, cx + X * R * k, cy + Y * R * k + Math.sin(T * .9 + i) * 2, {chip: w, a: ae}]);
     });
     if (mix > .02) pts.sort((a, b) => a[0] - b[0]);
     for (const [depth, x, y, p] of pts) {
