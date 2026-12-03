@@ -35,7 +35,7 @@ TYPE    Inter Tight throughout
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 html{scroll-snap-type:y proximity}
-.lead,.intro,section>h2,.item{scroll-snap-align:start}
+main.wrap,section>h2,.item{scroll-snap-align:start}
 body[data-layout=sidebar] .item{scroll-margin-top:24px}
 body{margin:0;background:var(--bg);color:var(--body);font:350 16px/1.65 "Inter Tight",system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
@@ -708,6 +708,8 @@ function turn(to) {
       const after = intro.getBoundingClientRect().top;
       const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
       scrollBy(0, after - before); html.style.scrollBehavior = prev;
+      /* then glide up so the page rests with the greeting on top and the intro below it */
+      requestAnimationFrame(() => scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}));
     } else { cubeIn.style.transition = 'none'; }
     dispatchEvent(new Event('resize'));
   }, 880);
@@ -797,7 +799,7 @@ addEventListener('resize', placePhoto);
     /* front: a full chip. toward the left/right edges it shrinks faster, and at the back it is just a dot like the rest */
     /* a chip is either open (front) or a dot: past ~70% of the way to the edge it snaps closed in ~0.15 s, and opens just as fast */
     const want = depth > (w.open ? .76 : .8) ? 1 : 0; w.open = want;
-    w.k = (w.k ?? want) + (want - (w.k ?? want)) * .13;
+    w.k = (w.k ?? want) + (want - (w.k ?? want)) * .06;
     const kk = Math.min(1, w.k * a);
     ctx.font = '500 11px Inter, system-ui, sans-serif';
     const tw = w.tw || (w.tw = ctx.measureText(w.t).width);
