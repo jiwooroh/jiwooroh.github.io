@@ -205,10 +205,9 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .sphere-row canvas{width:120px;height:120px;margin-top:-6px}
 }
 
-.surprise-btn{position:fixed;top:22px;right:26px;z-index:965;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:2.5px 2.5px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.surprise-btn{position:fixed;bottom:22px;right:24px;z-index:965;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:2.5px 2.5px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s,opacity .18s}
 .surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--ink)}
-.surprise-btn[aria-pressed="true"]{background:#111;color:#fff;box-shadow:2.5px 2.5px 0 #6EE7B7}
-@media(max-width:999px){.surprise-btn{top:auto;bottom:16px;right:16px}}
+body.surprise .surprise-btn{opacity:0;pointer-events:none}
 
 /* Section-colored Figma multiplayer cursor chip (desktop fine pointers) */
 .sec-cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .12s ease;will-change:transform}
@@ -684,7 +683,34 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     }
     strokes = strokes.filter(s => !s.falling || s.opacity > 0.01);
     renderStrokes();
-    if (alive && strokes.some(s => s.falling)) {
+
+    for (const st of stamps) {
+      if (!st.falling) continue;
+      st.vy += 0.72;
+      st.x += st.vx;
+      st.y += st.vy;
+      st.rot += st.vrot;
+      if (st.y >= floorY) {
+        st.y = floorY;
+        st.vy = -Math.abs(st.vy) * 0.56;
+        st.vx *= 0.86;
+        st.vrot *= 0.8;
+        if (Math.abs(st.vy) < 2.2) st.vy = 0;
+        st.bounces++;
+      }
+      if (st.bounces >= 2 || (st.bounces >= 1 && Math.abs(st.vy) < 1.2)) {
+        st.opacity -= 0.03;
+      }
+      st.el.style.left = st.x.toFixed(1) + 'px';
+      st.el.style.top = st.y.toFixed(1) + 'px';
+      st.el.style.transform = `translate(-50%,-50%) rotate(${st.rot.toFixed(1)}deg)`;
+      st.el.style.opacity = Math.max(0, st.opacity).toFixed(2);
+      if (st.opacity > 0.01) alive = true;
+      else st.el.remove();
+    }
+    stamps = stamps.filter(st => !st.falling || st.opacity > 0.01);
+
+    if (alive && (strokes.some(s => s.falling) || stamps.some(st => st.falling))) {
       physRaf = requestAnimationFrame(stepPhysics);
     } else {
       physRaf = 0;
@@ -710,6 +736,20 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       s.vrot = (Math.random() - 0.5) * 0.09;
       s.bounces = 0;
       s.falling = true;
+      dropped = true;
+    }
+    for (const st of stamps) {
+      if (st.falling) continue;
+      st.x = parseFloat(st.el.style.left) || 0;
+      st.y = parseFloat(st.el.style.top) || 0;
+      st.vx = (Math.random() - 0.5) * 7.0;
+      st.vy = -(4.0 + Math.random() * 5.5);
+      st.vrot = (Math.random() - 0.5) * 8.0;
+      st.bounces = 0;
+      st.opacity = 1;
+      st.falling = true;
+      st.el.style.animation = 'none';
+      st.el.style.pointerEvents = 'none';
       dropped = true;
     }
     if (dropped && !physRaf) physRaf = requestAnimationFrame(stepPhysics);
@@ -740,7 +780,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     if (e.target.closest('.studio-dock, #surpriseBtn, .page-stamp')) return;
     e.preventDefault(); e.stopPropagation();
     const [txt, bg] = STAMPS[stampIdx++ % STAMPS.length];
-    const rot = (Math.random() * 14 - 7).toFixed(1);
+    const rot = parseFloat((Math.random() * 14 - 7).toFixed(1));
     const el = document.createElement('div');
     el.className = 'page-stamp';
     el.textContent = txt;
@@ -750,19 +790,22 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     el.style.top = e.pageY + 'px';
     el.style.setProperty('--sr', rot + 'deg');
     el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
+    const item = {el, x:e.pageX, y:e.pageY, vx:0, vy:0, rot, vrot:0, bounces:0, opacity:1, falling:false};
     let drag = false, dx = 0, dy = 0;
     el.addEventListener('pointerdown', ev => {
+      if (item.falling) return;
       ev.stopPropagation(); drag = true; el.setPointerCapture(ev.pointerId);
       dx = ev.pageX - parseFloat(el.style.left); dy = ev.pageY - parseFloat(el.style.top);
     });
     el.addEventListener('pointermove', ev => {
       if (!drag) return;
-      el.style.left = (ev.pageX - dx) + 'px'; el.style.top = (ev.pageY - dy) + 'px';
+      item.x = ev.pageX - dx; item.y = ev.pageY - dy;
+      el.style.left = item.x + 'px'; el.style.top = item.y + 'px';
     });
     el.addEventListener('pointerup', () => { drag = false; });
-    el.addEventListener('dblclick', ev => { ev.stopPropagation(); el.remove(); stamps = stamps.filter(s => s !== el); });
+    el.addEventListener('dblclick', ev => { ev.stopPropagation(); el.remove(); stamps = stamps.filter(s => s !== item); });
     document.body.appendChild(el);
-    stamps.push(el);
+    stamps.push(item);
   };
 
   const attachTilt = () => {
@@ -876,7 +919,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
         cancelAnimationFrame(physRaf); physRaf = 0;
         strokes = []; curStroke = null;
         if (ctx && pad) ctx.clearRect(0, 0, pad.width, pad.height);
-        stamps.forEach(s => s.remove()); stamps = [];
+        stamps.forEach(s => s.el.remove()); stamps = [];
         document.querySelectorAll('.card-chip').forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.classList.remove('moved'); });
       } else if (act === 'exit') {
         toggleSurprise(false);
@@ -897,7 +940,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     window.removeEventListener('resize', resizePad);
     if (dock) { dock.remove(); dock = null; }
     if (pad) { pad.remove(); pad = null; ctx = null; }
-    stamps.forEach(s => s.remove()); stamps = [];
+    stamps.forEach(s => s.el.remove()); stamps = [];
     tiltCleanup.forEach(fn => fn()); tiltCleanup = [];
     delete document.body.dataset.paper;
     document.querySelectorAll('.card-chip').forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.classList.remove('moved'); });

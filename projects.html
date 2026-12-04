@@ -33,34 +33,16 @@ b{font-weight:600;color:var(--ink)}
 .sfoot a svg{width:13px;height:13px;flex:none}
 .sfoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sflinks{display:inline-flex;align-items:center;gap:14px}
-.main{padding:36px 0 64px}
-
-/* Compact Interactive Magnetic Vector-Field + Kinetic Filmstrip Banner (above title) */
-.hero-banner{position:relative;height:138px;border:1px solid var(--line);border-radius:12px;background:#fafbfd;margin:0 0 24px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:10px 14px 12px;user-select:none}
-.hero-banner canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.b-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
-.b-readout{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--mute);max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.b-readout i{width:7px;height:7px;border-radius:50%;background:#111;flex:none;transition:background .15s}
-.b-readout b{font-weight:600;color:var(--ink)}
-.b-hint{font-size:11px;color:var(--mute);background:rgba(255,255,255,.84);padding:3px 8px;border-radius:999px;white-space:nowrap}
-.dock-strip{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:5px;height:66px;padding:0 2px}
-.dock-tile{position:relative;flex:1 1 0;min-width:0;height:44px;border-radius:6px;overflow:hidden;border:1.2px solid rgba(15,23,42,.16);background:#fff;padding:0;cursor:pointer;transform-origin:center bottom;transition:transform .18s cubic-bezier(.22,1.35,.36,1),opacity .2s,border-color .15s,box-shadow .18s;box-shadow:0 2px 6px rgba(15,23,42,.06)}
-.dock-tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.dock-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cc,#111)}
-.dock-tile.dim{opacity:.24;filter:grayscale(.7)}
-.dock-tile.hi{border-color:#111;box-shadow:0 8px 18px rgba(15,23,42,.18);z-index:4}
-
-.head-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-h1{margin:0 0 4px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
-.lead{margin:0;font-size:14.5px;color:var(--mute)}
+.main{padding:44px 0 64px}
+h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.lead{margin:0 0 24px;font-size:15px;color:var(--mute)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .filters button{font:500 13px/1 "Inter Tight",sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:all .15s}
 .filters button:hover{border-color:var(--ink);color:var(--ink)}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
-.card{position:relative;display:flex;flex-direction:column;border-radius:10px;transition:box-shadow .25s,transform .25s}
+.card{position:relative;display:flex;flex-direction:column}
 .card[hidden]{display:none}
-.card.pulse{box-shadow:0 0 0 2px #111,0 12px 28px rgba(15,23,42,.1);transform:translateY(-2px);padding:8px;margin:-8px}
 .thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin-bottom:12px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card.click:hover .thumb img{transform:scale(1.02)}
@@ -73,7 +55,7 @@ h1{margin:0 0 4px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 .back{display:inline-flex;align-items:center;gap:6px;margin-top:42px;font-size:14px;color:var(--mute);text-decoration:none}
 .back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:24px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.snav .sep{display:none}.sfoot{display:none}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.b-hint{display:none}.hero-banner{height:126px}.dock-strip{overflow-x:auto;scrollbar-width:none}.dock-strip::-webkit-scrollbar{display:none}.dock-tile{flex:none;width:54px;height:38px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,22 +80,8 @@ h1{margin:0 0 4px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
   </div>
 </aside>
 <main class="main">
-  <div class="hero-banner" id="heroBanner" aria-label="Interactive magnetic project strip">
-    <canvas id="bannerField"></canvas>
-    <div class="b-top">
-      <div class="b-readout" id="bReadout"><i id="bDot"></i><span id="bTxt"><b>16 works</b> · scrub frames to preview, click to jump</span></div>
-      <span class="b-hint">click field for ripple ✦</span>
-    </div>
-    <div class="dock-strip" id="dockStrip"></div>
-  </div>
-
-  <div class="head-row">
-    <div>
-      <h1>All Projects</h1>
-      <p class="lead">Everything I’ve researched, designed, and shipped — cognitive AI studies, UX/UI products, and Obsidian plugins.</p>
-    </div>
-  </div>
-
+  <h1>All Projects</h1>
+  <p class="lead">Everything I’ve researched, designed, and shipped — cognitive AI studies, UX/UI products, and Obsidian plugins.</p>
   <div class="filters" role="group" aria-label="Filter projects by category">
     <button type="button" data-cat="all" aria-pressed="true">All (16)</button>
     <button type="button" data-cat="research" aria-pressed="false">Research (6)</button>
@@ -126,247 +94,88 @@ h1{margin:0 0 4px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 </div>
 <script>
 const ITEMS = [
-  {id:'hfpsych', short:'Priority Shift', cats:['research'],
+  {cats:['research'],
    img:'images/p/thumb-soon-hfpsych.jpg', meta:'Research · SNU HFPsych · Ongoing',
    title:'Can LLMs Keep Up When a Person’s Priorities Shift?',
    desc:'Designing scenarios and implicit-shift conditions to test whether LLMs track shifting human value priorities.'},
-  {id:'prism', short:'Stated vs. Revealed', cats:['research'], slug:'stated-vs-revealed',
+  {cats:['research'], slug:'stated-vs-revealed',
    img:'images/p/thumb-stated-vs-revealed-v4.jpg?v=4', meta:'Research · Nov 2026 · In progress',
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'Probes on Qwen-7B and Llama-8B hidden states recover priorities better than verbal readouts (ρ ≈ 0.21 vs. 0.13); Llama reads negations right only 4%.'},
-  {id:'fod', short:'Fit Over Depth', cats:['research'], slug:'fit-over-depth',
+  {cats:['research'], slug:'fit-over-depth',
    img:'images/p/thumb-fit-over-depth-v3.jpg?v=4', meta:'Research · CUAI 3rd Place · Jul – Sep 2026',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
    desc:'Verbatim maintenance rehearsal + ±1 local coherence repair ties Adaptive-k RAG (254 = 254, 0.439) with 14% fewer tokens.'},
-  {id:'bd', short:'Beyond Demographics', cats:['research'], slug:'beyond-demographics',
+  {cats:['research'], slug:'beyond-demographics',
    img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', meta:'Research · Apr – Aug 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Testing Nemotron-Personas-USA on 6,040 MovieLens 1M users: persona prose is nearly orthogonal to SVD taste (cos = 0.07).'},
-  {id:'classagent', short:'Class Agent', cats:['research'], slug:'class-agent',
+  {cats:['research'], slug:'class-agent',
    img:'images/p/thumb-class-agent-v3.jpg?v=6', meta:'Research · HCI/HAI · Mar – Jun 2026',
    title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights',
    desc:'Professor-configurable Socratic tutoring for students paired with concept-clustered Class Insights for instructors.'},
-  {id:'music', short:'Music Popularity', cats:['research'], slug:'music-popularity',
+  {cats:['research'], slug:'music-popularity',
    img:'images/p/thumb-music-popularity-v3.jpg?v=2', meta:'Research · Behavioral Data + App · Dec 2025 – Jan 2026',
    title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias',
    desc:'Residual analysis across 6,849 temporal-split tracks plus a live Sonic Analytics Streamlit companion app.'},
 
-  {id:'lucaus', short:'LUCAUS', cats:['design'], slug:'lucaus',
+  {cats:['design'], slug:'lucaus',
    img:'images/LUCAUS.png', meta:'UX/UI Design · Feb – Sep 2025',
    title:'LUCAUS: Keeping the Momentum',
    desc:'Festival web platform serving 21K+ students and behavioral analytics over 110K+ clickstream events.'},
-  {id:'niot', short:'니옷내옷', cats:['design'], slug:'niot-naeot',
+  {cats:['design'], slug:'niot-naeot',
    img:'images/ClosetSwap.png', meta:'UX/UI Design · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
    desc:'Clothing swap app replacing haggling with 7 price-tier badges, mutual likes, and LLM-generated listings.'},
-  {id:'danim', short:'Danim', cats:['design'], slug:'danim',
+  {cats:['design'], slug:'danim',
    img:'images/Danim.png', meta:'UX/UI Design · Dec 2023 – Feb 2024 · Launched',
    title:'Danim (다님): AI Travel Curation for Hidden Gems',
    desc:'Conversational AI travel curation shaped by 63 user interviews and 100+ early reviews.'},
-  {id:'friends', short:'Friends Quiz', cats:['design'], slug:'friends-image',
+  {cats:['design'], slug:'friends-image',
    img:'images/p/thumb-friends-image.jpg', meta:'UX/UI Design · 3D Characters · Nov 2023',
    title:'친구들이 생각하는 나는?: How Friends See Me',
    desc:'Shareable social impression quiz featuring 6 original Nomad-sculpted 3D animal characters and tactile mobile UI.'},
-  {id:'vebe', short:'VEBE', cats:['design'],
+  {cats:['design'],
    img:'images/p/thumb-vebe.jpg', meta:'UX/UI Design · Web Platform · Jul – Aug 2023',
    title:'VEBE: Vegan Beauty Platform for Foreign Residents in Korea',
    desc:'English-first vegan cosmetics discovery platform featuring INCIpedia ingredient breakdowns, vegan certification badges, and Korean retail links (Olive Young, Sephora, Coupang).'},
 
-  {id:'extbase', short:'Extended Base', cats:['product'], slug:'extended-base',
+  {cats:['product'], slug:'extended-base',
    img:'images/p/thumb-extended-base.jpg', meta:'Product · Obsidian Plugin · Jul – Sep 2026',
    title:'Extended Base: Notion-Style Views for Obsidian Bases',
    desc:'List, Board, and Feed views with nested folder groups for Obsidian Bases — 3,131 downloads, 17 releases.'},
-  {id:'typefold', short:'Typefold', cats:['product'], slug:'typefold',
+  {cats:['product'], slug:'typefold',
    img:'images/p/thumb-typefold.jpg', meta:'Product · Obsidian Plugin · Nov 2026',
    title:'Typefold: Folders Become Object Types',
    desc:'Folder-driven object types, boards, Home dashboard, and task calendar — 251 downloads in week one.'},
-  {id:'multiai', short:'Multi-AI Assistant', cats:['product'], slug:'multi-ai-assistant',
+  {cats:['product'], slug:'multi-ai-assistant',
    img:'images/p/thumb-multi-ai-assistant.jpg?v=2', meta:'Product · Obsidian Plugin · 2026',
    title:'Multi-AI Assistant: Ask Your Vault With Any LLM or Local CLI',
    desc:'Vault-grounded chat, quizzes, and flashcards across 4 cloud APIs and 2 local desktop CLIs, with 16 custom pixel-art companion personas.'},
-  {id:'comments', short:'Notion-Style Comments', cats:['product'], slug:'notion-style-comments',
+  {cats:['product'], slug:'notion-style-comments',
    img:'images/p/thumb-notion-style-comments.jpg?v=2', meta:'Product · Obsidian Plugin · 2026',
    title:'Notion-Style Comments: Margin Comments & Suggesting Mode',
    desc:'Side-by-side Notion/Linear margin comments and Google Docs-style Suggesting Mode stored inline as plain Markdown HTML comments (23 releases).'},
-  {id:'toolbar', short:'Selection Toolbar', cats:['product'], slug:'notion-selection-toolbar',
+  {cats:['product'], slug:'notion-selection-toolbar',
    img:'images/p/thumb-notion-selection-toolbar.jpg', meta:'Product · Obsidian Plugin',
    title:'Notion Selection Toolbar',
    desc:'Floating formatting, color, and comment toolbar on text selection — 897 community downloads.'},
 ];
 
-const CAT_COL = {research:'#4A4FC4', design:'#0F7F6C', product:'#B45309'};
 const grid = document.getElementById('projects-grid');
-grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" id="card-${p.id}" data-id="${p.id}" data-cats="${p.cats.join(' ')}">
+grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" data-cats="${p.cats.join(' ')}">
   <div class="thumb"><img src="${p.img}" alt="" loading="lazy"></div>
   <div class="meta">${p.meta}</div>
   <h2 class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</h2>
   <p class="desc">${p.desc}</p>
 </article>`).join('');
 
-/* ---- Compact Interactive Banner: Magnetic Vector-Field + Kinetic Filmstrip Dock ---- */
-const banner = document.getElementById('heroBanner');
-const cv = document.getElementById('bannerField');
-const dockStrip = document.getElementById('dockStrip');
-const bDot = document.getElementById('bDot');
-const bTxt = document.getElementById('bTxt');
-let activeCat = 'all', accentHex = '#4A4FC4';
-
-const defaultReadout = () => {
-  const n = activeCat === 'all' ? ITEMS.length : ITEMS.filter(p => p.cats.includes(activeCat)).length;
-  const lbl = activeCat === 'all' ? `${n} works` : `${n} ${activeCat} works`;
-  bDot.style.background = CAT_COL[activeCat] || '#111';
-  bTxt.innerHTML = `<b>${lbl}</b> · scrub frames to preview, click to jump`;
-};
-
-const tiles = ITEMS.map((p, idx) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'dock-tile';
-  btn.dataset.id = p.id;
-  btn.dataset.cats = p.cats.join(' ');
-  btn.style.setProperty('--cc', CAT_COL[p.cats[0]]);
-  btn.setAttribute('aria-label', p.title);
-  btn.innerHTML = `<img src="${p.img}" alt="">`;
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    const card = document.getElementById('card-' + p.id);
-    if (!card) return;
-    if (card.hidden) { applyFilter('all'); history.replaceState(null, '', 'projects.html'); }
-    card.scrollIntoView({behavior:'smooth', block:'center'});
-    card.classList.add('pulse');
-    setTimeout(() => card.classList.remove('pulse'), 1400);
-  });
-  dockStrip.appendChild(btn);
-  return {btn, p, idx};
-});
-
-/* Smooth macOS-dock Gaussian magnification across the 16 frames */
-const resetDock = () => {
-  tiles.forEach(({btn}) => { btn.style.transform = ''; btn.classList.remove('hi'); });
-  defaultReadout();
-};
-const magnifyAt = clientX => {
-  let closest = null, bestD = 1e9;
-  tiles.forEach(({btn, p}) => {
-    const r = btn.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const d = Math.abs(clientX - cx);
-    const w = Math.exp(-(d * d) / (2 * 64 * 64));
-    const sc = 1 + w * 0.56;
-    const ty = -w * 11;
-    btn.style.transform = `translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`;
-    btn.classList.toggle('hi', d < r.width * 0.58);
-    if (d < bestD) { bestD = d; closest = p; }
-  });
-  if (closest && bestD < 52) {
-    accentHex = CAT_COL[closest.cats[0]];
-    bDot.style.background = accentHex;
-    bTxt.innerHTML = `<b>${closest.short}</b> · ${closest.meta}`;
-  }
-};
-dockStrip.addEventListener('pointermove', e => magnifyAt(e.clientX));
-dockStrip.addEventListener('pointerleave', resetDock);
-
-/* Bidirectional hover: hovering a project card highlights its tile in the top banner */
-document.querySelectorAll('.card').forEach(card => {
-  const match = tiles.find(t => t.p.id === card.dataset.id);
-  if (!match) return;
-  card.addEventListener('pointerenter', () => {
-    match.btn.style.transform = 'translateY(-9px) scale(1.38)';
-    match.btn.classList.add('hi');
-    accentHex = CAT_COL[match.p.cats[0]];
-    bDot.style.background = accentHex;
-    bTxt.innerHTML = `<b>${match.p.short}</b> · ${match.p.meta}`;
-  });
-  card.addEventListener('pointerleave', resetDock);
-});
-
-/* Living Magnetic Vector-Field Canvas with click-to-ripple shockwaves */
-const ctx = cv.getContext('2d');
-let W = 0, H = 0, ptr = null, ripples = [], raf = 0;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const fitField = () => {
-  const r = banner.getBoundingClientRect();
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  W = r.width; H = r.height;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawField(performance.now());
-};
-
-const drawField = now => {
-  ctx.clearRect(0, 0, W, H);
-  ripples = ripples.filter(rp => now - rp.t < 1100);
-  const step = 24;
-  for (let y = 14; y < H - 6; y += step) {
-    for (let x = 16; x < W - 8; x += step) {
-      let ang = 0.28 * Math.sin(x * 0.014 + now * 0.0007) + 0.18 * Math.cos(y * 0.025);
-      let prox = 0;
-      if (ptr) {
-        const dx = ptr.x - x, dy = ptr.y - y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 170) {
-          prox = 1 - dist / 170;
-          ang = Math.atan2(dy, dx);
-        }
-      }
-      let push = 0;
-      for (const rp of ripples) {
-        const age = (now - rp.t) / 1000;
-        const rad = age * 420;
-        const dist = Math.hypot(x - rp.x, y - rp.y);
-        const band = Math.exp(-Math.pow((dist - rad) / 36, 2)) * (1 - age / 1.1);
-        if (band > 0.02) {
-          push = Math.max(push, band);
-          ang += band * 2.2;
-        }
-      }
-      const len = 4.2 + prox * 5.2 + push * 5.5;
-      const alpha = 0.20 + prox * 0.62 + push * 0.65;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(ang);
-      ctx.strokeStyle = (prox > 0.12 || push > 0.12) ? accentHex : '#94a3b8';
-      ctx.globalAlpha = Math.min(0.95, alpha);
-      ctx.lineWidth = (prox > 0.25 || push > 0.2) ? 1.55 : 1.05;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-len * 0.5, 0);
-      ctx.lineTo(len * 0.5, 0);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-  if (!reduce && (ptr || ripples.length)) raf = requestAnimationFrame(drawField);
-  else raf = 0;
-};
-
-const wakeField = () => { if (!raf && !reduce) raf = requestAnimationFrame(drawField); };
-banner.addEventListener('pointermove', e => {
-  const r = banner.getBoundingClientRect();
-  ptr = {x: e.clientX - r.left, y: e.clientY - r.top};
-  wakeField();
-});
-banner.addEventListener('pointerleave', () => { ptr = null; drawField(performance.now()); });
-banner.addEventListener('click', e => {
-  const r = banner.getBoundingClientRect();
-  ripples.push({x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now()});
-  wakeField();
-});
-window.addEventListener('resize', fitField);
-
 const applyFilter = cat => {
-  activeCat = cat;
-  accentHex = CAT_COL[cat] || '#4A4FC4';
   document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
   document.querySelectorAll('.card').forEach(c => {
     const cats = c.dataset.cats.split(' ');
     c.hidden = (cat !== 'all' && !cats.includes(cat));
   });
-  tiles.forEach(({btn, p}) => btn.classList.toggle('dim', cat !== 'all' && !p.cats.includes(cat)));
-  defaultReadout();
-  drawField(performance.now());
 };
 document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
   applyFilter(b.dataset.cat);
@@ -377,7 +186,6 @@ const syncHash = () => {
   applyFilter(['research', 'design', 'product'].includes(h) ? h : 'all');
 };
 window.addEventListener('hashchange', syncHash);
-fitField();
 syncHash();
 </script>
 </body>
