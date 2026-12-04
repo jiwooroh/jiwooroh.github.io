@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Projects · Jiwoo Roh</title>
+<meta name="description" content="Complete project archive of Jiwoo Roh — research, UX/UI design, and Obsidian plugins.">
+<link rel="icon" href="icons/j.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/j-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="icons/j-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="icons/j-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--body:#2a2a2a;--mute:#7a7a7f;--line:#e8e8ea;--soft:#f5f5f6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font:400 16px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+b{font-weight:600;color:var(--ink)}
+.shell{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,920px) minmax(40px,.35fr);gap:0 56px;max-width:1440px;margin:0 auto;padding:0 40px}
+.side{position:sticky;top:0;height:100vh;padding:44px 0 36px;display:flex;flex-direction:column}
+.side .name{font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
+.snav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:8px}
+.snav a{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;align-self:flex-start;border-bottom:1px solid transparent;padding-bottom:1px}
+.snav a:hover,.snav a.on{border-bottom-color:var(--ink)}
+.sfoot{font-size:13px;font-weight:500;color:var(--mute);line-height:1.8}
+.sfoot a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--mute)}
+.sfoot a svg{width:13px;height:13px;flex:none}
+.sfoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sflinks{display:inline-flex;align-items:center;gap:14px}
+.main{padding:44px 0 64px}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{margin:8px 0 10px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.lead{margin:0 0 24px;font-size:15px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.filters button{font:500 13px/1 "Inter Tight",sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:all .15s}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}
+.card{position:relative;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin-bottom:12px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.card.click:hover .thumb img{transform:scale(1.02)}
+.meta{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.title{font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px}
+.title a{text-decoration:none;color:inherit}
+.card.click .title a::after{content:"";position:absolute;inset:0}
+.card.click:hover .title a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.desc{font-size:13.5px;color:var(--mute);margin:0;line-height:1.55}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:42px;font-size:14px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:24px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <a class="name" href="./">Jiwoo Roh</a>
+  <nav class="snav">
+    <a href="./#top">About</a>
+    <a href="./#research">Research</a>
+    <a href="./#design">UX/UI</a>
+    <a href="./#product">Product</a>
+    <a href="./#experience">Experience</a>
+    <a href="projects.html" class="on">All Projects</a>
+    <a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a>
+  </nav>
+  <div class="sfoot">
+    <span class="sflinks">
+      <a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a>
+      <a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+    </span><br>© 2026 Jiwoo Roh
+  </div>
+</aside>
+<main class="main">
+  <div class="kicker">Archive</div>
+  <h1>All Projects</h1>
+  <p class="lead">Everything in one place — research papers, course &amp; exploratory studies, UX/UI products, and Obsidian plugins.</p>
+  <div class="filters" role="group" aria-label="Filter projects by category">
+    <button type="button" data-cat="all" aria-pressed="true">All (12)</button>
+    <button type="button" data-cat="research" aria-pressed="false">Research (6)</button>
+    <button type="button" data-cat="design" aria-pressed="false">UX/UI Design (3)</button>
+    <button type="button" data-cat="product" aria-pressed="false">Product (3)</button>
+  </div>
+  <div class="grid" id="archive-grid"></div>
+  <a class="back" href="./">← Back to home</a>
+</main>
+</div>
+<script>
+const ITEMS = [
+  {cat:'research', img:'images/p/thumb-soon-hfpsych.jpg', meta:'Research · SNU HFPsych · Ongoing', title:'Can LLMs Keep Up When a Person’s Priorities Shift?', desc:'Designing scenarios and implicit-shift conditions to test whether LLMs track shifting human value priorities.'},
+  {cat:'research', slug:'stated-vs-revealed', img:'images/p/thumb-stated-vs-revealed-v4.jpg?v=4', meta:'Research · Nov 2026 · In progress', title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words', desc:'Probes on Qwen-7B and Llama-8B hidden states recover priorities better than verbal readouts (ρ ≈ 0.21 vs. 0.13); Llama reads negations right only 4%.'},
+  {cat:'research', slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth-v3.jpg?v=4', meta:'Research · CUAI 3rd Place · Aug 2026', title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA', desc:'Verbatim maintenance rehearsal + ±1 local coherence repair ties Adaptive-k RAG (254 = 254, 0.439) with 14% fewer tokens.'},
+  {cat:'research', slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', meta:'Research · Apr – Aug 2026', title:'Beyond Demographics: Do Personas Predict Taste?', desc:'Testing Nemotron-Personas-USA on 6,040 MovieLens 1M users: persona prose is nearly orthogonal to SVD taste (cos = 0.07).'},
+  {cat:'research', slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=2', meta:'Research · Course Project · Mar – Jun 2026', title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights', desc:'Configurable Socratic tutoring for students paired with concept-clustered Class Insights for instructors.'},
+  {cat:'research', slug:'music-popularity', img:'images/p/thumb-music-popularity-v3.jpg?v=2', meta:'Research · Dec 2025 – Jan 2026', title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias', desc:'Residual analysis across 6,849 temporal-split tracks plus a live Sonic Analytics Streamlit companion app.'},
+  {cat:'design', slug:'lucaus', img:'images/LUCAUS.png', meta:'UX/UI Design · Feb – Sep 2025', title:'LUCAUS: Keeping the Momentum', desc:'Festival web platform serving 21K+ students and behavioral analytics over 110K+ clickstream events.'},
+  {cat:'design', slug:'niot-naeot', img:'images/ClosetSwap.png', meta:'UX/UI Design · Feb 2024 – Feb 2025 · Launched', title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling', desc:'Clothing swap app replacing haggling with 7 price-tier badges, mutual likes, and LLM-generated listings.'},
+  {cat:'design', slug:'danim', img:'images/Danim.png', meta:'UX/UI Design · Dec 2023 – Feb 2024 · Launched', title:'Danim (다님): AI Travel Curation for Hidden Gems', desc:'Conversational AI travel curation shaped by user testing and 100+ early reviews.'},
+  {cat:'product', slug:'extended-base', img:'images/p/thumb-extended-base.jpg', meta:'Product · Obsidian Plugin', title:'Extended Base: Notion-Style Views for Obsidian Bases', desc:'List, Board, and Feed views with nested folder groups for Obsidian Bases — 3,131 downloads, 17 releases.'},
+  {cat:'product', slug:'typefold', img:'images/p/thumb-typefold.jpg', meta:'Product · Obsidian Plugin · Nov 2026', title:'Typefold: Folders Become Object Types', desc:'Folder-driven object types, boards, Home dashboard, and task calendar — 251 downloads in week one.'},
+  {cat:'product', slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', meta:'Product · Obsidian Plugin', title:'Notion Selection Toolbar', desc:'Floating formatting, color, and comment toolbar on text selection — 897 community downloads.'},
+];
+const grid = document.getElementById('archive-grid');
+grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" data-cat="${p.cat}">
+  <div class="thumb"><img src="${p.img}" alt="" loading="lazy"></div>
+  <div class="meta">${p.meta}</div>
+  <h2 class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</h2>
+  <p class="desc">${p.desc}</p>
+</article>`).join('');
+const applyFilter = cat => {
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
+  document.querySelectorAll('.card').forEach(c => c.hidden = (cat !== 'all' && c.dataset.cat !== cat));
+};
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.cat)));
+const h = location.hash.replace('#', '');
+if (['research', 'design', 'product'].includes(h)) applyFilter(h);
+</script>
+</body>
+</html>

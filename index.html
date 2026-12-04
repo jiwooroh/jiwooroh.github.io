@@ -119,9 +119,15 @@ h1 .m{color:var(--mute)}
 
 /* lists */
 h2{margin:0 0 6px;font-size:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#000}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 6px}
+.sec-head h2{margin:0}
+.sec-actions{display:inline-flex;align-items:center;gap:14px}
+.show-all,.see-archive{font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.show-all:hover,.see-archive:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 section{margin-bottom:48px}
 .item{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;padding:26px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
+.item:last-child,.item.last-vis{border-bottom:0}
+.item.more[hidden]{display:none}
 .item.click{position:relative}
 .item.click .title a{text-decoration:none;color:inherit}
 .item.click .title a::after{content:"";position:absolute;inset:0}
@@ -338,9 +344,9 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     </ul>
   </details>
 
-  <section id="research" aria-labelledby="h-research"><h2 id="h-research">Research</h2><div id="research-list"></div></section>
-  <section id="design" aria-labelledby="h-design"><h2 id="h-design">UX/UI Design</h2><div id="design-list"></div></section>
-  <section id="product" aria-labelledby="h-product"><h2 id="h-product">Product</h2><div id="product-list"></div></section>
+  <section id="research" aria-labelledby="h-research"><div class="sec-head"><h2 id="h-research">Research</h2><div class="sec-actions"><button type="button" class="show-all" data-for="research-list" aria-expanded="false"></button><a class="see-archive" href="projects.html#research">Archive →</a></div></div><div id="research-list"></div></section>
+  <section id="design" aria-labelledby="h-design"><div class="sec-head"><h2 id="h-design">UX/UI Design</h2><div class="sec-actions"><button type="button" class="show-all" data-for="design-list" aria-expanded="false"></button></div></div><div id="design-list"></div></section>
+  <section id="product" aria-labelledby="h-product"><div class="sec-head"><h2 id="h-product">Product</h2><div class="sec-actions"><button type="button" class="show-all" data-for="product-list" aria-expanded="false"></button></div></div><div id="product-list"></div></section>
   <section id="experience" aria-labelledby="h-experience">
     <h2 id="h-experience">Experience &amp; Honors</h2>
     <div class="exp-group">
@@ -393,14 +399,14 @@ const research = [
  title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
  desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the retellings held 0.439 accuracy (tying RAG with 14% fewer tokens).',
  links:[['paper','https://github.com/jiwooroh/fit-over-depth/blob/master/docs/paper/CUAI_하계컨퍼런스_NLP1팀_노지우_shortpaper.pdf','Paper'],['code',GH+'fit-over-depth']]},
-  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v5.jpg?v=4', fit:1, venue:'Independent research · Apr – Aug 2026',
+  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', fit:1, venue:'Independent research · Apr – Aug 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean study code'],['paper',GH+'beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md','Korean study report']]},
-  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=2', fit:1, venue:'Team lead · HCI/HAI course project · Mar – Jun 2026',
+  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=2', fit:1, more:1, venue:'Team lead · HCI/HAI course project · Mar – Jun 2026',
    title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
-  {slug:'music-popularity', img:'images/p/thumb-music-popularity-v3.jpg?v=2', fit:1, venue:'Solo research · Behavioral data analysis + Streamlit app · Dec 2025 – Jan 2026',
+  {slug:'music-popularity', img:'images/p/thumb-music-popularity-v3.jpg?v=2', fit:1, more:1, venue:'Solo research · Behavioral data analysis + Streamlit app · Dec 2025 – Jan 2026',
    title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias',
    desc:'Modeled popularity across 6,849 temporal-split tracks and analyzed prediction residuals to see why models fail. <b>Audio features alone explained near-zero variance (R² = 0.003 vs. 0.198)</b>, niche genres were systematically underrated, and a companion <b>Streamlit app</b> gives genre-specific production advice (“Doctor’s Orders”) from uploaded audio.',
    links:[['code',GH+'what-drives-music-popularity','Analysis code'],['code',GH+'Sonic-Analytics-Hit-Predictor','App code'],['web','https://sonic-analytics-hit-predictor.streamlit.app','Streamlit app']]},
@@ -413,7 +419,7 @@ const design = [
   {slug:'niot-naeot', img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
    desc:'In a 300-person survey, 64% of owned clothes went unworn, and 45 interviews showed trust and price blocked swaps. <b>Seven price-tier badges replace haggling</b>, a mutual like connects two people right away, and an LLM writes the listing from a link or item name.', links:[]},
-  {slug:'danim', img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
+  {slug:'danim', img:'images/Danim.png', more:1, venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
    title:'Danim (다님): AI Travel Curation for Hidden Gems',
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[['prototype','https://www.figma.com/proto/hV6FxqiifEG2X85qc1tJoG/DANIM?node-id=84-8061&starting-point-node-id=84%3A8061&scaling=contain&content-scaling=responsive&show-proto-sidebar=1&page-id=33%3A2']]},
 ];
@@ -422,14 +428,14 @@ const product = [
    title:'Extended Base: Notion-Style Views for Obsidian Bases',
    desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
    links:[['code',GH+'extended-base']]},
-  {slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', venue:'Obsidian plugin · Built from scratch',
-   title:'Notion Selection Toolbar',
-   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
-   links:[['code',GH+'notion-selection-toolbar']]},
   {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
    title:'Typefold: Folders Become Object Types',
    desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
    links:[['code',GH+'obsidian-typefold']]},
+  {slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', more:1, venue:'Obsidian plugin · Built from scratch',
+   title:'Notion Selection Toolbar',
+   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
+   links:[['code',GH+'notion-selection-toolbar']]},
 ];
 /* ====================================================== */
 
@@ -440,13 +446,38 @@ const ICON = {
   prototype:'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1" width="6" height="10" rx="1.2"/><path d="M5.2 9h1.6"/></svg>'
 };
 const LABEL = {code:'Code', paper:'Paper', web:'Webpage', prototype:'Prototype'};
-const row = p => `<article class="item${p.slug ? ' click' : ''}">
+const row = p => `<article class="item${p.slug ? ' click' : ''}${p.more ? ' more' : ''}"${p.more ? ' hidden' : ''}>
   <div class="thumb${p.fit ? ' fit' : ''}">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
   <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
+const syncSection = (id, open) => {
+  const wrap = document.getElementById(id);
+  const items = [...wrap.querySelectorAll('.item')];
+  items.forEach(el => {
+    if (el.classList.contains('more')) el.hidden = !open;
+    el.classList.remove('last-vis');
+  });
+  const vis = items.filter(el => !el.hidden);
+  if (vis.length) vis[vis.length - 1].classList.add('last-vis');
+  const btn = document.querySelector(`.show-all[data-for="${id}"]`);
+  if (!btn) return;
+  const hiddenCount = items.filter(el => el.classList.contains('more')).length;
+  if (!hiddenCount) { btn.hidden = true; return; }
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? 'Show less ↑' : `Show all (${items.length}) ↓`;
+};
 [['research-list',research],['design-list',design],['product-list',product]]
-  .forEach(([id,list]) => document.getElementById(id).innerHTML = list.map(row).join(''));
+  .forEach(([id,list]) => {
+    document.getElementById(id).innerHTML = list.map(row).join('');
+    syncSection(id, false);
+  });
+document.querySelectorAll('.show-all').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    syncSection(btn.dataset.for, open);
+  });
+});
 
 /* menu */
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
