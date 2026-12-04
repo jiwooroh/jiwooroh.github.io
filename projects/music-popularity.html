@@ -20,12 +20,12 @@ section{margin:0 0 44px}
 section p{margin:0 0 14px}
 section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
-.rows{margin:0 0 18px}
-.rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.rows{margin:20px 0 32px}
+.rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
 .rows>div:last-child{border-bottom:1px solid var(--line)}
-.rows dt{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);padding-top:2px}
+.rows dt{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink);padding-top:2px}
 .rows dd{margin:0}
-.tbl{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14.5px}
+.tbl{width:100%;border-collapse:collapse;margin:20px 0 30px;font-size:14.5px}
 .tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
 .tbl th{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line)}
 .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -33,7 +33,7 @@ ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
 figure img{display:block;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
 .pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
 .pn a{text-decoration:none;color:var(--mute)}
-section b{color:var(--ink);font-weight:600}section strong{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1.8px}
+section b,section strong{color:var(--ink);font-weight:600}u{text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 section a{text-decoration-color:var(--accent)}
 ::selection{background:var(--accent-soft)}
 li::marker{color:var(--accent)}
@@ -90,7 +90,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 </div>
 
 <section><h2>Abstract</h2>
-<p>Music-popularity studies typically optimize hit prediction from acoustic or metadata features, yet leave most real-world variance unexplained. Across <b>6,849 tracks split strictly by release chronology</b> (5,479 earlier releases for training, 1,370 later releases held out), I show that <strong>audio features alone explain virtually none of track popularity (R² = 0.003, MAE = 14.17)</strong>, while adding artist reputation and prior-release momentum reaches only <b>R² = 0.198 (MAE = 12.07)</b> — leaving <b>80.2% of variance outside pre-release signals</b>. Rather than treating prediction error as noise, I analyze the <b>residuals (actual − predicted)</b> to expose structural discovery gaps: roughly <b>20% of tracks</b> sit in the top or bottom 10% tails, where niche genres (Classical +3.75 pp, Children’s Music +2.06 pp, Metal +1.78 pp, Country +1.37 pp) are systematically underexposed despite matching artist baselines, whereas mainstream genres are amplified. Finally, I translate the 9,544-track audio-preview corpus into a live Streamlit producer tool (<b>Sonic Analytics: Hit Predictor</b>) that extracts <code>librosa</code> features, predicts a 0–100 score, and prescribes genre-specific “Doctor’s Orders” edits.</p>
+<p>Music-popularity studies typically optimize hit prediction from acoustic or metadata features, yet leave most real-world variance unexplained. Across <b>6,849 tracks split strictly by release chronology</b> (5,479 earlier releases for training, 1,370 later releases held out), I show that <b><u>audio features alone explain virtually none of track popularity (R² = 0.003, MAE = 14.17)</u></b>, while adding artist reputation and prior-release momentum reaches only <b>R² = 0.198 (MAE = 12.07)</b> — leaving <b>80.2% of variance outside pre-release signals</b>. Rather than treating prediction error as noise, I analyze the <b>residuals (actual − predicted)</b> to expose structural discovery gaps: roughly <b>20% of tracks</b> sit in the top or bottom 10% tails, where niche genres (Classical +3.75 pp, Children’s Music +2.06 pp, Metal +1.78 pp, Country +1.37 pp) are systematically underexposed despite matching artist baselines, whereas mainstream genres are amplified. Finally, I translate the 9,544-track audio-preview corpus into a live Streamlit producer tool (<b>Sonic Analytics: Hit Predictor</b>) that extracts <code>librosa</code> features, predicts a 0–100 score, and prescribes genre-specific “Doctor’s Orders” edits.</p>
 </section>
 
 <section><h2>Research question</h2>
@@ -108,7 +108,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 </section>
 
 <section><h2>Baseline modeling: audio vs. reputation vs. momentum</h2>
-<p>Evaluated on the held-out future releases (n = 1,370), <b>acoustic features alone have virtually zero predictive power (R² = 0.003)</b>. Artist reputation establishes a modest cumulative-advantage baseline (R² = 0.104), and adding prior-release momentum nearly doubles explained variance to <b>R² = 0.198 (MAE = 12.07)</b>. Yet even the strongest pre-release model leaves <strong>80.2% of popularity variance unexplained</strong> — pointing to platform exposure, playlisting, timing, and viral dynamics outside intrinsic track properties.</p>
+<p>Evaluated on the held-out future releases (n = 1,370), <b>acoustic features alone have virtually zero predictive power (R² = 0.003)</b>. Artist reputation establishes a modest cumulative-advantage baseline (R² = 0.104), and adding prior-release momentum nearly doubles explained variance to <b>R² = 0.198 (MAE = 12.07)</b>. Yet even the strongest pre-release model leaves <b><u>80.2% of popularity variance unexplained</u></b> — pointing to platform exposure, playlisting, timing, and viral dynamics outside intrinsic track properties.</p>
 <table class="tbl">
   <thead><tr><th>Baseline Model</th><th>Pre-Release Features</th><th class="num">Test R²</th><th class="num">Test MAE</th></tr></thead>
   <tbody>
