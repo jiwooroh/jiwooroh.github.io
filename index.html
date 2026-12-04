@@ -184,17 +184,17 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(min-width:1000px){
   body[data-layout=sidebar] header{display:none}
   body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
-  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;padding:26px 0 36px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
-  body[data-layout=sidebar] .side::-webkit-scrollbar{display:none}
+  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;height:100dvh;padding:22px 0 22px;overflow:hidden}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
   body[data-layout=sidebar] .photo{--pw:260px}
-  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+  @media(max-height:700px){body[data-layout=sidebar] .photo{--pw:210px}body[data-layout=sidebar] .side{gap:8px;padding:16px 0 16px}}
+  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:5px;margin-top:auto}
   body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
   body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:6px 0 3px}
+  body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:5px 0 3px}
   body[data-layout=sidebar] .side-nav a.sub{color:var(--mute);font-weight:500}
   body[data-layout=sidebar] .side-nav a.sub:hover{color:var(--ink)}
-  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}
+  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:16px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}
   body[data-layout=sidebar] .side-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
   body[data-layout=sidebar] .side-links a svg{width:13px;height:13px;flex:none}
   body[data-layout=sidebar] .side-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -592,7 +592,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
 
   let dock = null, pad = null, ctx = null, stamps = [], paperIdx = 0;
   let tool = 'none', ink = INKS[1], brushSize = 'm', drawing = false;
-  let strokes = [], curStroke = null, physRaf = 0;
+  let strokes = [], bodies = [], curStroke = null, physRaf = 0;
   let stampIdx = 0, tiltCleanup = [];
 
   /* Corner chips: peel & drag off card corners, double-click to snap back */
@@ -626,33 +626,41 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     });
   });
 
+  const drawStrokePath = (s, opMul) => {
+    if (!s.pts.length) return;
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    ctx.lineWidth = s.width;
+    ctx.globalAlpha = s.alpha * opMul;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (s.pts.length === 1) {
+      ctx.beginPath();
+      ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+      for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
+      ctx.stroke();
+    }
+  };
+
   const renderStrokes = () => {
     if (!ctx || !pad) return;
     ctx.clearRect(0, 0, pad.width, pad.height);
     for (const s of strokes) {
-      if (!s.pts.length || s.opacity <= 0.01) continue;
       ctx.save();
-      ctx.strokeStyle = s.color;
-      ctx.fillStyle = s.color;
-      ctx.lineWidth = s.width;
-      ctx.globalAlpha = s.alpha * s.opacity;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      if (s.falling) {
-        ctx.translate(s.cx + s.ox, s.cy + s.oy);
-        ctx.rotate(s.rot);
-        ctx.translate(-s.cx, -s.cy);
-      }
-      if (s.pts.length === 1) {
-        ctx.beginPath();
-        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 0.5, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(s.pts[0][0], s.pts[0][1]);
-        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
-        ctx.stroke();
-      }
+      drawStrokePath(s, 1);
+      ctx.restore();
+    }
+    for (const b of bodies) {
+      if (b.opacity <= 0.01) continue;
+      ctx.save();
+      ctx.translate(b.cx + b.ox, b.cy + b.oy);
+      ctx.rotate(b.rot);
+      ctx.translate(-b.cx, -b.cy);
+      for (const s of b.parts) drawStrokePath(s, b.opacity);
       ctx.restore();
     }
   };
@@ -660,27 +668,26 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const stepPhysics = () => {
     const floorY = window.scrollY + window.innerHeight - 24;
     let alive = false;
-    for (const s of strokes) {
-      if (!s.falling) continue;
-      s.vy += 0.72;
-      s.ox += s.vx;
-      s.oy += s.vy;
-      s.rot += s.vrot;
-      const lowestY = s.maxY + s.oy;
+    for (const b of bodies) {
+      b.vy += 0.72;
+      b.ox += b.vx;
+      b.oy += b.vy;
+      b.rot += b.vrot;
+      const lowestY = b.maxY + b.oy;
       if (lowestY >= floorY) {
-        s.oy = floorY - s.maxY;
-        s.vy = -Math.abs(s.vy) * 0.54;
-        s.vx *= 0.84;
-        s.vrot *= 0.78;
-        if (Math.abs(s.vy) < 2.2) s.vy = 0;
-        s.bounces++;
+        b.oy = floorY - b.maxY;
+        b.vy = -Math.abs(b.vy) * 0.54;
+        b.vx *= 0.84;
+        b.vrot *= 0.78;
+        if (Math.abs(b.vy) < 2.2) b.vy = 0;
+        b.bounces++;
       }
-      if (s.bounces >= 2 || (s.bounces >= 1 && Math.abs(s.vy) < 1.2)) {
-        s.opacity -= 0.028;
+      if (b.bounces >= 2 || (b.bounces >= 1 && Math.abs(b.vy) < 1.2)) {
+        b.opacity -= 0.028;
       }
-      if (s.opacity > 0.01) alive = true;
+      if (b.opacity > 0.01) alive = true;
     }
-    strokes = strokes.filter(s => !s.falling || s.opacity > 0.01);
+    bodies = bodies.filter(b => b.opacity > 0.01);
     renderStrokes();
 
     for (const st of stamps) {
@@ -709,32 +716,95 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     }
     stamps = stamps.filter(st => !st.falling || st.opacity > 0.01);
 
-    if (alive && (strokes.some(s => s.falling) || stamps.some(st => st.falling))) {
+    if (alive && (bodies.length || stamps.some(st => st.falling))) {
       physRaf = requestAnimationFrame(stepPhysics);
     } else {
       physRaf = 0;
     }
   };
 
+  /* Geometry helpers so overlapping/touching strokes fall together as one rigid group */
+  const ptSegDistSq = (px, py, x1, y1, x2, y2) => {
+    const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+    let t = l2 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    const nx = x1 + t * dx, ny = y1 + t * dy;
+    return (px - nx) * (px - nx) + (py - ny) * (py - ny);
+  };
+  const segsCross = (a, b, c, d) => {
+    const ccw = (p, q, r) => (r[1] - p[1]) * (q[0] - p[0]) > (q[1] - p[1]) * (r[0] - p[0]);
+    return ccw(a, c, d) !== ccw(b, c, d) && ccw(a, b, c) !== ccw(a, b, d);
+  };
+  const strokeBox = s => {
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (const [x, y] of s.pts) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    return {minX, maxX, minY, maxY};
+  };
+  const strokesOverlap = (a, ba, b, bb) => {
+    const padDist = (a.width + b.width) * 0.5 + 8;
+    if (ba.maxX + padDist < bb.minX || bb.maxX + padDist < ba.minX ||
+        ba.maxY + padDist < bb.minY || bb.maxY + padDist < ba.minY) return false;
+    const threshSq = padDist * padDist;
+    const pa = a.pts, pb = b.pts;
+    const na = Math.max(1, pa.length - 1), nb = Math.max(1, pb.length - 1);
+    for (let i = 0; i < na; i++) {
+      const a1 = pa[i], a2 = pa[Math.min(i + 1, pa.length - 1)];
+      for (let j = 0; j < nb; j++) {
+        const b1 = pb[j], b2 = pb[Math.min(j + 1, pb.length - 1)];
+        if (pa.length > 1 && pb.length > 1 && segsCross(a1, a2, b1, b2)) return true;
+        if (ptSegDistSq(a1[0], a1[1], b1[0], b1[1], b2[0], b2[1]) <= threshSq ||
+            ptSegDistSq(b1[0], b1[1], a1[0], a1[1], a2[0], a2[1]) <= threshSq) return true;
+      }
+    }
+    return false;
+  };
+
   const dropStrokes = () => {
     let dropped = false;
-    for (const s of strokes) {
-      if (s.falling || !s.pts.length) continue;
-      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-      for (const [x, y] of s.pts) {
-        if (x < minX) minX = x; if (x > maxX) maxX = x;
-        if (y < minY) minY = y; if (y > maxY) maxY = y;
+    const pending = strokes.filter(s => s.pts.length);
+    if (pending.length) {
+      const boxes = pending.map(strokeBox);
+      const seen = new Array(pending.length).fill(false);
+      for (let i = 0; i < pending.length; i++) {
+        if (seen[i]) continue;
+        const comp = [];
+        const q = [i]; seen[i] = true;
+        while (q.length) {
+          const u = q.shift();
+          comp.push(u);
+          for (let v = 0; v < pending.length; v++) {
+            if (!seen[v] && strokesOverlap(pending[u], boxes[u], pending[v], boxes[v])) {
+              seen[v] = true;
+              q.push(v);
+            }
+          }
+        }
+        let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+        const parts = comp.map(idx => {
+          const bx = boxes[idx];
+          if (bx.minX < minX) minX = bx.minX; if (bx.maxX > maxX) maxX = bx.maxX;
+          if (bx.minY < minY) minY = bx.minY; if (bx.maxY > maxY) maxY = bx.maxY;
+          return pending[idx];
+        });
+        bodies.push({
+          parts,
+          cx: (minX + maxX) * 0.5,
+          cy: (minY + maxY) * 0.5,
+          maxY,
+          ox: 0, oy: 0,
+          vx: (Math.random() - 0.5) * 6.5,
+          vy: -(3.5 + Math.random() * 5.5),
+          rot: 0,
+          vrot: (Math.random() - 0.5) * 0.08,
+          bounces: 0,
+          opacity: 1
+        });
       }
-      s.cx = (minX + maxX) * 0.5;
-      s.cy = (minY + maxY) * 0.5;
-      s.maxY = maxY;
-      s.ox = 0; s.oy = 0;
-      s.vx = (Math.random() - 0.5) * 6.5;
-      s.vy = -(3.5 + Math.random() * 5.5);
-      s.rot = 0;
-      s.vrot = (Math.random() - 0.5) * 0.09;
-      s.bounces = 0;
-      s.falling = true;
+      strokes = [];
+      curStroke = null;
       dropped = true;
     }
     for (const st of stamps) {
@@ -916,7 +986,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
         shakeCards();
       } else if (act === 'clear') {
         cancelAnimationFrame(physRaf); physRaf = 0;
-        strokes = []; curStroke = null;
+        strokes = []; bodies = []; curStroke = null;
         if (ctx && pad) ctx.clearRect(0, 0, pad.width, pad.height);
         stamps.forEach(s => s.el.remove()); stamps = [];
         document.querySelectorAll('.card-chip').forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.classList.remove('moved'); });
@@ -932,7 +1002,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const clearPlay = () => {
     setTool('none');
     cancelAnimationFrame(physRaf); physRaf = 0;
-    strokes = []; curStroke = null;
+    strokes = []; bodies = []; curStroke = null;
     document.body.classList.remove('sec-cur-on');
     const sc = document.querySelector('.sec-cursor'); if (sc) sc.classList.remove('on', 'over-link');
     document.removeEventListener('click', onDocClick, true);
