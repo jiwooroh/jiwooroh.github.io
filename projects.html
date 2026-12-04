@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Projects · Jiwoo Roh</title>
-<meta name="description" content="Complete project archive of Jiwoo Roh — research, UX/UI design, and Obsidian plugins.">
+<meta name="description" content="Complete project archive of Jiwoo Roh — research, academic & software projects, and UX/UI design.">
 <link rel="icon" href="icons/j.ico" sizes="any">
 <link rel="icon" type="image/png" href="icons/j-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="icons/j-512.png" sizes="512x512">
@@ -63,8 +63,8 @@ h1{margin:8px 0 10px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spaci
   <nav class="snav">
     <a href="./#top">About</a>
     <a href="./#research">Research</a>
+    <a href="./#projects">Projects</a>
     <a href="./#design">UX/UI</a>
-    <a href="./#product">Product</a>
     <a href="./#experience">Experience</a>
     <a href="projects.html" class="on">All Projects</a>
     <a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a>
@@ -79,12 +79,12 @@ h1{margin:8px 0 10px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spaci
 <main class="main">
   <div class="kicker">Archive</div>
   <h1>All Projects</h1>
-  <p class="lead">Everything in one place — research papers, course &amp; exploratory studies, UX/UI products, and Obsidian plugins.</p>
+  <p class="lead">Everything in one place — research studies, academic &amp; software projects, and UX/UI design.</p>
   <div class="filters" role="group" aria-label="Filter projects by category">
     <button type="button" data-cat="all" aria-pressed="true">All (12)</button>
-    <button type="button" data-cat="research" aria-pressed="false">Research (6)</button>
+    <button type="button" data-cat="research" aria-pressed="false">Research (4)</button>
+    <button type="button" data-cat="projects" aria-pressed="false">Projects (6)</button>
     <button type="button" data-cat="design" aria-pressed="false">UX/UI Design (3)</button>
-    <button type="button" data-cat="product" aria-pressed="false">Product (3)</button>
   </div>
   <div class="grid" id="archive-grid"></div>
   <a class="back" href="./">← Back to home</a>
@@ -92,21 +92,21 @@ h1{margin:8px 0 10px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spaci
 </div>
 <script>
 const ITEMS = [
-  {cat:'research', img:'images/p/thumb-soon-hfpsych.jpg', meta:'Research · SNU HFPsych · Ongoing', title:'Can LLMs Keep Up When a Person’s Priorities Shift?', desc:'Designing scenarios and implicit-shift conditions to test whether LLMs track shifting human value priorities.'},
-  {cat:'research', slug:'stated-vs-revealed', img:'images/p/thumb-stated-vs-revealed-v4.jpg?v=4', meta:'Research · Nov 2026 · In progress', title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words', desc:'Probes on Qwen-7B and Llama-8B hidden states recover priorities better than verbal readouts (ρ ≈ 0.21 vs. 0.13); Llama reads negations right only 4%.'},
-  {cat:'research', slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth-v3.jpg?v=4', meta:'Research · CUAI 3rd Place · Aug 2026', title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA', desc:'Verbatim maintenance rehearsal + ±1 local coherence repair ties Adaptive-k RAG (254 = 254, 0.439) with 14% fewer tokens.'},
-  {cat:'research', slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', meta:'Research · Apr – Aug 2026', title:'Beyond Demographics: Do Personas Predict Taste?', desc:'Testing Nemotron-Personas-USA on 6,040 MovieLens 1M users: persona prose is nearly orthogonal to SVD taste (cos = 0.07).'},
-  {cat:'research', slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=2', meta:'Research · Course Project · Mar – Jun 2026', title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights', desc:'Configurable Socratic tutoring for students paired with concept-clustered Class Insights for instructors.'},
-  {cat:'research', slug:'music-popularity', img:'images/p/thumb-music-popularity-v3.jpg?v=2', meta:'Research · Dec 2025 – Jan 2026', title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias', desc:'Residual analysis across 6,849 temporal-split tracks plus a live Sonic Analytics Streamlit companion app.'},
-  {cat:'design', slug:'lucaus', img:'images/LUCAUS.png', meta:'UX/UI Design · Feb – Sep 2025', title:'LUCAUS: Keeping the Momentum', desc:'Festival web platform serving 21K+ students and behavioral analytics over 110K+ clickstream events.'},
-  {cat:'design', slug:'niot-naeot', img:'images/ClosetSwap.png', meta:'UX/UI Design · Feb 2024 – Feb 2025 · Launched', title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling', desc:'Clothing swap app replacing haggling with 7 price-tier badges, mutual likes, and LLM-generated listings.'},
-  {cat:'design', slug:'danim', img:'images/Danim.png', meta:'UX/UI Design · Dec 2023 – Feb 2024 · Launched', title:'Danim (다님): AI Travel Curation for Hidden Gems', desc:'Conversational AI travel curation shaped by user testing and 100+ early reviews.'},
-  {cat:'product', slug:'extended-base', img:'images/p/thumb-extended-base.jpg', meta:'Product · Obsidian Plugin', title:'Extended Base: Notion-Style Views for Obsidian Bases', desc:'List, Board, and Feed views with nested folder groups for Obsidian Bases — 3,131 downloads, 17 releases.'},
-  {cat:'product', slug:'typefold', img:'images/p/thumb-typefold.jpg', meta:'Product · Obsidian Plugin · Nov 2026', title:'Typefold: Folders Become Object Types', desc:'Folder-driven object types, boards, Home dashboard, and task calendar — 251 downloads in week one.'},
-  {cat:'product', slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', meta:'Product · Obsidian Plugin', title:'Notion Selection Toolbar', desc:'Floating formatting, color, and comment toolbar on text selection — 897 community downloads.'},
+  {cats:['research'], img:'images/p/thumb-soon-hfpsych.jpg', meta:'Research · SNU HFPsych · Ongoing', title:'Can LLMs Keep Up When a Person’s Priorities Shift?', desc:'Designing scenarios and implicit-shift conditions to test whether LLMs track shifting human value priorities.'},
+  {cats:['research'], slug:'stated-vs-revealed', img:'images/p/thumb-stated-vs-revealed-v4.jpg?v=4', meta:'Research · Nov 2026 · In progress', title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words', desc:'Probes on Qwen-7B and Llama-8B hidden states recover priorities better than verbal readouts (ρ ≈ 0.21 vs. 0.13); Llama reads negations right only 4%.'},
+  {cats:['research'], slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth-v3.jpg?v=4', meta:'Research · CUAI 3rd Place · Jul – Sep 2026', title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA', desc:'Verbatim maintenance rehearsal + ±1 local coherence repair ties Adaptive-k RAG (254 = 254, 0.439) with 14% fewer tokens.'},
+  {cats:['research'], slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', meta:'Research · Apr – Aug 2026', title:'Beyond Demographics: Do Personas Predict Taste?', desc:'Testing Nemotron-Personas-USA on 6,040 MovieLens 1M users: persona prose is nearly orthogonal to SVD taste (cos = 0.07).'},
+  {cats:['projects'], slug:'typefold', img:'images/p/thumb-typefold.jpg', meta:'Project · Obsidian Plugin · Nov 2026', title:'Typefold: Folders Become Object Types', desc:'Folder-driven object types, boards, Home dashboard, and task calendar — 251 downloads in week one.'},
+  {cats:['projects'], slug:'extended-base', img:'images/p/thumb-extended-base.jpg', meta:'Project · Obsidian Plugin · Jul – Sep 2026', title:'Extended Base: Notion-Style Views for Obsidian Bases', desc:'List, Board, and Feed views with nested folder groups for Obsidian Bases — 3,131 downloads, 17 releases.'},
+  {cats:['projects'], slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', meta:'Project · Obsidian Plugin', title:'Notion Selection Toolbar', desc:'Floating formatting, color, and comment toolbar on text selection — 897 community downloads.'},
+  {cats:['projects'], slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=2', meta:'Project · HCI/HAI Course Project · Mar – Jun 2026', title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights', desc:'Configurable Socratic tutoring for students paired with concept-clustered Class Insights for instructors.'},
+  {cats:['projects'], slug:'music-popularity', img:'images/p/thumb-music-popularity-v3.jpg?v=2', meta:'Project · Behavioral Data Analysis + App · Dec 2025 – Jan 2026', title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias', desc:'Residual analysis across 6,849 temporal-split tracks plus a live Sonic Analytics Streamlit companion app.'},
+  {cats:['projects','design'], slug:'lucaus', img:'images/LUCAUS.png', meta:'Project · UX/UI Design · Feb – Sep 2025', title:'LUCAUS: Keeping the Momentum', desc:'Festival web platform serving 21K+ students and behavioral analytics over 110K+ clickstream events.'},
+  {cats:['design'], slug:'niot-naeot', img:'images/ClosetSwap.png', meta:'UX/UI Design · Feb 2024 – Feb 2025 · Launched', title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling', desc:'Clothing swap app replacing haggling with 7 price-tier badges, mutual likes, and LLM-generated listings.'},
+  {cats:['design'], slug:'danim', img:'images/Danim.png', meta:'UX/UI Design · Dec 2023 – Feb 2024 · Launched', title:'Danim (다님): AI Travel Curation for Hidden Gems', desc:'Conversational AI travel curation shaped by user testing and 100+ early reviews.'},
 ];
 const grid = document.getElementById('archive-grid');
-grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" data-cat="${p.cat}">
+grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" data-cats="${p.cats.join(' ')}">
   <div class="thumb"><img src="${p.img}" alt="" loading="lazy"></div>
   <div class="meta">${p.meta}</div>
   <h2 class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</h2>
@@ -114,11 +114,21 @@ grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" 
 </article>`).join('');
 const applyFilter = cat => {
   document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
-  document.querySelectorAll('.card').forEach(c => c.hidden = (cat !== 'all' && c.dataset.cat !== cat));
+  document.querySelectorAll('.card').forEach(c => {
+    const cats = c.dataset.cats.split(' ');
+    c.hidden = (cat !== 'all' && !cats.includes(cat));
+  });
 };
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.cat)));
-const h = location.hash.replace('#', '');
-if (['research', 'design', 'product'].includes(h)) applyFilter(h);
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  applyFilter(b.dataset.cat);
+  history.replaceState(null, '', b.dataset.cat === 'all' ? 'projects.html' : `#${b.dataset.cat}`);
+}));
+const syncHash = () => {
+  const h = location.hash.replace('#', '');
+  applyFilter(['research', 'projects', 'design'].includes(h) ? h : 'all');
+};
+window.addEventListener('hashchange', syncHash);
+syncHash();
 </script>
 </body>
 </html>
