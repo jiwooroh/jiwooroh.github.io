@@ -18,7 +18,7 @@
 <link rel="manifest" href="site.webmanifest?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;350;400;500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE   quiet academic homepage, one column, lots of air
@@ -37,9 +37,9 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 html{scroll-snap-type:y proximity}
 main.wrap,section>h2,.item{scroll-snap-align:start}
 body[data-layout=sidebar] .item{scroll-margin-top:24px}
-body{margin:0;background:var(--bg);color:var(--body);font:350 16px/1.65 "Inter Tight",system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--body);font:400 16px/1.68 "Inter Tight",system-ui,sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-b,strong{font-weight:500;color:var(--ink)}
+b,strong{font-weight:600;color:var(--ink)}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 25px}
 
 /* header */
@@ -181,11 +181,13 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;padding:26px 0 72px;overflow:auto}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
   body[data-layout=sidebar] .photo{--pw:260px}
-  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:6px;margin-top:auto}
-  body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0}
+  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+  body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
   body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  body[data-layout=sidebar] .side-links{font-size:13px;color:var(--mute)}
-  body[data-layout=sidebar] .side-links a{text-decoration:none}body[data-layout=sidebar] .side-links a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:500;color:var(--mute)}
+  body[data-layout=sidebar] .side-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
+  body[data-layout=sidebar] .side-links a svg{width:13px;height:13px;flex:none}
+  body[data-layout=sidebar] .side-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] main.wrap{max-width:none;padding:0}
   body[data-layout=sidebar] .hero{padding:30px 0 10px;min-height:0}
   body[data-layout=sidebar] h1{font-size:clamp(28px,2.9vw,38px);max-width:21em}
@@ -250,6 +252,17 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .att-try .back{border-color:var(--line);color:var(--mute)}
 
 
+/* experience & honors */
+.exp-group{margin:18px 0 28px}
+.exp-group:last-child{margin-bottom:0}
+.exp-kicker{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.exp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.exp-list li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55;align-items:baseline}
+.exp-list .d{font-size:13px;color:var(--mute);white-space:nowrap}
+.exp-list .r b{color:var(--ink);font-weight:600}
+.exp-list .r span{color:var(--mute)}
+@media(max-width:640px){.exp-list li{grid-template-columns:1fr;gap:2px}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -267,14 +280,13 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     <ul>
       <li><a href="#top">About</a></li>
       <li><a href="#research">Research</a></li>
-      <li></li>
       <li><a href="#design">UX/UI</a></li>
       <li><a href="#product">Product</a></li>
+      <li><a href="#experience">Experience &amp; Honors</a></li>
       <li><a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></li>
       <li class="sep" role="separator"></li>
-      <li><a href="https://github.com/jiwooroh">GitHub</a></li>
-      <li><a href="https://medium.com/@lucyroh529">Medium</a></li>
       <li><a href="mailto:lucyroh529@gmail.com">Email</a></li>
+      <li><a href="https://github.com/jiwooroh">GitHub</a></li>
     </ul>
   </nav>
 </header>
@@ -284,10 +296,17 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   <a class="side-name" href="#top">Jiwoo Roh</a>
   <div class="side-photo" id="sidePhoto"></div>
   <nav class="side-nav">
-    <a href="#top">About</a><a href="#research">Research</a><a href="#design">UX/UI</a><a href="#product">Product</a>
+    <a href="#top">About</a>
+    <a href="#research">Research</a>
+    <a href="#design">UX/UI</a>
+    <a href="#product">Product</a>
+    <a href="#experience">Experience</a>
     <a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
-  <div class="side-links"><a href="mailto:lucyroh529@gmail.com">Email</a> · <a href="https://github.com/jiwooroh">GitHub</a> · <a href="https://medium.com/@lucyroh529">Medium</a></div>
+  <div class="side-links">
+    <a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a>
+    <a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+  </div>
 </aside>
 <main class="wrap" id="top">
   <div class="top" id="topRow">
@@ -302,7 +321,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
       <p>My research sits between <b>computational cognitive science</b> and <b>human–AI interaction</b>: I use cognitive psychology to evaluate and design AI systems. Right now I study whether AI can <b>keep up when a person’s priorities change</b>; before that, in <a href="projects/fit-over-depth.html">Fit Over Depth</a>, memory theory showed why an LLM compressor failed and how to fix it.</p>
       <p>Before research I worked as a <b>UX/UI designer</b>: freelance branding and product projects, and design lead at <img class="logo" data-src="images/logo-likelion.png" alt=""><b>LIKELION</b> and the <b>BDAI</b> big data &amp; AI society. I still design my own interfaces, prototypes and paper figures in <svg class="ic" viewBox="0 0 38 57" aria-label="Figma"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><b>Figma</b> and <svg class="ic" viewBox="0 0 24 24" aria-label="Adobe"><path fill="#FA0F00" d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm6.232 0H24v21.248z"/></svg><b>Adobe</b> tools, so I keep asking where model behavior meets the people using it. One of my largest passion is <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><b>English parliamentary debate</b>. I love to ask why and discuss over issues from different realms. On of my strongest trait, questioning comes from this.</p>
       <div class="tags"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></svg>Computational Cognitive Science</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Human–AI Interaction</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>AI Evaluation</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>UX / Visual Design</span></div>
-      <p>Outside research, I build <svg class="ic" viewBox="0 0 24 24" aria-label="Obsidian"><path fill="#7C3AED" d="M12 1.5 5 6.5l1.6 10.3L12 22.5l5.4-5.7L19 6.5z"/><path fill="#A78BFA" d="M12 1.5 9.2 12.4 12 22.5l5.4-5.7z"/></svg><b>Obsidian plugins</b> that people actually use, and write on <svg class="ic" viewBox="0 0 24 24" aria-label="Medium"><path fill="#111" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg><a href="https://medium.com/@lucyroh529">Medium</a> and <svg class="ic" viewBox="0 0 24 24" aria-label="Velog"><rect width="24" height="24" rx="5" fill="#20C997"/><path d="M7 7.5l4.2 9.5L17 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <svg class="ic" viewBox="0 0 24 24" aria-label="GitHub"><path fill="#111" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><a href="https://github.com/jiwooroh">@jiwooroh</a>!</p>
+      <p>Outside research, I build <svg class="ic" viewBox="0 0 24 24" aria-label="Obsidian"><path fill="#7C3AED" d="M12 1.5 5 6.5l1.6 10.3L12 22.5l5.4-5.7L19 6.5z"/><path fill="#A78BFA" d="M12 1.5 9.2 12.4 12 22.5l5.4-5.7z"/></svg><b>Obsidian plugins</b> that people actually use, and write on <svg class="ic" viewBox="0 0 24 24" aria-label="Medium"><path fill="#111" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg><a href="https://medium.com/@lucyroh529">Medium</a> and <svg class="ic" viewBox="0 0 24 24" aria-label="Velog"><rect width="24" height="24" rx="5" fill="#20C997"/><path d="M7 7.5l4.2 9.5L17 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><a href="https://velog.io/@lucytheboss/posts">Velog</a>. Find my code at <svg class="ic" viewBox="0 0 24 24" aria-label="GitHub"><path fill="#111" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><a href="https://github.com/jiwooroh">@jiwooroh</a>! ٩( ᐖ )و</p>
     </div>
   </div>
 
@@ -310,7 +329,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     <div class="face f1" id="face1"><div class="cube-hint">scroll ↓</div></div><div class="face f2" id="face2"></div>
   </div></div></div>
   <details class="news">
-    <summary><span class="date">Dec 2026</span><span>Applying to MS programs this cycle. Say hi if you're reading this!</span>
+    <summary><span class="date">Dec 2026</span><span>Applying to MS programs this cycle. Say hi if you're reading this! ʕ ๑ •̀ᴗ-ʔ ✧</span>
       <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1.5l5 5 5-5"/></svg></summary>
     <ul>
       <li><span class="date">Sep 2026</span><span>Joined the Human Factors Psychology Lab at SNU as a research assistant.</span></li>
@@ -322,6 +341,32 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   <section id="research" aria-labelledby="h-research"><h2 id="h-research">Research</h2><div id="research-list"></div></section>
   <section id="design" aria-labelledby="h-design"><h2 id="h-design">UX/UI Design</h2><div id="design-list"></div></section>
   <section id="product" aria-labelledby="h-product"><h2 id="h-product">Product</h2><div id="product-list"></div></section>
+  <section id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience &amp; Honors</h2>
+    <div class="exp-group">
+      <div class="exp-kicker">Research Experience</div>
+      <ul class="exp-list">
+        <li><span class="d">Sep 2026 – Present</span><span class="r"><b>Research Assistant</b>, Human Factors Psychology Lab, Seoul National University <span>(Prof. Sowon Hahn)</span></span></li>
+        <li><span class="d">Mar – Apr 2026</span><span class="r"><b>Visiting Student Researcher</b>, User Experience Lab, Seoul National University <span>(Prof. Joongseek Lee)</span></span></li>
+      </ul>
+    </div>
+    <div class="exp-group">
+      <div class="exp-kicker">Honors &amp; Awards</div>
+      <ul class="exp-list">
+        <li><span class="d">Aug 2026</span><span class="r"><b>3rd Place Award-Winning Paper</b>, CUAI (Chung-Ang University AI Society) Summer Conference <span>— Fit Over Depth</span></span></li>
+      </ul>
+    </div>
+    <div class="exp-group">
+      <div class="exp-kicker">Leadership &amp; Design</div>
+      <ul class="exp-list">
+        <li><span class="d">Aug 2025 – Feb 2026</span><span class="r"><b>Design Team Lead</b>, BDA (now BDAI) <span>— Figma prototypes, A/B testing &amp; GA4 analytics</span></span></li>
+        <li><span class="d">Feb 2024 – Feb 2025</span><span class="r"><b>UX Research &amp; Design Lead</b>, Niot Naeot <span>(Startup Team)</span></span></li>
+        <li><span class="d">Mar 2023 – Dec 2024</span><span class="r"><b>Design Part Lead</b>, LIKELION IT Club, Chung-Ang University</span></li>
+        <li><span class="d">Dec 2023 – Feb 2024</span><span class="r"><b>Design Lead</b>, Danim <span>(Startup Team)</span></span></li>
+        <li><span class="d">Aug 2022 – Aug 2023</span><span class="r"><b>President</b>, English Parliamentary Debate Society, Chung-Ang University</span></li>
+      </ul>
+    </div>
+  </section>
 
   <footer>
     <span>© 2026 Jiwoo (Lucy) Roh · Seoul</span>
@@ -340,23 +385,30 @@ const research = [
   {img:'images/p/thumb-soon-hfpsych.jpg', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
    title:'Can LLMs Keep Up When a Person\u2019s Priorities Shift?',
    desc:'Personas hold competing values, such as honesty versus a white lie, whose order changes with the situation. LLMs predict each persona\u2019s choice when the priority does not shift, shifts explicitly, or shifts only by implication, and we compare those predictions with real human choices. <b>I design the scenarios and the implicit-shift condition.</b>', links:[]},
-  {slug:'stated-vs-revealed', img:'images/p/thumb-stated-vs-revealed-v2.jpg', fit:1, venue:'Team lead, 3-person project · Nov 2026 · In progress',
+  {slug:'stated-vs-revealed', img:'images/p/thumb-stated-vs-revealed-v2.jpg?v=4', fit:1, venue:'Team lead, 3-person project · Nov 2026 · In progress',
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
-  {slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth-v2.jpg', fit:1, venue:'CUAI Summer Conference · Aug 2026',
+  {slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth-v2.jpg?v=4', fit:1, venue:'CUAI Summer Conference · 3rd Place · Aug 2026',
  title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
- desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the retellings held 0.536 accuracy.',
+ desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the retellings held 0.439 accuracy (tying RAG with 14% fewer tokens).',
  links:[['paper','https://github.com/jiwooroh/fit-over-depth/blob/master/docs/paper/CUAI_하계컨퍼런스_NLP1팀_노지우_shortpaper.pdf','Paper'],['code',GH+'fit-over-depth']]},
-  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v2.jpg?v=2', fit:1, venue:'Independent research · Apr – Aug 2026',
+  {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v2.jpg?v=4', fit:1, venue:'Independent research · Apr – Aug 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean study code'],['paper',GH+'beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md','Korean study report']]},
+  {slug:'music-popularity', img:'images/p/thumb-music-popularity-v2.jpg', fit:1, venue:'Solo research · Behavioral data analysis + Streamlit app · Dec 2025 – Jan 2026',
+   title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias',
+   desc:'Modeled popularity across 6,849 temporal-split tracks and analyzed prediction residuals to see why models fail. <b>Audio features alone explained near-zero variance (R² = 0.003 vs. 0.198)</b>, niche genres were systematically underrated, and a companion <b>Streamlit app</b> gives genre-specific production advice (“Doctor’s Orders”) from uploaded audio.',
+   links:[['code',GH+'what-drives-music-popularity','Analysis code'],['code',GH+'Sonic-Analytics-Hit-Predictor','App code'],['web','https://sonic-analytics-hit-predictor.streamlit.app','Streamlit app']]},
+  {slug:'class-agent', img:'images/p/thumb-class-agent-v2.jpg?v=4', fit:1, venue:'Team lead · HCI/HAI course project · Spring 2026',
+   title:'Class Agent: A Professor-Led AI Tutor',
+   desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
 ];
 const design = [
-  {slug:'lucaus', img:'images/LUCAUS.png', venue:'Design + log analysis · Feb – Sep 2025',
+  {slug:'lucaus', img:'images/LUCAUS.png', venue:'Design + behavioral log analysis · Feb – Sep 2025',
    title:'LUCAUS: Keeping the Momentum',
-   desc:'Designed the Chung-Ang festival site, five bottom-nav sections with one view per day. In the logs, <b>71% of stamp-game sessions ended on the Stamp page</b>, so I proposed a next-action modal right after the stamp step.',
+   desc:'Designed the Chung-Ang festival site serving 21K+ students and analyzed 110K+ clickstream events. In the logs, <b>71% of stamp-game sessions ended on the Stamp page</b>, so I proposed a next-action modal right after the stamp step.',
    links:[['code',GH+'festival-behavioral-analytics'],['prototype','https://www.figma.com/proto/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=227-5628&starting-point-node-id=227%3A5628&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1&page-id=28%3A2']]},
   {slug:'niot-naeot', img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
@@ -366,21 +418,18 @@ const design = [
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[['prototype','https://www.figma.com/proto/hV6FxqiifEG2X85qc1tJoG/DANIM?node-id=84-8061&starting-point-node-id=84%3A8061&scaling=contain&content-scaling=responsive&show-proto-sidebar=1&page-id=33%3A2']]},
 ];
 const product = [
-  {slug:'class-agent', img:'images/p/thumb-class-agent-v2.jpg', fit:1, venue:'Team lead · Course project · Spring 2026',
-   title:'Class Agent: A Professor-Led AI Tutor',
-   desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
-  {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
-   title:'Typefold: Folders Become Object Types',
-   desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
-   links:[['code',GH+'obsidian-typefold']]},
-  {slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', venue:'Obsidian plugin · Built from scratch',
-   title:'Notion Selection Toolbar',
-   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
-   links:[['code',GH+'notion-selection-toolbar']]},
   {slug:'extended-base', img:'images/p/thumb-extended-base.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT)',
    title:'Extended Base: Notion-Style Views for Obsidian Bases',
    desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
    links:[['code',GH+'extended-base']]},
+  {slug:'notion-selection-toolbar', img:'images/p/thumb-notion-selection-toolbar.jpg', venue:'Obsidian plugin · Built from scratch',
+   title:'Notion Selection Toolbar',
+   desc:'A floating toolbar on selection: block types, 9 text and 9 highlight colors, inline formatting and comments. <b>897 downloads</b> in the community directory.',
+   links:[['code',GH+'notion-selection-toolbar']]},
+  {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
+   title:'Typefold: Folders Become Object Types',
+   desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
+   links:[['code',GH+'obsidian-typefold']]},
 ];
 /* ====================================================== */
 
