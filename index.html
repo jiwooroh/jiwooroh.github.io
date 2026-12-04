@@ -193,34 +193,6 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
   body[data-layout=sidebar] .side-nav a.sub{color:var(--mute);font-weight:500}
   body[data-layout=sidebar] .side-nav a.sub:hover{color:var(--ink)}
-  .surprise-btn{align-self:flex-start;margin-top:10px;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
-  .surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-  .surprise-btn[aria-pressed="true"]{background:#111;color:#fff;box-shadow:2px 2px 0 #6EE7B7}
-
-/* Section-colored Figma multiplayer cursor chip (desktop fine pointers) */
-.sec-cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .16s ease;will-change:transform}
-.sec-cursor.on{opacity:1}
-.sec-cursor .ptr{display:block;width:19px;height:19px;filter:drop-shadow(1px 1.5px 0 #111)}
-.sec-cursor .chip{display:inline-block;margin:2px 0 0 13px;padding:4px 11px 5px;border-radius:999px;border:1.8px solid #111;background:var(--cc,#6EE7B7);color:#111;font:700 12px/1 "Inter Tight",sans-serif;letter-spacing:.01em;box-shadow:2.5px 2.5px 0 #111;white-space:nowrap}
-@media(hover:none),(pointer:coarse){.sec-cursor{display:none!important}}
-
-/* Surprise me! interactive notebook/studio mode (hipuku.dev inspired) */
-body.surprise{background-color:#FDFBF6;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(148,163,184,.22) 31px,rgba(148,163,184,.22) 32px)}
-body.surprise::before{content:"";position:fixed;top:0;bottom:0;left:clamp(18px,3.2vw,44px);width:8px;border-left:1.5px solid rgba(220,104,104,.28);border-right:1.5px solid rgba(220,104,104,.22);pointer-events:none;z-index:0}
-body.surprise .item{background:#fff;border:1.5px solid #111;border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:4px 4px 0 #111;transition:transform .18s ease,box-shadow .18s ease}
-body.surprise .item:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
-body.surprise .item:last-child{border-bottom:1.5px solid #111}
-body.surprise .news{background:#FEF9C3;border:1.5px solid #111;box-shadow:3px 3px 0 #111}
-body.surprise .tags span{background:#fff;box-shadow:2px 2px 0 #111}
-body.surprise .thumb{border:1.2px solid #111}
-body.surprise .see-archive{background:#fff;border:1.4px solid #111;border-radius:999px;padding:6px 12px;color:#111;box-shadow:2px 2px 0 #111}
-body.surprise .see-archive:hover{text-decoration:none;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111}
-.ghost-cur{position:fixed;left:0;top:0;z-index:900;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform}
-body.surprise .ghost-cur{opacity:.92}
-.ghost-cur svg{display:block;width:16px;height:16px}
-.ghost-cur span{display:inline-block;margin:1px 0 0 11px;padding:3px 9px;border-radius:999px;border:1.5px solid #111;font:700 11px/1 "Inter Tight",sans-serif;color:#111;box-shadow:2px 2px 0 #111;white-space:nowrap}
-.play-sticker{position:fixed;z-index:910;padding:7px 13px;border-radius:999px;border:1.8px solid #111;font:700 12px/1 "Inter Tight",sans-serif;color:#111;box-shadow:3px 3px 0 #111;cursor:grab;user-select:none;touch-action:none;transition:transform .12s}
-.play-sticker:active{cursor:grabbing;transform:scale(1.06)!important}
   body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:500;color:var(--mute)}
   body[data-layout=sidebar] .side-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
   body[data-layout=sidebar] .side-links a svg{width:13px;height:13px;flex:none}
@@ -230,6 +202,68 @@ body.surprise .ghost-cur{opacity:.92}
   body[data-layout=sidebar] h1{font-size:clamp(28px,2.9vw,38px);max-width:21em}
   body[data-layout=sidebar] .sphere-row canvas{width:120px;height:120px;margin-top:-6px}
 }
+
+.surprise-btn{align-self:flex-start;margin-top:10px;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.surprise-btn[aria-pressed="true"]{background:#111;color:#fff;box-shadow:2px 2px 0 #6EE7B7}
+
+/* Section-colored Figma multiplayer cursor chip (desktop fine pointers) */
+.sec-cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .12s ease;will-change:transform}
+.sec-cursor.on{opacity:1}
+.sec-cursor .ptr{display:block;width:20px;height:20px;filter:drop-shadow(1px 1.5px 0 #111);transition:transform .12s ease}
+.sec-cursor.over-link .ptr{transform:scale(1.12)}
+.sec-cursor .chip{display:inline-block;margin:2px 0 0 13px;padding:4px 11px 5px;border-radius:999px;border:1.8px solid #111;background:var(--cc,#6EE7B7);color:#111;font:700 12px/1 "Inter Tight",sans-serif;letter-spacing:.01em;box-shadow:2.5px 2.5px 0 #111;white-space:nowrap}
+body.sec-cur-on [data-cursor],body.sec-cur-on [data-cursor] *{cursor:none!important}
+@media(hover:none),(pointer:coarse){.sec-cursor{display:none!important}}
+
+/* Surprise me! interactive notebook/studio mode */
+body.surprise{background-color:#FDFBF6;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(148,163,184,.22) 31px,rgba(148,163,184,.22) 32px)}
+body.surprise::before{content:"";position:fixed;top:0;bottom:0;left:clamp(18px,3.2vw,44px);width:8px;border-left:1.5px solid rgba(220,104,104,.28);border-right:1.5px solid rgba(220,104,104,.22);pointer-events:none;z-index:0}
+body.surprise[data-paper="dots"]{background-color:#FAFAFC;background-image:radial-gradient(rgba(100,116,139,.28) 1.2px,transparent 1.2px);background-size:20px 20px}
+body.surprise[data-paper="dots"]::before{display:none}
+body.surprise[data-paper="blueprint"]{background-color:#F2F7FE;background-image:linear-gradient(to right,rgba(59,130,246,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(59,130,246,.12) 1px,transparent 1px);background-size:24px 24px}
+body.surprise[data-paper="blueprint"]::before{display:none}
+body.surprise .item{position:relative;background:#fff;border:1.5px solid #111;border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:4px 4px 0 #111;transition:transform .16s ease,box-shadow .16s ease;overflow:visible}
+body.surprise .item:hover{box-shadow:6px 6px 0 #111}
+body.surprise .item:last-child{border-bottom:1.5px solid #111}
+body.surprise .news{background:#FEF9C3;border:1.5px solid #111;box-shadow:3px 3px 0 #111}
+body.surprise .tags span{background:#fff;box-shadow:2px 2px 0 #111;transition:transform .14s ease}
+body.surprise .tags span:hover{transform:translateY(-2px) rotate(-1.5deg)}
+body.surprise .thumb{border:1.2px solid #111}
+body.surprise .see-archive{background:#fff;border:1.4px solid #111;border-radius:999px;padding:6px 12px;color:#111;box-shadow:2px 2px 0 #111}
+body.surprise .see-archive:hover{text-decoration:none;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111}
+
+/* Corner-straddling tactile chips anchored to each project box */
+.card-chip{display:none;position:absolute;top:-13px;right:16px;z-index:5;padding:5px 11px;border-radius:999px;border:1.6px solid #111;background:var(--cbg,#C7D2FE);color:#111;font:700 11.5px/1 "Inter Tight",sans-serif;letter-spacing:.01em;box-shadow:2.5px 2.5px 0 #111;transform:rotate(var(--cr,-2.5deg));cursor:grab;user-select:none;touch-action:none;white-space:nowrap;transition:box-shadow .14s ease,transform .18s cubic-bezier(.22,1.4,.36,1)}
+body.surprise .card-chip{display:inline-flex;align-items:center;gap:4px;animation:chipPop .32s cubic-bezier(.22,1.4,.36,1) backwards}
+body.surprise .card-chip:hover{transform:translate(var(--dx,0px),calc(var(--dy,0px) - 2px)) rotate(calc(var(--cr,-2.5deg) * 1.35)) scale(1.04);box-shadow:3.5px 3.5px 0 #111}
+body.surprise .card-chip.moved{animation:none;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--cr,-2.5deg))}
+body.surprise .card-chip.dragging{animation:none;cursor:grabbing;z-index:960;transition:none;box-shadow:5px 5px 0 #111;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(0deg) scale(1.07)}
+@keyframes chipPop{0%{opacity:0;transform:scale(.6) rotate(var(--cr,-2.5deg))}100%{opacity:1;transform:scale(1) rotate(var(--cr,-2.5deg))}}
+@keyframes cardWiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-1.4deg) translateY(-3px)}60%{transform:rotate(1.2deg) translateY(-1px)}}
+body.surprise .item.wiggle{animation:cardWiggle .44s cubic-bezier(.22,1.3,.36,1)}
+
+/* Interactive Studio Dock (bottom-center pill) */
+.studio-dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:970;display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff;border:1.6px solid #111;border-radius:999px;box-shadow:4px 4px 0 #111;font:600 12px/1 "Inter Tight",sans-serif;color:#111;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;animation:dockUp .26s cubic-bezier(.22,1.3,.36,1) both}
+.studio-dock::-webkit-scrollbar{display:none}
+@keyframes dockUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.studio-dock .dsep{width:1px;height:18px;background:#d8dde8;flex:none;margin:0 2px}
+.studio-dock button{flex:none;font:600 11.5px/1 "Inter Tight",sans-serif;color:#111;background:#f5f6f9;border:1.2px solid transparent;border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:background .14s,border-color .14s,transform .12s}
+.studio-dock button:hover{background:#eef1f8;border-color:#111}
+.studio-dock button.on{background:#111;color:#fff;border-color:#111}
+.studio-dock .swatches{display:inline-flex;align-items:center;gap:5px;padding:0 3px}
+.studio-dock .sw{width:16px;height:16px;padding:0;border-radius:50%;border:1.5px solid #111;background:var(--sw)}
+.studio-dock .sw.on{outline:2px solid #111;outline-offset:2px;transform:scale(1.1)}
+.studio-dock .dclose{background:#FEE2E2;border-color:#111}
+.studio-dock .dclose:hover{background:#FECACA}
+
+/* Full-document sketch canvas & click-to-place stamps */
+.sketch-pad{position:absolute;top:0;left:0;z-index:930;pointer-events:none;touch-action:none}
+.sketch-pad.drawing{pointer-events:auto;cursor:crosshair}
+body.surprise-stamp{cursor:cell}
+.page-stamp{position:absolute;z-index:940;padding:6px 12px;border-radius:999px;border:1.6px solid #111;color:#111;font:700 12px/1 "Inter Tight",sans-serif;box-shadow:2.5px 2.5px 0 #111;cursor:grab;user-select:none;touch-action:none;white-space:nowrap;animation:stampIn .28s cubic-bezier(.22,1.5,.36,1) backwards}
+.page-stamp:active{cursor:grabbing}
+@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(var(--sr,0deg))}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--sr,0deg))}}
 @media(max-width:700px){.photo{--pw:150px}}
 @media(max-width:999px){body[data-layout=sidebar] .intro{grid-template-columns:160px minmax(0,1fr)}body[data-layout=sidebar] .photo{--pw:160px}}
 @media(max-width:700px){body[data-layout=sidebar] .intro,body[data-layout=compact] .intro{grid-template-columns:1fr}body[data-layout=sidebar] .photo{--pw:150px}}
@@ -356,7 +390,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     <div class="lead"><div class="hero" id="hero"></div><div class="note" id="note"></div></div>
   </div>
 
-  <div class="intro" id="intro">
+  <div class="intro" id="intro" data-cursor="who am i" data-cursor-bg="#BAE6FD">
     <div class="photo" id="photo"></div>
     <div class="bio">
       <p>I am an undergraduate at <img class="logo" data-src="images/logo-cau.png" alt=""><a href="https://www.cau.ac.kr">Chung-Ang University</a>, triple-majoring in <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3A2.5 2.5 0 0 0 7 5.5a3 3 0 0 0-2.5 4.4A3 3 0 0 0 6 15.5 3 3 0 0 0 9.5 21 2.5 2.5 0 0 0 12 18.5v-13A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3A2.5 2.5 0 0 1 17 5.5a3 3 0 0 1 2.5 4.4A3 3 0 0 1 18 15.5a3 3 0 0 1-3.5 5.5A2.5 2.5 0 0 1 12 18.5"/></svg><b>Psychology</b>, <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><b>English Literature</b>, and <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><b>Technology Arts</b> (software convergence track). I am a research assistant at the <img class="logo" data-src="images/logo-hfpsych.png" alt=""><a href="https://hfpsych.snu.ac.kr">Human Factors Psychology Lab</a> at Seoul National University with <a href="https://hfpsych.snu.ac.kr/People.html">Prof. Sowon Hahn</a>, and I do research with <b>CUAI</b>, Chung-Ang University's AI society. Before that, I spent March–April 2026 at the <a href="https://ux.snu.ac.kr">SNU User Experience Lab</a> with <a href="https://convergence.snu.ac.kr/en/ux_lab">Prof. Joongseek Lee</a>.</p>
@@ -425,49 +459,60 @@ const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
   {img:'images/p/thumb-soon-hfpsych.jpg', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
+   chip:['implicit shifts','#E0E7FF',2.4],
    title:'Can LLMs Keep Up When a Person\u2019s Priorities Shift?',
    desc:'Personas hold competing values, such as honesty versus a white lie, whose order changes with the situation. LLMs predict each persona\u2019s choice when the priority does not shift, shifts explicitly, or shifts only by implication, and we compare those predictions with real human choices. <b>I design the scenarios and the implicit-shift condition.</b>', links:[]},
   {slug:'stated-vs-revealed', img:'images/p/thumb-stated-vs-revealed-v4.jpg?v=4', fit:1, venue:'Team lead, 3-person project · Nov 2026 · In progress',
+   chip:['ρ = 0.21 vs 0.13','#DDD6FE',-2.8],
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'When 1,500 PRISM users describe what they want from an AI, a probe on Qwen-7B and Llama-8B hidden states recovers their priorities <b>better than the models’ own verbal readout (ρ ≈ 0.21 vs 0.13)</b>. Negations are the weak spot: Llama reads “factuality does not matter” correctly only 4% of the time.',
    links:[['code',GH+'llm-personalization']]},
   {slug:'fit-over-depth', img:'images/p/thumb-fit-over-depth-v3.jpg?v=4', fit:1, venue:'CUAI Summer Conference · 3rd Place · Aug 2026',
+   chip:['254 = 254 · −14% tok','#C7D2FE',2.6],
  title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
  desc:'Tested three human memory strategies as context compressors on 579 questions in four genres. Rewriting the text collapsed (0.339 accuracy), while keeping sentences verbatim and repairing the retellings held 0.439 accuracy (tying RAG with 14% fewer tokens).',
  links:[['paper','https://github.com/jiwooroh/fit-over-depth/blob/master/docs/paper/CUAI_하계컨퍼런스_NLP1팀_노지우_shortpaper.pdf','Paper'],['code',GH+'fit-over-depth']]},
   {slug:'beyond-demographics', img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', fit:1, venue:'Independent research · Apr – Aug 2026',
+   chip:['cos = 0.07 (86°)','#FDE68A',-2.4],
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean study code'],['paper',GH+'beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md','Korean study report']]},
-  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=4', fit:1, venue:'Team lead · HCI/HAI course research · Mar – Jun 2026',
+  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=5', fit:1, venue:'Team lead · HCI/HAI course research · Mar – Jun 2026',
+   chip:['closed-loop tutor','#99F6E4',2.2],
    title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
 ];
 const design = [
   {slug:'lucaus', img:'images/LUCAUS.png', venue:'Design + behavioral log analysis · Feb – Sep 2025',
+   chip:['110K+ clickstream','#6EE7B7',-2.5],
    title:'LUCAUS: Keeping the Momentum',
    desc:'Designed the Chung-Ang festival site serving 21K+ students and analyzed 110K+ clickstream events. In the logs, <b>71% of stamp-game sessions ended on the Stamp page</b>, so I proposed a next-action modal right after the stamp step.',
    links:[['code',GH+'festival-behavioral-analytics'],['prototype','https://www.figma.com/proto/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=227-5628&starting-point-node-id=227%3A5628&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1&page-id=28%3A2']]},
   {slug:'niot-naeot', img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
+   chip:['7 price tiers','#FBCFE8',2.6],
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
    desc:'In a 300-person survey, 64% of owned clothes went unworn, and 45 interviews showed trust and price blocked swaps. <b>Seven price-tier badges replace haggling</b>, a mutual like connects two people right away, and an LLM writes the listing from a link or item name.', links:[]},
   {slug:'danim', img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
+   chip:['100+ reviews','#BAE6FD',-2.2],
    title:'Danim (다님): AI Travel Curation for Hidden Gems',
    desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[['prototype','https://www.figma.com/proto/hV6FxqiifEG2X85qc1tJoG/DANIM?node-id=84-8061&starting-point-node-id=84%3A8061&scaling=contain&content-scaling=responsive&show-proto-sidebar=1&page-id=33%3A2']]},
 ];
 const product = [
   {slug:'extended-base', img:'images/p/thumb-extended-base.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT) · Jul – Sep 2026',
+   chip:['3.1k+ installs','#6EE7B7',-2.8],
    title:'Extended Base: Notion-Style Views for Obsidian Bases',
    desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
-   links:[['code',GH+'extended-base']]},
+   links:[['web','https://community.obsidian.md/plugins/extended-base','Website']]},
   {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
+   chip:['251 dl · week 1','#FDE68A',2.5],
    title:'Typefold: Folders Become Object Types',
    desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
-   links:[['code',GH+'obsidian-typefold']]},
+   links:[['web','https://community.obsidian.md/plugins/typefold','Website']]},
   {slug:'multi-ai-assistant', img:'images/p/thumb-multi-ai-assistant.jpg?v=2', venue:'Obsidian community plugin · 2026',
+   chip:['4 APIs + 2 CLIs','#DDD6FE',-2.4],
    title:'Multi-AI Assistant: Ask Your Vault With Any LLM or Local CLI',
    desc:'Indexes your notes, PDFs, and images to chat, quiz, and drill flashcards across <b>4 HTTP APIs (Claude, Gemini, OpenAI, Groq) and 2 local desktop CLIs</b> with zero API-key setup, plus 16 original pixel-art companion personas.',
-   links:[['web','https://community.obsidian.md/plugins/multi-ai-assistant','Community'],['code',GH+'multi-ai-assistant']]},
+   links:[['web','https://community.obsidian.md/plugins/multi-ai-assistant','Website']]},
 ];
 /* ====================================================== */
 
@@ -479,6 +524,7 @@ const ICON = {
 };
 const LABEL = {code:'Code', paper:'Paper', web:'Webpage', prototype:'Prototype'};
 const row = p => `<article class="item${p.slug ? ' click' : ''}">
+  ${p.chip ? `<span class="card-chip" title="Drag to peel · double-click to snap back" style="--cbg:${p.chip[1]};--cr:${p.chip[2]}deg">${p.chip[0]}</span>` : ''}
   <div class="thumb${p.fit ? ' fit' : ''}">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
   <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
@@ -486,94 +532,270 @@ const row = p => `<article class="item${p.slug ? ' click' : ''}">
 [['research-list',research],['design-list',design],['product-list',product]]
   .forEach(([id,list]) => document.getElementById(id).innerHTML = list.map(row).join(''));
 
-/* ---- Section-colored Figma cursor chip (exact invoice-agent pill vibe) ---- */
+/* ---- Section-colored Figma cursor chip (replaces native OS cursor cleanly with 1:1 hotspot) ---- */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const cur = document.createElement('div');
   cur.className = 'sec-cursor';
   cur.innerHTML = '<svg class="ptr" viewBox="0 0 20 20" fill="none"><path d="M2.5 2.5L8.2 17.2L10.6 11.1L16.8 8.7L2.5 2.5Z" fill="var(--cc,#6EE7B7)" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="chip"></span>';
   document.body.appendChild(cur);
   const chip = cur.querySelector('.chip');
-  let tx = -200, ty = -200, cx = -200, cy = -200, vis = false, raf = 0;
-  const stepCur = () => {
-    cx += (tx - cx) * 0.28; cy += (ty - cy) * 0.28;
-    cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-    if (vis && (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3)) raf = requestAnimationFrame(stepCur);
-    else raf = 0;
+  let vis = false, lastX = -1, lastY = -1;
+  const hideCur = () => {
+    if (!vis) return;
+    cur.classList.remove('on', 'over-link');
+    document.body.classList.remove('sec-cur-on');
+    vis = false;
   };
-  document.addEventListener('pointermove', e => {
-    const sec = e.target.closest && e.target.closest('section[data-cursor]');
-    if (sec) {
-      tx = e.clientX + 6; ty = e.clientY + 6;
-      if (!vis) { cx = tx; cy = ty; cur.classList.add('on'); vis = true; }
+  const syncCur = (x, y, target) => {
+    if (x < 0 || y < 0 || !document.body.classList.contains('surprise') || document.body.classList.contains('surprise-stamp') || document.querySelector('.sketch-pad.drawing')) {
+      hideCur(); return;
+    }
+    const el = target || document.elementFromPoint(x, y);
+    const sec = el && el.closest && el.closest('[data-cursor]');
+    if (sec && !el.closest('.card-chip, .studio-dock, .page-stamp')) {
+      cur.style.transform = `translate3d(${x - 2}px,${y - 2}px,0)`;
+      if (!vis) { cur.classList.add('on'); document.body.classList.add('sec-cur-on'); vis = true; }
       chip.textContent = sec.dataset.cursor;
       cur.style.setProperty('--cc', sec.dataset.cursorBg);
-      if (!raf) raf = requestAnimationFrame(stepCur);
-    } else if (vis) {
-      cur.classList.remove('on'); vis = false;
+      cur.classList.toggle('over-link', !!(el.closest('a, button, .item.click')));
+    } else {
+      hideCur();
     }
+  };
+  document.addEventListener('pointermove', e => {
+    lastX = e.clientX; lastY = e.clientY;
+    syncCur(lastX, lastY, e.target);
   }, {passive: true});
-  document.addEventListener('pointerleave', () => { cur.classList.remove('on'); vis = false; });
+  window.addEventListener('scroll', () => {
+    if (lastX >= 0 && document.body.classList.contains('surprise')) syncCur(lastX, lastY, null);
+  }, {passive: true});
+  document.addEventListener('pointerleave', () => { lastX = -1; lastY = -1; hideCur(); });
+  window.addEventListener('blur', hideCur);
 }
 
-/* ---- Surprise me! interactive notebook/studio mode (hipuku.dev inspired) ---- */
+/* ---- Surprise me! interactive studio mode (corner chips + paper switcher + draw + stamps + tilt) ---- */
 {
   const btn = document.getElementById('surpriseBtn');
-  let ghostNodes = [], stickerNodes = [], ghostRaf = 0;
-  const GHOSTS = [
-    {name:'reviewer-2', bg:'#C7D2FE', x:0.74, y:0.28, vx:0.00055, vy:0.00038, ph:0.4},
-    {name:'cog-agent',  bg:'#6EE7B7', x:0.62, y:0.66, vx:-0.00048, vy:0.00044, ph:2.1},
-    {name:'obsidian-user', bg:'#FDE68A', x:0.84, y:0.52, vx:-0.00042, vy:-0.00036, ph:4.2},
+  const STAMPS = [
+    ['nice!','#6EE7B7'], ['✦','#FDE68A'], ['cited ✓','#C7D2FE'],
+    ['٩( ᐖ )و','#FBCFE8'], ['ship it!','#BAE6FD'], ['interesting!','#DDD6FE']
   ];
-  const STICKERS = [
-    {t:'254 = 254 · −14% tok', bg:'#C7D2FE', r:-4, x:82, y:16},
-    {t:'cos = 0.07 (86°)', bg:'#FDE68A', r:3, x:80, y:76},
-    {t:'3.1k+ installs', bg:'#6EE7B7', r:-2, x:84, y:46},
-    {t:'drag me ✦', bg:'#FBCFE8', r:5, x:76, y:86},
-  ];
-  const spawnPlay = () => {
-    GHOSTS.forEach(g => {
-      const el = document.createElement('div');
-      el.className = 'ghost-cur';
-      el.innerHTML = `<svg viewBox="0 0 20 20" fill="none"><path d="M2.5 2.5L8.2 17.2L10.6 11.1L16.8 8.7L2.5 2.5Z" fill="${g.bg}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:${g.bg}">${g.name}</span>`;
-      document.body.appendChild(el);
-      ghostNodes.push({el, ...g});
+  const PAPERS = [['ruled','Notebook'],['dots','Dot Grid'],['blueprint','Blueprint']];
+  const INKS = ['#111111','#4A4FC4','#0F7F6C','#F59E0B'];
+
+  let dock = null, pad = null, ctx = null, stamps = [], paperIdx = 0;
+  let tool = 'none', ink = INKS[1], drawing = false, lastPt = null, stampIdx = 0;
+  let tiltCleanup = [];
+
+  /* Corner chips: peel & drag off card corners, double-click to snap back */
+  document.querySelectorAll('.card-chip').forEach(chip => {
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    chip.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+    chip.addEventListener('pointerdown', e => {
+      if (!document.body.classList.contains('surprise')) return;
+      e.preventDefault(); e.stopPropagation();
+      dragging = true;
+      chip.setPointerCapture(e.pointerId);
+      chip.classList.add('dragging');
+      sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(chip.style.getPropertyValue('--dx')) || 0;
+      oy = parseFloat(chip.style.getPropertyValue('--dy')) || 0;
     });
-    STICKERS.forEach(s => {
-      const el = document.createElement('div');
-      el.className = 'play-sticker';
-      el.textContent = s.t;
-      el.style.background = s.bg;
-      el.style.left = Math.min(innerWidth - 180, Math.round(innerWidth * s.x / 100)) + 'px';
-      el.style.top = Math.round(innerHeight * s.y / 100) + 'px';
-      el.style.transform = `rotate(${s.r}deg)`;
-      let dx = 0, dy = 0, drag = false;
-      el.addEventListener('pointerdown', e => { drag = true; el.setPointerCapture(e.pointerId); dx = e.clientX - el.offsetLeft; dy = e.clientY - el.offsetTop; });
-      el.addEventListener('pointermove', e => { if (!drag) return; el.style.left = (e.clientX - dx) + 'px'; el.style.top = (e.clientY - dy) + 'px'; });
-      el.addEventListener('pointerup', () => { drag = false; });
-      document.body.appendChild(el);
-      stickerNodes.push(el);
+    chip.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = ox + (e.clientX - sx), dy = oy + (e.clientY - sy);
+      chip.style.setProperty('--dx', dx + 'px');
+      chip.style.setProperty('--dy', dy + 'px');
+      chip.classList.add('moved');
     });
-    const loop = t => {
-      ghostNodes.forEach(g => {
-        const px = (0.5 + 0.36 * Math.sin(t * g.vx + g.ph)) * (innerWidth - 140) + 70;
-        const py = (0.5 + 0.36 * Math.cos(t * g.vy + g.ph * 1.3)) * (innerHeight - 100) + 50;
-        g.el.style.transform = `translate3d(${px}px,${py}px,0)`;
-      });
-      ghostRaf = requestAnimationFrame(loop);
-    };
-    ghostRaf = requestAnimationFrame(loop);
-  };
-  const clearPlay = () => {
-    cancelAnimationFrame(ghostRaf); ghostRaf = 0;
-    ghostNodes.forEach(g => g.el.remove()); ghostNodes = [];
-    stickerNodes.forEach(el => el.remove()); stickerNodes = [];
-  };
-  if (btn) btn.addEventListener('click', () => {
-    const on = document.body.classList.toggle('surprise');
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.textContent = on ? 'Back to clean ×' : 'Surprise me ✦';
-    if (on) spawnPlay(); else clearPlay();
+    const endDrag = () => { if (!dragging) return; dragging = false; chip.classList.remove('dragging'); };
+    chip.addEventListener('pointerup', endDrag);
+    chip.addEventListener('pointercancel', endDrag);
+    chip.addEventListener('dblclick', e => {
+      e.preventDefault(); e.stopPropagation();
+      chip.style.removeProperty('--dx'); chip.style.removeProperty('--dy');
+      chip.classList.remove('moved');
+    });
   });
+
+  const resizePad = () => {
+    if (!pad) return;
+    const w = document.documentElement.scrollWidth;
+    const h = document.documentElement.scrollHeight;
+    const snap = pad.width && pad.height ? pad.toDataURL() : null;
+    pad.width = w; pad.height = h;
+    pad.style.width = w + 'px'; pad.style.height = h + 'px';
+    ctx = pad.getContext('2d');
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (snap) { const img = new Image(); img.onload = () => ctx && ctx.drawImage(img, 0, 0); img.src = snap; }
+  };
+
+  const setTool = next => {
+    tool = (tool === next) ? 'none' : next;
+    if (pad) pad.classList.toggle('drawing', tool === 'draw');
+    document.body.classList.toggle('surprise-stamp', tool === 'stamp');
+    if (dock) {
+      dock.querySelector('[data-act="draw"]').classList.toggle('on', tool === 'draw');
+      dock.querySelector('[data-act="stamp"]').classList.toggle('on', tool === 'stamp');
+    }
+  };
+
+  const onDocClick = e => {
+    if (tool !== 'stamp' || !document.body.classList.contains('surprise')) return;
+    if (e.target.closest('.studio-dock, #surpriseBtn, .page-stamp')) return;
+    e.preventDefault(); e.stopPropagation();
+    const [txt, bg] = STAMPS[stampIdx++ % STAMPS.length];
+    const rot = (Math.random() * 14 - 7).toFixed(1);
+    const el = document.createElement('div');
+    el.className = 'page-stamp';
+    el.textContent = txt;
+    el.title = 'Drag to move · double-click to remove';
+    el.style.background = bg;
+    el.style.left = e.pageX + 'px';
+    el.style.top = e.pageY + 'px';
+    el.style.setProperty('--sr', rot + 'deg');
+    el.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
+    let drag = false, dx = 0, dy = 0;
+    el.addEventListener('pointerdown', ev => {
+      ev.stopPropagation(); drag = true; el.setPointerCapture(ev.pointerId);
+      dx = ev.pageX - parseFloat(el.style.left); dy = ev.pageY - parseFloat(el.style.top);
+    });
+    el.addEventListener('pointermove', ev => {
+      if (!drag) return;
+      el.style.left = (ev.pageX - dx) + 'px'; el.style.top = (ev.pageY - dy) + 'px';
+    });
+    el.addEventListener('pointerup', () => { drag = false; });
+    el.addEventListener('dblclick', ev => { ev.stopPropagation(); el.remove(); stamps = stamps.filter(s => s !== el); });
+    document.body.appendChild(el);
+    stamps.push(el);
+  };
+
+  const attachTilt = () => {
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    document.querySelectorAll('.item').forEach(card => {
+      const onMove = e => {
+        if (!document.body.classList.contains('surprise')) return;
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -3.5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 3.5;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate(-2px,-2px)`;
+      };
+      const onLeave = () => { card.style.transform = ''; };
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerleave', onLeave);
+      tiltCleanup.push(() => { card.removeEventListener('pointermove', onMove); card.removeEventListener('pointerleave', onLeave); card.style.transform = ''; });
+    });
+  };
+
+  const shakeCards = () => {
+    const cards = [...document.querySelectorAll('.item')];
+    cards.forEach((c, i) => {
+      c.classList.remove('wiggle');
+      setTimeout(() => { c.classList.add('wiggle'); setTimeout(() => c.classList.remove('wiggle'), 480); }, i * 38);
+    });
+  };
+
+  const spawnPlay = () => {
+    paperIdx = 0;
+    document.body.dataset.paper = PAPERS[0][0];
+
+    pad = document.createElement('canvas');
+    pad.className = 'sketch-pad';
+    document.body.appendChild(pad);
+    resizePad();
+    window.addEventListener('resize', resizePad);
+
+    pad.addEventListener('pointerdown', e => {
+      if (tool !== 'draw') return;
+      drawing = true; pad.setPointerCapture(e.pointerId);
+      lastPt = [e.pageX, e.pageY];
+    });
+    pad.addEventListener('pointermove', e => {
+      if (!drawing || !ctx || !lastPt) return;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = ink === '#111111' ? 2.4 : 4.2;
+      ctx.globalAlpha = ink === '#111111' ? 0.85 : 0.45;
+      ctx.beginPath(); ctx.moveTo(lastPt[0], lastPt[1]); ctx.lineTo(e.pageX, e.pageY); ctx.stroke();
+      lastPt = [e.pageX, e.pageY];
+    });
+    const stopDraw = () => { drawing = false; lastPt = null; };
+    pad.addEventListener('pointerup', stopDraw);
+    pad.addEventListener('pointercancel', stopDraw);
+
+    dock = document.createElement('div');
+    dock.className = 'studio-dock';
+    dock.setAttribute('role', 'toolbar');
+    dock.setAttribute('aria-label', 'Interactive studio tools');
+    dock.innerHTML = `
+      <button type="button" data-act="paper" title="Switch paper texture">Paper: Notebook</button>
+      <span class="dsep"></span>
+      <button type="button" data-act="draw" title="Draw directly on the page">Draw ✎</button>
+      <span class="swatches" aria-label="Pen color">${INKS.map((c, i) => `<button type="button" class="sw${i === 1 ? ' on' : ''}" data-ink="${c}" style="--sw:${c}" aria-label="Color ${c}"></button>`).join('')}</span>
+      <button type="button" data-act="stamp" title="Click anywhere to place stickers">Stamp ✦</button>
+      <span class="dsep"></span>
+      <button type="button" data-act="shake" title="Wiggle cards">Shake ↻</button>
+      <button type="button" data-act="clear" title="Clear drawings, stamps &amp; reset chips">Clear</button>
+      <button type="button" class="dclose" data-act="exit" title="Return to clean mode">Clean ×</button>
+    `;
+    dock.addEventListener('click', e => {
+      const sw = e.target.closest('[data-ink]');
+      if (sw) {
+        ink = sw.dataset.ink;
+        dock.querySelectorAll('.sw').forEach(b => b.classList.toggle('on', b === sw));
+        if (tool !== 'draw') setTool('draw');
+        return;
+      }
+      const actBtn = e.target.closest('[data-act]');
+      if (!actBtn) return;
+      const act = actBtn.dataset.act;
+      if (act === 'paper') {
+        paperIdx = (paperIdx + 1) % PAPERS.length;
+        document.body.dataset.paper = PAPERS[paperIdx][0];
+        actBtn.textContent = 'Paper: ' + PAPERS[paperIdx][1];
+      } else if (act === 'draw') {
+        setTool('draw');
+      } else if (act === 'stamp') {
+        setTool('stamp');
+      } else if (act === 'shake') {
+        shakeCards();
+      } else if (act === 'clear') {
+        if (ctx && pad) ctx.clearRect(0, 0, pad.width, pad.height);
+        stamps.forEach(s => s.remove()); stamps = [];
+        document.querySelectorAll('.card-chip').forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.classList.remove('moved'); });
+      } else if (act === 'exit') {
+        toggleSurprise(false);
+      }
+    });
+    document.body.appendChild(dock);
+    document.addEventListener('click', onDocClick, true);
+    attachTilt();
+  };
+
+  const clearPlay = () => {
+    setTool('none');
+    document.body.classList.remove('sec-cur-on');
+    const sc = document.querySelector('.sec-cursor'); if (sc) sc.classList.remove('on', 'over-link');
+    document.removeEventListener('click', onDocClick, true);
+    window.removeEventListener('resize', resizePad);
+    if (dock) { dock.remove(); dock = null; }
+    if (pad) { pad.remove(); pad = null; ctx = null; }
+    stamps.forEach(s => s.remove()); stamps = [];
+    tiltCleanup.forEach(fn => fn()); tiltCleanup = [];
+    delete document.body.dataset.paper;
+    document.querySelectorAll('.card-chip').forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.classList.remove('moved'); });
+  };
+
+  const toggleSurprise = force => {
+    const on = typeof force === 'boolean' ? force : !document.body.classList.contains('surprise');
+    document.body.classList.toggle('surprise', on);
+    if (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Back to clean ×' : 'Surprise me ✦';
+    }
+    if (on) spawnPlay(); else clearPlay();
+  };
+
+  if (btn) btn.addEventListener('click', () => toggleSurprise());
 }
 
 /* menu */
