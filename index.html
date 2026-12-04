@@ -190,6 +190,37 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
   body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
   body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
+  body[data-layout=sidebar] .side-nav a.sub{color:var(--mute);font-weight:500}
+  body[data-layout=sidebar] .side-nav a.sub:hover{color:var(--ink)}
+  .surprise-btn{align-self:flex-start;margin-top:10px;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+  .surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .surprise-btn[aria-pressed="true"]{background:#111;color:#fff;box-shadow:2px 2px 0 #6EE7B7}
+
+/* Section-colored Figma multiplayer cursor chip (desktop fine pointers) */
+.sec-cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .16s ease;will-change:transform}
+.sec-cursor.on{opacity:1}
+.sec-cursor .ptr{display:block;width:19px;height:19px;filter:drop-shadow(1px 1.5px 0 #111)}
+.sec-cursor .chip{display:inline-block;margin:2px 0 0 13px;padding:4px 11px 5px;border-radius:999px;border:1.8px solid #111;background:var(--cc,#6EE7B7);color:#111;font:700 12px/1 "Inter Tight",sans-serif;letter-spacing:.01em;box-shadow:2.5px 2.5px 0 #111;white-space:nowrap}
+@media(hover:none),(pointer:coarse){.sec-cursor{display:none!important}}
+
+/* Surprise me! interactive notebook/studio mode (hipuku.dev inspired) */
+body.surprise{background-color:#FDFBF6;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(148,163,184,.22) 31px,rgba(148,163,184,.22) 32px)}
+body.surprise::before{content:"";position:fixed;top:0;bottom:0;left:clamp(18px,3.2vw,44px);width:8px;border-left:1.5px solid rgba(220,104,104,.28);border-right:1.5px solid rgba(220,104,104,.22);pointer-events:none;z-index:0}
+body.surprise .item{background:#fff;border:1.5px solid #111;border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:4px 4px 0 #111;transition:transform .18s ease,box-shadow .18s ease}
+body.surprise .item:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+body.surprise .item:last-child{border-bottom:1.5px solid #111}
+body.surprise .news{background:#FEF9C3;border:1.5px solid #111;box-shadow:3px 3px 0 #111}
+body.surprise .tags span{background:#fff;box-shadow:2px 2px 0 #111}
+body.surprise .thumb{border:1.2px solid #111}
+body.surprise .see-archive{background:#fff;border:1.4px solid #111;border-radius:999px;padding:6px 12px;color:#111;box-shadow:2px 2px 0 #111}
+body.surprise .see-archive:hover{text-decoration:none;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111}
+.ghost-cur{position:fixed;left:0;top:0;z-index:900;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform}
+body.surprise .ghost-cur{opacity:.92}
+.ghost-cur svg{display:block;width:16px;height:16px}
+.ghost-cur span{display:inline-block;margin:1px 0 0 11px;padding:3px 9px;border-radius:999px;border:1.5px solid #111;font:700 11px/1 "Inter Tight",sans-serif;color:#111;box-shadow:2px 2px 0 #111;white-space:nowrap}
+.play-sticker{position:fixed;z-index:910;padding:7px 13px;border-radius:999px;border:1.8px solid #111;font:700 12px/1 "Inter Tight",sans-serif;color:#111;box-shadow:3px 3px 0 #111;cursor:grab;user-select:none;touch-action:none;transition:transform .12s}
+.play-sticker:active{cursor:grabbing;transform:scale(1.06)!important}
   body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:500;color:var(--mute)}
   body[data-layout=sidebar] .side-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
   body[data-layout=sidebar] .side-links a svg{width:13px;height:13px;flex:none}
@@ -286,11 +317,12 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     <ul>
       <li><a href="#top">About</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#design">UX/UI</a></li>
+      <li><a href="#product">Product</a></li>
       <li><a href="#experience">Experience &amp; Honors</a></li>
-      <li><a href="projects.html">All Projects</a></li>
-      <li><a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li class="sep" role="separator"></li>
+      <li><a href="projects.html">All Projects ↗</a></li>
+      <li><a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a></li>
       <li class="sep" role="separator"></li>
       <li><a href="mailto:lucyroh529@gmail.com">Email</a></li>
       <li><a href="https://github.com/jiwooroh">GitHub</a></li>
@@ -305,12 +337,14 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   <nav class="side-nav">
     <a href="#top">About</a>
     <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
     <a href="#design">UX/UI</a>
+    <a href="#product">Product</a>
     <a href="#experience">Experience</a>
-    <a href="projects.html">All Projects</a>
-    <a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a class="sub" href="projects.html">All Projects ↗</a>
+    <a class="sub" href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
   </nav>
+  <button type="button" class="surprise-btn" id="surpriseBtn" aria-pressed="false">Surprise me ✦</button>
   <div class="side-links">
     <a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a>
     <a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
@@ -346,10 +380,10 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     </ul>
   </details>
 
-  <section id="research" aria-labelledby="h-research"><div class="sec-head"><h2 id="h-research">Research</h2><div class="sec-actions"><a class="see-archive" href="projects.html#research">Show all →</a></div></div><div id="research-list"></div></section>
-  <section id="projects" aria-labelledby="h-projects"><div class="sec-head"><h2 id="h-projects">Projects</h2><div class="sec-actions"><a class="see-archive" href="projects.html#projects">Show all →</a></div></div><div id="projects-list"></div></section>
-  <section id="design" aria-labelledby="h-design"><div class="sec-head"><h2 id="h-design">UX/UI Design</h2><div class="sec-actions"><a class="see-archive" href="projects.html#design">Show all →</a></div></div><div id="design-list"></div></section>
-  <section id="experience" aria-labelledby="h-experience">
+  <section id="research" data-cursor="research" data-cursor-bg="#C7D2FE" aria-labelledby="h-research"><div class="sec-head"><h2 id="h-research">Research</h2><div class="sec-actions"><a class="see-archive" href="projects.html#research">Show all →</a></div></div><div id="research-list"></div></section>
+  <section id="design" data-cursor="ux / ui" data-cursor-bg="#6EE7B7" aria-labelledby="h-design"><div class="sec-head"><h2 id="h-design">UX/UI Design</h2><div class="sec-actions"><a class="see-archive" href="projects.html#design">Show all →</a></div></div><div id="design-list"></div></section>
+  <section id="product" data-cursor="product" data-cursor-bg="#FDE68A" aria-labelledby="h-product"><div class="sec-head"><h2 id="h-product">Product</h2><div class="sec-actions"><a class="see-archive" href="projects.html#product">Show all →</a></div></div><div id="product-list"></div></section>
+  <section id="experience" data-cursor="experience" data-cursor-bg="#FBCFE8" aria-labelledby="h-experience">
     <h2 id="h-experience">Experience &amp; Honors</h2>
     <div class="exp-group">
       <div class="exp-kicker">Research Experience</div>
@@ -405,19 +439,9 @@ const research = [
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean study code'],['paper',GH+'beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md','Korean study report']]},
-];
-const projects = [
-  {slug:'extended-base', img:'images/p/thumb-extended-base.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT) · Jul – Sep 2026',
-   title:'Extended Base: Notion-Style Views for Obsidian Bases',
-   desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
-   links:[['code',GH+'extended-base']]},
-  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=2', fit:1, venue:'Team lead · HCI/HAI course project · Mar – Jun 2026',
+  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=4', fit:1, venue:'Team lead · HCI/HAI course research · Mar – Jun 2026',
    title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
-  {slug:'music-popularity', img:'images/p/thumb-music-popularity-v3.jpg?v=2', fit:1, venue:'Solo project · Behavioral data analysis + Streamlit app · Dec 2025 – Jan 2026',
-   title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias',
-   desc:'Modeled popularity across 6,849 temporal-split tracks and analyzed prediction residuals to see why models fail. <b>Audio features alone explained near-zero variance (R² = 0.003 vs. 0.198)</b>, niche genres were systematically underrated, and a companion <b>Streamlit app</b> gives genre-specific production advice (“Doctor’s Orders”) from uploaded audio.',
-   links:[['code',GH+'what-drives-music-popularity','Analysis code'],['code',GH+'Sonic-Analytics-Hit-Predictor','App code'],['web','https://sonic-analytics-hit-predictor.streamlit.app','Streamlit app']]},
 ];
 const design = [
   {slug:'lucaus', img:'images/LUCAUS.png', venue:'Design + behavioral log analysis · Feb – Sep 2025',
@@ -427,6 +451,23 @@ const design = [
   {slug:'niot-naeot', img:'images/ClosetSwap.png', venue:'Designer &amp; researcher · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
    desc:'In a 300-person survey, 64% of owned clothes went unworn, and 45 interviews showed trust and price blocked swaps. <b>Seven price-tier badges replace haggling</b>, a mutual like connects two people right away, and an LLM writes the listing from a link or item name.', links:[]},
+  {slug:'danim', img:'images/Danim.png', venue:'Design lead · Dec 2023 – Feb 2024 · Launched',
+   title:'Danim (다님): AI Travel Curation for Hidden Gems',
+   desc:'Curates non-touristy trips from each traveler’s taste, asking one question at a time instead of a long search form. User testing reshaped onboarding, content flow and the trip planner; early users left over 100 reviews.', links:[['prototype','https://www.figma.com/proto/hV6FxqiifEG2X85qc1tJoG/DANIM?node-id=84-8061&starting-point-node-id=84%3A8061&scaling=contain&content-scaling=responsive&show-proto-sidebar=1&page-id=33%3A2']]},
+];
+const product = [
+  {slug:'extended-base', img:'images/p/thumb-extended-base.jpg', venue:'Obsidian plugin · Fork of GoodBases (MIT) · Jul – Sep 2026',
+   title:'Extended Base: Notion-Style Views for Obsidian Bases',
+   desc:'Built from a forum request for a board view in Bases. Adds List, Board and Feed views, nested folder-aware groups and column controls on top of GoodBases. <b>3,131 downloads</b>, 17 releases.',
+   links:[['code',GH+'extended-base']]},
+  {slug:'typefold', img:'images/p/thumb-typefold.jpg', venue:'Obsidian plugin · Built from scratch · Nov 2026',
+   title:'Typefold: Folders Become Object Types',
+   desc:'A note\u2019s type is the folder it lives in: type pages, folder boards, a Home dashboard, a task calendar and a search panel in every new tab. <b>251 downloads and 9 stars</b> in its first week.',
+   links:[['code',GH+'obsidian-typefold']]},
+  {slug:'multi-ai-assistant', img:'images/p/thumb-multi-ai-assistant.jpg?v=2', venue:'Obsidian community plugin · 2026',
+   title:'Multi-AI Assistant: Ask Your Vault With Any LLM or Local CLI',
+   desc:'Indexes your notes, PDFs, and images to chat, quiz, and drill flashcards across <b>4 HTTP APIs (Claude, Gemini, OpenAI, Groq) and 2 local desktop CLIs</b> with zero API-key setup, plus 16 original pixel-art companion personas.',
+   links:[['web','https://community.obsidian.md/plugins/multi-ai-assistant','Community'],['code',GH+'multi-ai-assistant']]},
 ];
 /* ====================================================== */
 
@@ -442,8 +483,98 @@ const row = p => `<article class="item${p.slug ? ' click' : ''}">
   <div><div class="venue">${p.venue}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
-[['research-list',research],['projects-list',projects],['design-list',design]]
+[['research-list',research],['design-list',design],['product-list',product]]
   .forEach(([id,list]) => document.getElementById(id).innerHTML = list.map(row).join(''));
+
+/* ---- Section-colored Figma cursor chip (exact invoice-agent pill vibe) ---- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const cur = document.createElement('div');
+  cur.className = 'sec-cursor';
+  cur.innerHTML = '<svg class="ptr" viewBox="0 0 20 20" fill="none"><path d="M2.5 2.5L8.2 17.2L10.6 11.1L16.8 8.7L2.5 2.5Z" fill="var(--cc,#6EE7B7)" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="chip"></span>';
+  document.body.appendChild(cur);
+  const chip = cur.querySelector('.chip');
+  let tx = -200, ty = -200, cx = -200, cy = -200, vis = false, raf = 0;
+  const stepCur = () => {
+    cx += (tx - cx) * 0.28; cy += (ty - cy) * 0.28;
+    cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    if (vis && (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3)) raf = requestAnimationFrame(stepCur);
+    else raf = 0;
+  };
+  document.addEventListener('pointermove', e => {
+    const sec = e.target.closest && e.target.closest('section[data-cursor]');
+    if (sec) {
+      tx = e.clientX + 6; ty = e.clientY + 6;
+      if (!vis) { cx = tx; cy = ty; cur.classList.add('on'); vis = true; }
+      chip.textContent = sec.dataset.cursor;
+      cur.style.setProperty('--cc', sec.dataset.cursorBg);
+      if (!raf) raf = requestAnimationFrame(stepCur);
+    } else if (vis) {
+      cur.classList.remove('on'); vis = false;
+    }
+  }, {passive: true});
+  document.addEventListener('pointerleave', () => { cur.classList.remove('on'); vis = false; });
+}
+
+/* ---- Surprise me! interactive notebook/studio mode (hipuku.dev inspired) ---- */
+{
+  const btn = document.getElementById('surpriseBtn');
+  let ghostNodes = [], stickerNodes = [], ghostRaf = 0;
+  const GHOSTS = [
+    {name:'reviewer-2', bg:'#C7D2FE', x:0.74, y:0.28, vx:0.00055, vy:0.00038, ph:0.4},
+    {name:'cog-agent',  bg:'#6EE7B7', x:0.62, y:0.66, vx:-0.00048, vy:0.00044, ph:2.1},
+    {name:'obsidian-user', bg:'#FDE68A', x:0.84, y:0.52, vx:-0.00042, vy:-0.00036, ph:4.2},
+  ];
+  const STICKERS = [
+    {t:'254 = 254 · −14% tok', bg:'#C7D2FE', r:-4, x:82, y:16},
+    {t:'cos = 0.07 (86°)', bg:'#FDE68A', r:3, x:80, y:76},
+    {t:'3.1k+ installs', bg:'#6EE7B7', r:-2, x:84, y:46},
+    {t:'drag me ✦', bg:'#FBCFE8', r:5, x:76, y:86},
+  ];
+  const spawnPlay = () => {
+    GHOSTS.forEach(g => {
+      const el = document.createElement('div');
+      el.className = 'ghost-cur';
+      el.innerHTML = `<svg viewBox="0 0 20 20" fill="none"><path d="M2.5 2.5L8.2 17.2L10.6 11.1L16.8 8.7L2.5 2.5Z" fill="${g.bg}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:${g.bg}">${g.name}</span>`;
+      document.body.appendChild(el);
+      ghostNodes.push({el, ...g});
+    });
+    STICKERS.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'play-sticker';
+      el.textContent = s.t;
+      el.style.background = s.bg;
+      el.style.left = Math.min(innerWidth - 180, Math.round(innerWidth * s.x / 100)) + 'px';
+      el.style.top = Math.round(innerHeight * s.y / 100) + 'px';
+      el.style.transform = `rotate(${s.r}deg)`;
+      let dx = 0, dy = 0, drag = false;
+      el.addEventListener('pointerdown', e => { drag = true; el.setPointerCapture(e.pointerId); dx = e.clientX - el.offsetLeft; dy = e.clientY - el.offsetTop; });
+      el.addEventListener('pointermove', e => { if (!drag) return; el.style.left = (e.clientX - dx) + 'px'; el.style.top = (e.clientY - dy) + 'px'; });
+      el.addEventListener('pointerup', () => { drag = false; });
+      document.body.appendChild(el);
+      stickerNodes.push(el);
+    });
+    const loop = t => {
+      ghostNodes.forEach(g => {
+        const px = (0.5 + 0.36 * Math.sin(t * g.vx + g.ph)) * (innerWidth - 140) + 70;
+        const py = (0.5 + 0.36 * Math.cos(t * g.vy + g.ph * 1.3)) * (innerHeight - 100) + 50;
+        g.el.style.transform = `translate3d(${px}px,${py}px,0)`;
+      });
+      ghostRaf = requestAnimationFrame(loop);
+    };
+    ghostRaf = requestAnimationFrame(loop);
+  };
+  const clearPlay = () => {
+    cancelAnimationFrame(ghostRaf); ghostRaf = 0;
+    ghostNodes.forEach(g => g.el.remove()); ghostNodes = [];
+    stickerNodes.forEach(el => el.remove()); stickerNodes = [];
+  };
+  if (btn) btn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('surprise');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'Back to clean ×' : 'Surprise me ✦';
+    if (on) spawnPlay(); else clearPlay();
+  });
+}
 
 /* menu */
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');

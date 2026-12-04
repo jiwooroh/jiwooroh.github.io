@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion-Style Comments · Obsidian Plugin · Jiwoo Roh</title><meta name="description" content="Notion and Linear-style side-by-side margin comments and Google Docs-style Suggesting Mode stored inline in plain Markdown.">
+<link rel="icon" href="../icons/j.ico" sizes="any"><link rel="icon" type="image/png" href="../icons/j-32.png" sizes="32x32"><link rel="icon" type="image/png" href="../icons/j-512.png" sizes="512x512"><link rel="apple-touch-icon" href="../icons/j-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#111;--body:#2a2a2a;--mute:#7a7a7f;--line:#e8e8ea;--soft:#f5f5f6;--accent:#111;--accent-soft:#f5f5f6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font:400 16px/1.7 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+b,strong{font-weight:600;color:var(--ink)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
+
+
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+
+
+
+
+
+
+
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
+.stat{background:var(--accent-soft);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--accent);line-height:1.2;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
+section{margin:0 0 44px}
+
+section p{margin:0 0 14px}
+section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
+.rows{margin:20px 0 32px}
+.rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--ink);padding-top:2px}
+.rows dd{margin:0}
+
+figure img{display:block;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
+
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
+.pn a{text-decoration:none;color:var(--mute)}
+
+
+section b,section strong{color:var(--ink);font-weight:600}u{text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+section a{text-decoration-color:var(--accent)}
+
+::selection{background:var(--accent-soft)}
+li::marker{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) var(--fw);gap:36px;align-items:start}
+.split .rows>div{grid-template-columns:104px minmax(0,1fr);gap:14px}
+.split .rows dt{overflow-wrap:anywhere}
+.pair{display:grid;gap:20px;align-items:start;margin:18px 0 22px}
+@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}}
+
+.shell{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,900px) minmax(40px,.35fr);gap:0 56px;max-width:1440px;margin:0 auto;padding:0 40px}
+.side{position:sticky;top:0;height:100vh;padding:44px 0 36px;display:flex;flex-direction:column}
+.side .name{font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
+.snav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:8px}
+.snav a{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;align-self:flex-start;border-bottom:1px solid transparent;padding-bottom:1px}
+.snav a:hover,.snav a.on{border-bottom-color:var(--ink)}
+.sfoot{font-size:13px;font-weight:500;color:var(--mute);line-height:1.8}.sfoot a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--mute)}.sfoot a svg{width:13px;height:13px;flex:none}.sfoot a:hover{color:var(--ink)}.sflinks{display:inline-flex;align-items:center;gap:14px}
+.main{padding:38px 0 0}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left}
+h1{margin:34px auto 22px;max-width:860px;text-align:center;font-weight:600;font-size:clamp(22px,2.4vw,26px);line-height:1.3;letter-spacing:-.015em;color:var(--ink)}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:0 0 22px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);text-decoration:none}
+.links a svg{width:12px;height:12px}
+
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;text-align:center}
+.info dt{font-size:14px;color:var(--mute)}
+.info dd{margin:4px 0 0;font-size:16px;color:var(--ink)}
+.extra{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:13px;color:var(--mute)}
+.extra div{display:flex;gap:6px}.extra dt{font-weight:500;color:var(--mute)}.extra dd{margin:0}
+hr.top{border:0;border-top:1px solid var(--line);margin:26px 0 34px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--accent);margin:0 0 12px;line-height:1.3}
+figure{margin:24px auto 28px;text-align:center}
+figure img{display:block;margin:0 auto;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text-align:center}
+.pn{margin-bottom:48px}
+@media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:26px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}.info{grid-template-columns:1fr;gap:10px}.rows>div{grid-template-columns:1fr;gap:2px}}
+
+.sidefigs figure{margin:4px 0 18px}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;margin:20px 0 24px}
+.gallery figure{margin:0}
+.gallery img{border-radius:0;background:transparent}
+.gallery figcaption{font-size:12.5px;margin-top:6px}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)!important}}
+
+.phones{display:grid;gap:10px 14px;align-content:start}
+.phones figure{margin:0}
+.phones img{border-radius:0;background:transparent}
+.phones figcaption{font-size:12px;margin-top:4px}
+@media(max-width:760px){.phones{grid-template-columns:repeat(2,1fr)!important;max-width:360px}}
+
+.phones.row{display:grid;gap:12px 28px;margin:26px 0 28px;justify-content:center}
+.phones figcaption{font-size:13px}
+
+@media(max-width:760px){.phones.row{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:760px){.split{grid-template-columns:1fr!important}.split>*{min-width:0}.sidefigs{max-width:100%}}
+
+figure.wide{margin:6px 0 18px}
+figure.wide img{width:100%;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 28px rgba(15,23,42,.08)}
+section.cont{margin-top:-8px}
+
+.links a:hover span,.links a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pn a:hover,.sfoot a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.main a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
+.snav a.sub{color:var(--mute);font-weight:500}
+.snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+:root{--accent:#1D4ED8;--accent-soft:#EFF6FF}</style></head><body>
+<div class="shell">
+<aside class="side"><a class="name" href="../">Jiwoo Roh</a>
+<nav class="snav"><a href="../#top">About</a><a href="../#research">Research</a><a href="../#design">UX/UI</a><a href="../#product" class="on">Product</a><a href="../#experience">Experience</a><span class="sep" aria-hidden="true"></span><a class="sub" href="../projects.html">All Projects ↗</a><a class="sub" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+<div class="sfoot"><span class="sflinks"><a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a><a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a></span><br>© 2026 Jiwoo Roh</div></aside>
+<main class="main">
+<div class="kicker">Product · Obsidian Plugin</div>
+<h1>Notion-Style Comments: Margin Comments & Suggesting Mode in Plain Markdown</h1>
+<div class="links"><a href="https://community.obsidian.md/plugins/notion-style-comments" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Obsidian Community</a><a href="https://github.com/jiwooroh/obsidian-document-comments" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Code</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (fork &amp; evolution of Document Comments)</dd></div><div><dt>My Role</dt><dd>Developer and UX designer</dd></div><div><dt>Project Period</dt><dd>2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>TypeScript · CodeMirror 6 · Obsidian API · Inline HTML Markdown markers</dd></div></dl>
+<hr class="top">
+<div class="stats"><div class="stat"><b>23</b><span>iterative community releases</span></div><div class="stat"><b>Zero lock-in</b><span>comments stored inline as standard HTML comments</span></div><div class="stat"><b>Suggesting Mode</b><span>tracked additions &amp; deletions with 1-click Accept / Reject</span></div></div>
+<section><h2>Problem and context</h2>
+<p>Writers and researchers who draft papers in Obsidian often miss two collaborative editing staples from Notion and Google Docs: <b>side-by-side margin comments</b> anchored directly to passages, and a <b>Suggesting Mode</b> for reviewing edits without immediately overwriting the text. Existing note-comment workarounds either clutter Reading View with raw syntax or hide metadata inside proprietary sidecar databases that break in Git diffs and AI tools.</p>
+<p>Built by forking and extensively evolving Kyle McDonald’s <i>Document Comments</i>, <b>Notion-Style Comments</b> brings <b><u>Notion/Linear-style anchored margin cards and Google Docs-style tracked suggestions directly into Obsidian while storing every comment inline as clean HTML comment markers inside the plain Markdown file</u></b> — remaining invisible in Reading View yet completely readable by Git, external editors, and coding agents.</p>
+<figure class="wide"><img src="../images/p/nc-margin.jpg" alt="Side-by-side margin comment cards with color-coded left bars, status menu, and card style options in Obsidian." loading="lazy"><figcaption>Side-by-side margin comment cards with configurable card views (Default, Compact, PDF-style), left-bar colors, and highlight/underline styles.</figcaption></figure>
+</section>
+<section><h2>Design decisions &amp; local-first architecture</h2>
+<dl class="rows">
+  <div><dt>Inline Markdown storage</dt><dd>Every anchor and thread lives directly in the <code>.md</code> file as hidden HTML markers (<code>&lt;!--c:ID--&gt;</code> / <code>&lt;!--co:ID ...--&gt;</code>), guaranteeing portability across devices, version control, and LLM workflows with zero external database files.</dd></div>
+  <div><dt>Suggesting Mode</dt><dd>Toggle Suggesting Mode to track insertions and deletions inline without losing original phrasing; margin cards surface one-click <b>Accept</b> and <b>Reject</b> controls for clean revision passes.</dd></div>
+  <div><dt>Floating selection toolbar</dt><dd>Highlighting text reveals a compact Notion-inspired formatting and comment bar with custom highlight colors, underline styling, and instant comment anchoring.</dd></div>
+  <div><dt>Adaptive layouts</dt><dd>Supports full side-by-side margin cards on desktop and iPad, compact single-line cards, and minimal PDF-style margin note icons for narrow panes.</dd></div>
+</dl>
+<figure class="wide"><img src="../images/p/nc-toolbar.jpg" alt="Floating selection toolbar with highlight colors, formatting controls, and one-click Comment button over literary text." loading="lazy"><figcaption>Floating selection toolbar combining highlight/underline styling with one-click margin commenting.</figcaption></figure>
+<figure class="wide"><img src="../images/p/nc-pdf.jpg" alt="Compact PDF-style margin note icons keeping dense documents uncluttered." loading="lazy"><figcaption>Optional PDF-style icon view for dense reading and narrow split panes.</figcaption></figure>
+</section>
+<nav class="pn"><a href="multi-ai-assistant.html">← Multi-AI Assistant</a><a href="notion-selection-toolbar.html">Notion Selection Toolbar →</a></nav>
+</main></div></body></html>
