@@ -31,7 +31,6 @@ ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
 .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
 .tbl tr.hi td{background:var(--accent-soft);color:var(--ink);font-weight:600}
 figure img{display:block;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
-figure a{display:block}
 .pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
 .pn a{text-decoration:none;color:var(--mute)}
 section b,section strong{color:var(--accent);font-weight:600}
@@ -90,6 +89,10 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
   <div class="stat"><b>~20%</b><span>of tracks fall in extreme residual tails</span></div>
 </div>
 
+<section><h2>Abstract</h2>
+<p>Music-popularity studies typically optimize hit prediction from acoustic or metadata features, yet leave most real-world variance unexplained. Across <b>6,849 tracks split strictly by release chronology</b> (5,479 earlier releases for training, 1,370 later releases held out), I show that <b>audio features alone explain virtually none of track popularity (R² = 0.003, MAE = 14.17)</b>, while adding artist reputation and prior-release momentum reaches only <b>R² = 0.198 (MAE = 12.07)</b> — leaving <b>80.2% of variance outside pre-release signals</b>. Rather than treating prediction error as noise, I analyze the <b>residuals (actual − predicted)</b> to expose structural discovery gaps: roughly <b>20% of tracks</b> sit in the top or bottom 10% tails, where niche genres (Classical +3.75 pp, Children’s Music +2.06 pp, Metal +1.78 pp, Country +1.37 pp) are systematically underexposed despite matching artist baselines, whereas mainstream genres are amplified. Finally, I translate the 9,544-track audio-preview corpus into a live Streamlit producer tool (<b>Sonic Analytics: Hit Predictor</b>) that extracts <code>librosa</code> features, predicts a 0–100 score, and prescribes genre-specific “Doctor’s Orders” edits.</p>
+</section>
+
 <section><h2>Research question</h2>
 <p>Most music-popularity studies ask what predicts a hit. This study reverses the lens: <b>when popularity predictions fail, why?</b> Instead of treating prediction error as noise to minimize away, I model expected popularity strictly from pre-release artist signals and inspect the <b>residuals (actual − predicted)</b> as a diagnostic signal for structural exposure gaps in recommendation and discovery systems.</p>
 <p>Looking at prediction errors directly surfaces four phenomena that aggregate accuracy scores hide: <b>hidden gems</b> (tracks systematically underexposed despite strong artist baselines), <b>surprise hits</b>, <b>genre-level discovery bias</b>, and <b>cumulative advantage</b> in streaming visibility.</p>
@@ -114,7 +117,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
     <tr class="hi"><td>Artist + momentum</td><td>Reputation + prior release performance + history + duration</td><td class="num">0.198</td><td class="num">12.07</td></tr>
   </tbody>
 </table>
-<figure style="max-width:820px"><a href="../images/p/mu-r2-v2.jpg" target="_blank"><img src="../images/p/mu-r2-v2.jpg" alt="Comparison of baseline R² and MAE across audio, artist reputation, and momentum models, plus 80.2% unexplained variance breakdown." loading="lazy"></a><figcaption>Held-out temporal evaluation (n = 1,370) and variance decomposition: audio alone explains 0.3%, pre-release signals explain 19.8%, and 80.2% lies outside pre-release metadata.</figcaption></figure>
+<figure style="max-width:820px"><img src="../images/p/mu-r2-v2.jpg" alt="Comparison of baseline R² and MAE across audio, artist reputation, and momentum models, plus 80.2% unexplained variance breakdown." loading="lazy"><figcaption>Held-out temporal evaluation (n = 1,370) and variance decomposition: audio alone explains 0.3%, pre-release signals explain 19.8%, and 80.2% lies outside pre-release metadata.</figcaption></figure>
 </section>
 
 <section><h2>Residual analysis: isolating discovery gaps</h2>
@@ -124,8 +127,8 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
   <div><dt>Asymmetric tail</dt><dd>The residual distribution is noticeably left-skewed, extending down to <b>−60 popularity points</b> — indicating severe underexposure drops among tracks from otherwise established artists.</dd></div>
   <div><dt>~20% off-trajectory</dt><dd>Roughly one in five tracks sits in the extreme tails, signaling structured discovery gaps rather than purely random noise.</dd></div>
 </dl>
-<figure style="max-width:720px"><a href="../images/p/mu-fit-v2.jpg" target="_blank"><img src="../images/p/mu-fit-v2.jpg" alt="Actual vs. predicted popularity scatter plot highlighting top-10% surprise hits and bottom-10% underrated tracks." loading="lazy"></a><figcaption>Actual vs. predicted popularity around the reputation + momentum baseline. Dashed boundaries mark the top-10% surprise-hit and bottom-10% underrated regimes.</figcaption></figure>
-<figure style="max-width:740px"><a href="../images/p/mu-resid-v2.jpg" target="_blank"><img src="../images/p/mu-resid-v2.jpg" alt="Residual distribution histogram showing the bottom-10% underrated tail, middle-80% expected trajectory, and top-10% surprise hits." loading="lazy"></a><figcaption>Residual distribution (Actual − Predicted): a heavier negative tail exposes under-surfaced tracks down to −60 points below expectation.</figcaption></figure>
+<figure style="max-width:720px"><img src="../images/p/mu-fit-v2.jpg" alt="Actual vs. predicted popularity scatter plot highlighting top-10% surprise hits and bottom-10% underrated tracks." loading="lazy"><figcaption>Actual vs. predicted popularity around the reputation + momentum baseline. Dashed boundaries mark the top-10% surprise-hit and bottom-10% underrated regimes.</figcaption></figure>
+<figure style="max-width:740px"><img src="../images/p/mu-resid-v2.jpg" alt="Residual distribution histogram showing the bottom-10% underrated tail, middle-80% expected trajectory, and top-10% surprise hits." loading="lazy"><figcaption>Residual distribution (Actual − Predicted): a heavier negative tail exposes under-surfaced tracks down to −60 points below expectation.</figcaption></figure>
 </section>
 
 <section><h2>Structural exposure bias across genres</h2>
@@ -134,7 +137,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
   <li><b>Niche genres are systematically underexposed:</b> Classical (+3.75 pp), Children’s Music (+2.06 pp), Metal (+1.78 pp), and Country (+1.37 pp) are disproportionately overrepresented in the bottom-10% underrated segment relative to their catalog share.</li>
   <li><b>Mainstream genres receive amplification:</b> Surprise hits frequently come from artists with average or slightly weaker historical baselines, yet over-index in mainstream Pop, Rock, and R&amp;B — consistent with algorithmic feedback loops favoring broad-appeal feeds.</li>
 </ul>
-<figure style="max-width:760px"><a href="../images/p/mu-genre-v2.jpg" target="_blank"><img src="../images/p/mu-genre-v2.jpg" alt="Horizontal bar chart of top 10 genres overrepresented among underrated tracks, led by Classical, Children's Music, Metal, and Country." loading="lazy"></a><figcaption>Top 10 genres overrepresented in the bottom-10% underrated segment (segment share minus overall catalog share).</figcaption></figure>
+<figure style="max-width:760px"><img src="../images/p/mu-genre-v2.jpg" alt="Horizontal bar chart of top 10 genres overrepresented among underrated tracks, led by Classical, Children's Music, Metal, and Country." loading="lazy"><figcaption>Top 10 genres overrepresented in the bottom-10% underrated segment (segment share minus overall catalog share).</figcaption></figure>
 <p><b>Product &amp; ranking implications.</b> Residual diagnostics translate directly into discovery interventions: residual-adjusted re-ranking to surface high-potential hidden gems, long-tail playlist diversification across niche genres, and fairer cold-start exposure for independent artists whose acoustic execution is strong but algorithmic visibility is low.</p>
 </section>
 
@@ -145,7 +148,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
   <div><dt>Sonic fingerprints</dt><dd>Decision-tree and Random Forest genre classifiers verified that genres form quantifiable acoustic clusters — e.g., <b>Dance</b> tracks separate cleanly at <code>Brightness &gt; 3123 Hz</code> and <code>Rhythm Strength &gt; 2.2</code>, while <b>Acoustic/Folk</b> clusters at <code>Energy &lt; 0.4</code> and <code>Brightness &lt; 2000 Hz</code>.</dd></div>
   <div><dt>Doctor’s Orders</dt><dd>When a producer uploads an <code>.mp3</code> or <code>.wav</code> demo and selects a target genre, the app extracts <code>librosa</code> features in real time, predicts a 0–100 score, and compares each metric against the genre’s top-10% “Gold Standard” with <b>±15% tolerance thresholds</b> — flagging concrete edits such as <i>“Too Dark: boost high-end EQ”</i> or rhythm adjustments.</dd></div>
 </dl>
-<figure style="max-width:860px"><a href="../images/p/so-pipeline-v2.jpg" target="_blank"><img src="../images/p/so-pipeline-v2.jpg" alt="Four-stage architecture diagram of Sonic Analytics: Hit Predictor from audio upload and librosa extraction through Random Forest scoring to Doctor's Orders production feedback." loading="lazy"></a><figcaption>End-to-end architecture of the companion Streamlit application, bridging statistical exposure analysis with actionable producer feedback.</figcaption></figure>
+<figure style="max-width:860px"><img src="../images/p/so-pipeline-v2.jpg" alt="Four-stage architecture diagram of Sonic Analytics: Hit Predictor from audio upload and librosa extraction through Random Forest scoring to Doctor's Orders production feedback." loading="lazy"><figcaption>End-to-end architecture of the companion Streamlit application, bridging statistical exposure analysis with actionable producer feedback.</figcaption></figure>
 </section>
 
 <section><h2>Limitations &amp; next steps</h2>
