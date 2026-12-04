@@ -183,13 +183,12 @@ body[data-layout=split] .intro{grid-template-columns:1fr}
 body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(min-width:1000px){
   body[data-layout=sidebar] header{display:none}
-  body[data-layout=sidebar] .page{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
-  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;padding:28px 0 32px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+  body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
+  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;padding:26px 0 36px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
   body[data-layout=sidebar] .side::-webkit-scrollbar{display:none}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-  body[data-layout=sidebar] .photo{--pw:244px}
-  @media(max-height:840px){body[data-layout=sidebar] .photo{--pw:200px}body[data-layout=sidebar] .side{gap:12px;padding:22px 0 24px}}
-  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+  body[data-layout=sidebar] .photo{--pw:260px}
+  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
   body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
   body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:6px 0 3px}
