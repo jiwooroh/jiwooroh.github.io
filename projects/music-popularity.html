@@ -72,11 +72,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 <div class="kicker">Research</div>
 <h1>What Drives Music Popularity?: Residual Analysis of Exposure Bias</h1>
 <div class="links">
-  <a href="https://github.com/jiwooroh/what-drives-music-popularity" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Analysis code</a>
-  <a href="https://github.com/jiwooroh/what-drives-music-popularity/blob/main/reports/discovery_analysis_slides.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 1h4l3 3v7H3z M7 1v3h3"/></svg>Slides</a>
-  <a href="https://public.tableau.com/app/profile/lucy.roh/viz/MusicBehavioralDiscoveryInsightsDashboard/Dashboard1" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Tableau dashboard</a>
-  <a href="https://github.com/jiwooroh/Sonic-Analytics-Hit-Predictor" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Streamlit app code</a>
-  <a href="https://sonic-analytics-hit-predictor.streamlit.app" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Live app</a>
+  <a href="https://sonic-analytics-hit-predictor.streamlit.app" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Live Streamlit app</a>
 </div>
 <dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Data, audio pipeline, modeling, Streamlit app</dd></div><div><dt>Project Period</dt><dd>Dec 2025 – Jan 2026</dd></div></dl>
 <dl class="extra"><div><dt>Data</dt><dd>6,849 temporal-split tracks · 9,544 audio-preview tracks (Apple Music + Spotify API)</dd></div><div><dt>Stack</dt><dd>Python · librosa · scikit-learn · Tableau · Streamlit</dd></div></dl>
@@ -138,13 +134,26 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 </section>
 
 <section><h2>Companion system · Sonic Analytics: Hit Predictor</h2>
-<p>While independent artists cannot change platform algorithms overnight, they <i>can</i> inspect how their audio aligns with genre norms. To turn the empirical study into a practical creator tool, I built and deployed <a href="https://sonic-analytics-hit-predictor.streamlit.app" target="_blank" rel="noopener">Sonic Analytics: Hit Predictor</a> — a live <b>Streamlit</b> web application trained on the <b>9,544-track audio-preview corpus</b>.</p>
+<p>While independent artists cannot change platform algorithms overnight, they <i>can</i> inspect how their audio aligns with genre norms. To turn the empirical study into a practical creator tool, I built and deployed <a href="https://sonic-analytics-hit-predictor.streamlit.app" target="_blank" rel="noopener">Sonic Analytics: Hit Predictor</a> — a live <b>Streamlit</b> web application trained on the <b>9,544-track audio-preview corpus</b> (where OLS and ANOVA tests confirmed a modest Fame Effect <code>R² = 0.109</code>, a stronger Momentum Effect <code>R² = 0.340</code>, and distinct Decision-Tree sonic clusters across genres).</p>
+<figure style="max-width:860px"><img src="../images/p/so-pipeline-v2.jpg" alt="Four-stage architecture diagram of Sonic Analytics: Hit Predictor from audio upload and librosa extraction through Random Forest scoring to Doctor's Orders production feedback." loading="lazy"><figcaption>End-to-end architecture of the companion Streamlit service, bridging statistical exposure benchmarks with actionable producer feedback.</figcaption></figure>
+
+<p>The live service is structured into a four-step workflow spanning two tabs — <b>Market Analyzer</b> for benchmarking existing catalog hits and <b>AI Demo Rater</b> for diagnosing an unreleased demo:</p>
+
 <dl class="rows">
-  <div><dt>Empirical checks</dt><dd>Across the 9,544-track corpus, OLS and ANOVA tests confirmed a modest <b>Fame Effect</b> (<code>R² = 0.109, r = 0.330, p &lt; .001</code>; +4.4 track pts per +10 artist pts), a stronger <b>Momentum Effect</b> (<code>R² = 0.340, F = 4091.0</code>), and a small but significant <b>Genre Effect</b> (<code>R² = 0.061, F = 32.17</code>).</dd></div>
-  <div><dt>Sonic fingerprints</dt><dd>Decision-tree and Random Forest genre classifiers verified that genres form quantifiable acoustic clusters — e.g., <b>Dance</b> tracks separate cleanly at <code>Brightness &gt; 3123 Hz</code> and <code>Rhythm Strength &gt; 2.2</code>, while <b>Acoustic/Folk</b> clusters at <code>Energy &lt; 0.4</code> and <code>Brightness &lt; 2000 Hz</code>.</dd></div>
-  <div><dt>Doctor’s Orders</dt><dd>When a producer uploads an <code>.mp3</code> or <code>.wav</code> demo and selects a target genre, the app extracts <code>librosa</code> features in real time, predicts a 0–100 score, and compares each metric against the genre’s top-10% “Gold Standard” with <b>±15% tolerance thresholds</b> — flagging concrete edits such as <i>“Too Dark: boost high-end EQ”</i> or rhythm adjustments.</dd></div>
+  <div><dt>01 · Benchmark existing hits</dt><dd>In the <b>Market Analyzer</b> tab, producers search any artist or song in the 9,544-track catalog (e.g., Taylor Swift’s <i>Cruel Summer</i>, Popularity <code>87.0/100</code>, Pop, <code>112 BPM</code>). The app displays album art alongside a Plotly polar radar chart comparing the track’s normalized <b>BPM, Brightness, and Rhythm Strength</b> directly against its genre average, plus an instant summary of whether the track is brighter/darker or punchier/softer than genre norms.</dd></div>
 </dl>
-<figure style="max-width:860px"><img src="../images/p/so-pipeline-v2.jpg" alt="Four-stage architecture diagram of Sonic Analytics: Hit Predictor from audio upload and librosa extraction through Random Forest scoring to Doctor's Orders production feedback." loading="lazy"><figcaption>End-to-end architecture of the companion Streamlit application, bridging statistical exposure analysis with actionable producer feedback.</figcaption></figure>
+<figure style="max-width:820px"><img src="../images/p/so-market-v2.jpg" alt="Market Analyzer screen in Sonic Analytics showing Taylor Swift's Cruel Summer benchmarked on a sonic fingerprint radar chart against the Pop genre average." loading="lazy"><figcaption>Step 01 · Market Analyzer tab: inspecting an existing hit’s popularity, BPM, and normalized Sonic Fingerprint against the Pop genre baseline.</figcaption></figure>
+
+<dl class="rows">
+  <div><dt>02 · Upload demo &amp; extract features</dt><dd>Switching to the <b>AI Demo Rater</b> tab, a producer uploads an unreleased <code>.mp3</code> or <code>.wav</code> clip (e.g., <i>NF – The Search.mp3</i>, <code>4:51</code>) and clicks <code>Extract Audio Features</code>. Running <code>librosa</code> in real time computes <b>BPM</b> (beat tracking, e.g., <code>117</code>), <b>Brightness</b> (mean spectral centroid, <code>1933 Hz</code>), <b>Rhythm Strength</b> (normalized onset envelope, <code>0.71</code>), duration, and a time-series <b>Feature Evolution</b> curve plotting RMS energy and timbre across the full track.</dd></div>
+  <div><dt>03 · Supply market context</dt><dd>Because our empirical study established that pre-release momentum explains far more variance than raw acoustics alone, two sliders on the right let the user specify <b>Artist Current Popularity (0–100)</b> and <b>Previous Track Success (0–100)</b> so the prediction accounts for real market context.</dd></div>
+</dl>
+<figure style="max-width:820px"><img src="../images/p/so-upload-v2.jpg" alt="AI Demo Rater screen showing MP3 upload, extracted librosa metrics (BPM 117, Brightness 1933, Rhythm 0.71, Duration 4:51), and Market Context sliders." loading="lazy"><figcaption>Steps 02–03 · AI Demo Rater input: real-time librosa feature extraction paired with Artist Current Popularity and Previous Track Success sliders.</figcaption></figure>
+
+<dl class="rows">
+  <div><dt>04 · Auto-classify genre &amp; Doctor’s Orders</dt><dd>Clicking <code>Predict Success</code> scales the acoustic features, automatically predicts the track’s <b>Genre</b> via a trained classifier (e.g., <code>Alternative</code>), and predicts a <b>0–100 Success Score</b> from the combined audio + genre + momentum vector. Finally, <b>Song Doctor</b> overlays the demo’s radar fingerprint against the predicted genre’s <b>Ideal Recipe</b> across 14 genres and triggers concrete <b>Doctor’s Orders</b> whenever metrics fall outside target thresholds: <code>±45s</code> duration (<i>“Too Long: consider a Radio Edit”</i>), <code>±15%</code> brightness (<i>“Too Dark: boost high-end EQ”</i> / <i>“Too Bright”</i>), or <code>−15% / +25%</code> rhythm strength (<i>“Low Energy”</i> / <i>“Too Aggressive”</i>).</dd></div>
+</dl>
+<figure style="max-width:820px"><img src="../images/p/so-doctor-v2.jpg" alt="Song Doctor output showing predicted genre (Alternative), Success Score (100/100), Sonic Fingerprint vs. Target radar chart, and Doctor's Orders warning that the track is 60s longer than the Alternative average." loading="lazy"><figcaption>Step 04 · Song Doctor diagnostics: predicted genre, 0–100 success score, target-recipe radar overlay, and threshold-based Doctor’s Orders production advice.</figcaption></figure>
 </section>
 
 <section><h2>Limitations &amp; next steps</h2>
@@ -155,5 +164,5 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 </ul>
 </section>
 
-<nav class="pn"><a href="beyond-demographics.html">← Beyond Demographics</a><a href="class-agent.html">Class Agent →</a></nav>
+<nav class="pn"><a href="class-agent.html">← Class Agent</a><a href="lucaus.html">LUCAUS →</a></nav>
 </main></div></body></html>
