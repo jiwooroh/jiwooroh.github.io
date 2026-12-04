@@ -44,7 +44,7 @@ figure img{display:block;width:100%;height:auto;border:0;border-radius:6px;backg
 .pn a{text-decoration:none;color:var(--mute)}
 
 
-section b,section strong{color:var(--accent);font-weight:600}
+section b{color:var(--ink);font-weight:600}section strong{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1.8px}
 section a{text-decoration-color:var(--accent)}
 
 ::selection{background:var(--accent-soft)}
@@ -75,7 +75,7 @@ h1{margin:34px auto 22px;max-width:860px;text-align:center;font-weight:600;font-
 .extra{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:13px;color:var(--mute)}
 .extra div{display:flex;gap:6px}.extra dt{font-weight:500;color:var(--mute)}.extra dd{margin:0}
 hr.top{border:0;border-top:1px solid var(--line);margin:26px 0 34px}
-h2{font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:1.3}
+h2{font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--accent);margin:0 0 12px;line-height:1.3}
 figure{margin:24px auto 28px;text-align:center}
 figure img{display:block;margin:0 auto;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
 figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text-align:center}
@@ -128,7 +128,7 @@ section.cont{margin-top:-8px}
 
 <section><h2>Abstract</h2>
 <p>Long-context QA is often framed as a context-length limit, yet our preliminary experiment across <b>607 questions (1,000–50,000 words)</b> showed that appending 40,000 extra words changed accuracy by only <b>+2 questions (+1.4 pp)</b>; the real bottleneck is <b>utilization</b> — on News (where closed-book accuracy is near zero), feeding the entire raw document still stayed below <b>0.40</b>. I tested whether three human memory-enhancement strategies — <b>elaborative rehearsal</b>, the <b>testing effect</b>, and <b>maintenance rehearsal</b> — can narrow this utilization gap across <b>579 questions in four genres</b> (SQuAD, NewsQA, NarrativeQA, CaseHOLD) against Adaptive-k RAG.</p>
-<p>The findings split cleanly along two axes. First, <b>rewriting collapsed structurally</b>: elaborative rehearsal learned to copy its prior thread summary and ignore new chunks across every model scale (<code>0.339</code> vs. RAG <code>0.439</code>). Second, among strategies that <b>preserve original sentences verbatim</b>, no single strategy dominated everywhere — performance depended on whether encoding fit the document’s length and narrative continuity, aligning with <b>Transfer-Appropriate Processing</b> (Morris, Bransford &amp; Franks, 1977) rather than Levels of Processing. Combining verbatim maintenance rehearsal with a document-length adaptive compression ratio and <b>local coherence repair</b> (<code>window = 1</code> neighbor padding) matched RAG to the exact question count (<b>254/579</b>) while saving <b>14% of tokens (507 tokens/Q; ~290K tokens total)</b>.</p>
+<p>The findings split cleanly along two axes. First, <strong>rewriting collapsed structurally</strong>: elaborative rehearsal learned to copy its prior thread summary and ignore new chunks across every model scale (<code>0.339</code> vs. RAG <code>0.439</code>). Second, among strategies that <b>preserve original sentences verbatim</b>, no single strategy dominated everywhere — performance depended on whether encoding fit the document’s length and narrative continuity, aligning with <b>Transfer-Appropriate Processing</b> (Morris, Bransford &amp; Franks, 1977) rather than Levels of Processing. Combining verbatim maintenance rehearsal with a document-length adaptive compression ratio and <b>local coherence repair</b> (<code>window = 1</code> neighbor padding) matched RAG to the exact question count (<b>254/579</b>) while saving <b>14% of tokens (507 tokens/Q; ~290K tokens total)</b>.</p>
 </section>
 
 <section><h2>Research questions &amp; preliminary finding</h2>
@@ -161,11 +161,8 @@ section.cont{margin-top:-8px}
 </section>
 
 <section><h2>01 · First hypothesis: deep processing should win</h2>
-<dl class="rows">
-  <div><dt>Why</dt><dd>Levels of Processing (Craik &amp; Lockhart, 1972) predicts that deep, meaning-based <b>elaboration</b> always outperforms shallow <b>maintenance</b> for long-term retention.</dd></div>
-  <div><dt>Did</dt><dd>Built a C-DIC–style text-level thread memory: each chunk <code>C_t</code> retrieves the closest thread state <code>Z_j*</code> (inserting if similarity <code>&lt; τ</code>, otherwise replacing it with a rewritten summary <code>S_t</code>). Final QA answers from gists first and falls back to raw chunks via Adaptive-k lookup.</dd></div>
-  <div><dt>Result</dt><dd><b>0.339 vs. 0.439 for RAG</b> (Wiki 0.620 vs. 0.850; News 0.220 vs. 0.420; Novel 0.291 vs. 0.316; Case law 0.245 vs. 0.300), at ~7× the tokens (25,551 vs. 3,588). The testing effect used <b>5.3× fewer tokens</b> and <b>34% lower latency</b>, sitting 0.073 below RAG (0.366). <b>Deep rewriting failed on both accuracy and cost.</b></dd></div>
-</dl>
+<p>Levels of Processing (Craik &amp; Lockhart, 1972) predicts that deep, meaning-based <b>elaboration</b> always outperforms shallow <b>maintenance</b> for long-term retention. Following that prediction, I built a C-DIC–style text-level thread memory: each chunk <code>C_t</code> retrieves its closest thread state <code>Z_j*</code>, inserting a new thread if similarity stays below <code>τ</code> and otherwise replacing it with a rewritten summary <code>S_t</code>. At test time, QA answers from gists first and falls back to raw chunks via Adaptive-k lookup.</p>
+<p>On the full 579-question benchmark, <b>elaborative rehearsal failed on both accuracy and cost</b>: it scored <b>0.339 vs. 0.439 for RAG</b> (Wiki 0.620 vs. 0.850; News 0.220 vs. 0.420; Novel 0.291 vs. 0.316; Case law 0.245 vs. 0.300) while consuming roughly <b>7× the tokens</b> (25,551 vs. 3,588). By contrast, query-aware testing-effect extraction used <b>5.3× fewer tokens</b> and <b>34% lower latency</b>, sitting 0.073 below RAG at <code>0.366</code>.</p>
 <figure><img src="../images/p/fod-pipeline-v2.jpg" alt="The first pipeline: chunking, a t5-small compressor that rewrites a thread summary, and a final QA step that falls back to raw chunks." loading="lazy"><figcaption>Initial elaborative rehearsal pipeline: semantic chunking → rolling thread-memory rewrite → gist-first QA with Adaptive-k raw-chunk lookup.</figcaption></figure>
 </section>
 
@@ -177,20 +174,15 @@ section.cont{margin-top:-8px}
 
 <section><h2>03 · Second hypothesis: verbatim maintenance &amp; adaptive ratio</h2>
 <div class="split" style="--fw:400px"><div>
-<dl class="rows">
-  <div><dt>Why</dt><dd>Eliminating rewriting removes thread-copy collapse. Under <b>Transfer-Appropriate Processing</b> (Morris et al., 1977), compression should preserve original wording and scale with document structure.</dd></div>
-  <div><dt>Did</dt><dd>A RoBERTa sentence scorer selects top sentences verbatim without cross-chunk rewriting. Raising a fixed ratio <code>R = 0.3 → 0.5</code> lifted accuracy (<code>0.325 → 0.368</code>) by cutting lost evidence sentences from <b>43% to 26%</b>. Replacing fixed cuts with a document-length <b>dependent ratio</b> <code>R = min(1, K / |D|)</code> (<code>K = 32,000</code> tokens) keeps short documents nearly intact.</dd></div>
-  <div><dt>Result</dt><dd>Overall accuracy jumped to <b>0.428</b> — closing the gap to RAG (0.439) to <b>0.011</b> at roughly half the tokens (<b>1,862 vs. 3,588</b>) — and surpassed RAG on Wiki (<b>0.880 vs. 0.850</b>).</dd></div>
-</dl>
+<p>Removing rewriting eliminates thread-copy collapse altogether. Under <b>Transfer-Appropriate Processing</b> (Morris et al., 1977), compression should preserve original wording and scale with document structure rather than force a uniform abstractive rewrite.</p>
+<p>I switched to verbatim maintenance rehearsal using a RoBERTa sentence scorer without cross-chunk integration. Raising a fixed keep ratio from <code>R = 0.3 → 0.5</code> lifted accuracy from <code>0.325 → 0.368</code> by cutting lost evidence sentences from <b>43% to 26%</b>. Replacing fixed cuts with a document-length <b>dependent ratio</b> <code>R = min(1, K / |D|)</code> (<code>K = 32,000</code> tokens) keeps shorter documents nearly intact.</p>
+<p>Overall accuracy jumped to <b>0.428</b> — closing the gap to RAG (0.439) to <b>0.011</b> at roughly half the token budget (<b>1,862 vs. 3,588</b>) — and surpassed RAG on Wiki (<b>0.880 vs. 0.850</b>).</p>
 </div><div class="sidefigs"><figure><img src="../images/p/fod-accuracy-v2.jpg" alt="Accuracy against mean context tokens per question (log scale), 4 genres, n = 579." loading="lazy"><figcaption>Accuracy vs. mean context tokens per question (log scale) across 4 genres (n = 579): unlike gists, verbatim maintenance scales monotonically with budget.</figcaption></figure></div></div>
 </section>
 
 <section><h2>04 · Second diagnosis: extraction creates seams (local coherence repair)</h2>
 <p>Even with dynamic compression, a sharp gap remained on <b>Novel</b> (<code>0.278 vs. 0.316</code>). Extracting non-adjacent sentences tears apart local discourse links that readers rely on for <b>bridging inference</b> (Kintsch, 1988; Clark &amp; Haviland, 1977). Under Zwaan, Langston &amp; Graesser’s (1995) <b>Event-Indexing Model</b>, narrative comprehension tracks five continuity axes — <b>time, space, character, causality, and intentionality</b>.</p>
-<dl class="rows">
-  <div><dt>Intervention</dt><dd>Pad every selected sentence with one original neighbor on each side (<code>window = 1</code>) — supplying bridging context directly without rewriting a single word.</dd></div>
-  <div><dt>Architecture</dt><dd>The resulting model — <b>Transfer-Appropriate Extraction</b> — chains semantic chunking → RoBERTa importance scoring with <code>R = min(1, 32,000 / |D|)</code> → local coherence repair (applied to narrative/legal genres; Wiki and News already sit near zero gap).</dd></div>
-</dl>
+<p>To restore those cut seams without rewriting a single word, I added <b>local coherence repair</b>: padding every kept sentence with one original neighbor on each side (<code>window = 1</code>). The resulting architecture — <b>Transfer-Appropriate Extraction</b> — chains semantic chunking, RoBERTa importance scoring with <code>R = min(1, 32,000 / |D|)</code>, and <code>window = 1</code> repair on narrative and legal texts (Wiki and News already sit near zero gap).</p>
 <figure><img src="../images/p/fod-final-v2.jpg" alt="Final model, transfer-appropriate extraction: RoBERTa scores each sentence, a dynamic ratio sets the cutoff, and local coherence repair pads each kept sentence with one original neighbor. No sentence is rewritten." loading="lazy"><figcaption>Final architecture (Transfer-Appropriate Extraction): verbatim RoBERTa selection with document-length adaptive ratio and window = 1 local coherence repair.</figcaption></figure>
 <p>As the Event-Indexing Model predicted in advance, the repair effect was strongly asymmetric across genres: on <b>Novel</b> (79 questions), <code>window = 1</code> padding closed <b>100% of the gap to RAG</b> (<code>0.278 → 0.316</code>, exact tie at 25/79) while still using fewer tokens (<b>858 vs. 977</b>). On structured <b>Case law</b> (200 questions), it closed <b>60% of the gap</b> (<code>0.275 → 0.290</code>, 55 → 58 of 200 vs. RAG 60). Applying the exact same repair to query-aware testing-effect extraction closed only 44% of its novel gap — separating seam loss from sentence-selection mismatch.</p>
 <figure style="max-width:720px"><img src="../images/p/fod-repair-v2.jpg" alt="What local repair changed: fiction gap closed 100%, case law 60%." loading="lazy"><figcaption>Genre-asymmetric impact of local coherence repair (window = 1): 100% recovery on narrative fiction and 60% on case law.</figcaption></figure>
@@ -212,7 +204,7 @@ section.cont{margin-top:-8px}
 </section>
 
 <section><h2>Why fit beat depth (RQ2b)</h2>
-<p>Comparing the two verbatim survivors across genres confirms <b>Transfer-Appropriate Processing</b>: no single strategy won uniformly. On short, low-continuity <b>Wiki</b> documents, length-adaptive maintenance rehearsal barely pruned and beat RAG (<code>+3.0 pp</code>). On <b>News</b> (near-zero closed-book knowledge), precise fact lookup was the bottleneck so RAG and maintenance sat within <code>±0.5 pp</code>. On <b>Novel</b>, NarrativeQA questions are written from plot summaries, so plot-importance maintenance + repair matched RAG whereas query-aware extraction fell behind by <code>−20.2 pp</code>. The useful question was never <i>“how deeply should the model process?”</i> but <b>“does the encoding strategy match the document’s structure and retrieval demand?”</b></p>
+<p>Comparing the two verbatim survivors across genres confirms <b>Transfer-Appropriate Processing</b>: no single strategy won uniformly. On short, low-continuity <b>Wiki</b> documents, length-adaptive maintenance rehearsal barely pruned and beat RAG (<code>+3.0 pp</code>). On <b>News</b> (near-zero closed-book knowledge), precise fact lookup was the bottleneck so RAG and maintenance sat within <code>±0.5 pp</code>. On <b>Novel</b>, NarrativeQA questions are written from plot summaries, so plot-importance maintenance + repair matched RAG whereas query-aware extraction fell behind by <code>−20.2 pp</code>. The useful question was never <i>“how deeply should the model process?”</i> but <strong>“does the encoding strategy match the document’s structure and retrieval demand?”</strong></p>
 </section>
 
 <section><h2>Limitations &amp; future work</h2>
