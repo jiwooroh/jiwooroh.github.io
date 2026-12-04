@@ -183,17 +183,19 @@ body[data-layout=split] .intro{grid-template-columns:1fr}
 body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(min-width:1000px){
   body[data-layout=sidebar] header{display:none}
-  body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
-  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;padding:26px 0 72px;overflow:auto}
+  body[data-layout=sidebar] .page{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
+  body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;padding:28px 0 32px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+  body[data-layout=sidebar] .side::-webkit-scrollbar{display:none}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-  body[data-layout=sidebar] .photo{--pw:260px}
-  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+  body[data-layout=sidebar] .photo{--pw:244px}
+  @media(max-height:840px){body[data-layout=sidebar] .photo{--pw:200px}body[data-layout=sidebar] .side{gap:12px;padding:22px 0 24px}}
+  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:7px;margin-top:auto}
   body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
   body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
+  body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:6px 0 3px}
   body[data-layout=sidebar] .side-nav a.sub{color:var(--mute);font-weight:500}
   body[data-layout=sidebar] .side-nav a.sub:hover{color:var(--ink)}
-  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:500;color:var(--mute)}
+  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}
   body[data-layout=sidebar] .side-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
   body[data-layout=sidebar] .side-links a svg{width:13px;height:13px;flex:none}
   body[data-layout=sidebar] .side-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -203,9 +205,10 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
   body[data-layout=sidebar] .sphere-row canvas{width:120px;height:120px;margin-top:-6px}
 }
 
-.surprise-btn{align-self:flex-start;margin-top:10px;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
-.surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-.surprise-btn[aria-pressed="true"]{background:#111;color:#fff;box-shadow:2px 2px 0 #6EE7B7}
+.surprise-btn{position:fixed;top:22px;right:26px;z-index:965;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--ink);background:#fff;border:1.4px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:2.5px 2.5px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--ink)}
+.surprise-btn[aria-pressed="true"]{background:#111;color:#fff;box-shadow:2.5px 2.5px 0 #6EE7B7}
+@media(max-width:999px){.surprise-btn{top:auto;bottom:16px;right:16px}}
 
 /* Section-colored Figma multiplayer cursor chip (desktop fine pointers) */
 .sec-cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .12s ease;will-change:transform}
@@ -251,9 +254,14 @@ body.surprise .item.wiggle{animation:cardWiggle .44s cubic-bezier(.22,1.3,.36,1)
 .studio-dock button{flex:none;font:600 11.5px/1 "Inter Tight",sans-serif;color:#111;background:#f5f6f9;border:1.2px solid transparent;border-radius:999px;padding:6px 10px;cursor:pointer;white-space:nowrap;transition:background .14s,border-color .14s,transform .12s}
 .studio-dock button:hover{background:#eef1f8;border-color:#111}
 .studio-dock button.on{background:#111;color:#fff;border-color:#111}
-.studio-dock .swatches{display:inline-flex;align-items:center;gap:5px;padding:0 3px}
-.studio-dock .sw{width:16px;height:16px;padding:0;border-radius:50%;border:1.5px solid #111;background:var(--sw)}
-.studio-dock .sw.on{outline:2px solid #111;outline-offset:2px;transform:scale(1.1)}
+.studio-dock .swatches{display:inline-flex;align-items:center;gap:6px;padding:0 3px}
+.studio-dock button.sw{width:16px;height:16px;padding:0;border-radius:50%;border:1.5px solid #111;background:var(--sw)}
+.studio-dock button.sw:hover{background:var(--sw);transform:scale(1.12)}
+.studio-dock button.sw.on{background:var(--sw);border-color:#111;outline:2px solid #111;outline-offset:2px;transform:scale(1.1)}
+.studio-dock .sizes{display:inline-flex;align-items:center;gap:2px;background:#f5f6f9;border-radius:999px;padding:2px}
+.studio-dock button.sz{padding:4px 7px;font-size:10.5px;font-weight:700;background:transparent;border-color:transparent}
+.studio-dock button.sz:hover{background:#e2e8f0;border-color:transparent}
+.studio-dock button.sz.on{background:#111;color:#fff;border-color:#111}
 .studio-dock .dclose{background:#FEE2E2;border-color:#111}
 .studio-dock .dclose:hover{background:#FECACA}
 
@@ -378,12 +386,12 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     <a class="sub" href="projects.html">All Projects ↗</a>
     <a class="sub" href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
   </nav>
-  <button type="button" class="surprise-btn" id="surpriseBtn" aria-pressed="false">Surprise me ✦</button>
   <div class="side-links">
     <a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a>
     <a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
   </div>
 </aside>
+<button type="button" class="surprise-btn" id="surpriseBtn" aria-pressed="false">Surprise me ✦</button>
 <main class="wrap" id="top">
   <div class="top" id="topRow">
     <div class="top-photo" id="topPhoto"></div>
@@ -477,7 +485,7 @@ const research = [
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Can NVIDIA’s Nemotron-Personas predict what 6,040 real MovieLens users like? An LLM reading the persona did no better than demographics, and <b>more persona text made rating error worse (RMSE 1.16 → 1.51)</b>. Routed through look-alike users, the gain came from real ratings, not the persona text.',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean study code'],['paper',GH+'beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md','Korean study report']]},
-  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=5', fit:1, venue:'Team lead · HCI/HAI course research · Mar – Jun 2026',
+  {slug:'class-agent', img:'images/p/thumb-class-agent-v3.jpg?v=6', fit:1, venue:'Team lead · HCI/HAI course research · Mar – Jun 2026',
    chip:['closed-loop tutor','#99F6E4',2.2],
    title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights',
    desc:'The professor sets the rules: lecture files, hint level, answer style, and whether direct answers in exam scope are blocked. Students get <b>guiding questions instead of answers</b>, grounded in the lecture and saved to a learning trail; professors see questions clustered by concept.', links:[]},
@@ -582,10 +590,12 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   ];
   const PAPERS = [['ruled','Notebook'],['dots','Dot Grid'],['blueprint','Blueprint']];
   const INKS = ['#111111','#4A4FC4','#0F7F6C','#F59E0B'];
+  const SIZES = {s:[2.2, 3.2], m:[4.6, 7.2], l:[10.5, 16]};
 
   let dock = null, pad = null, ctx = null, stamps = [], paperIdx = 0;
-  let tool = 'none', ink = INKS[1], drawing = false, lastPt = null, stampIdx = 0;
-  let tiltCleanup = [];
+  let tool = 'none', ink = INKS[1], brushSize = 'm', drawing = false;
+  let strokes = [], curStroke = null, physRaf = 0;
+  let stampIdx = 0, tiltCleanup = [];
 
   /* Corner chips: peel & drag off card corners, double-click to snap back */
   document.querySelectorAll('.card-chip').forEach(chip => {
@@ -618,16 +628,101 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     });
   });
 
+  const renderStrokes = () => {
+    if (!ctx || !pad) return;
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    for (const s of strokes) {
+      if (!s.pts.length || s.opacity <= 0.01) continue;
+      ctx.save();
+      ctx.strokeStyle = s.color;
+      ctx.fillStyle = s.color;
+      ctx.lineWidth = s.width;
+      ctx.globalAlpha = s.alpha * s.opacity;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (s.falling) {
+        ctx.translate(s.cx + s.ox, s.cy + s.oy);
+        ctx.rotate(s.rot);
+        ctx.translate(-s.cx, -s.cy);
+      }
+      if (s.pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(s.pts[0][0], s.pts[0][1], s.width * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0], s.pts[i][1]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  };
+
+  const stepPhysics = () => {
+    const floorY = window.scrollY + window.innerHeight - 24;
+    let alive = false;
+    for (const s of strokes) {
+      if (!s.falling) continue;
+      s.vy += 0.72;
+      s.ox += s.vx;
+      s.oy += s.vy;
+      s.rot += s.vrot;
+      const lowestY = s.maxY + s.oy;
+      if (lowestY >= floorY) {
+        s.oy = floorY - s.maxY;
+        s.vy = -Math.abs(s.vy) * 0.54;
+        s.vx *= 0.84;
+        s.vrot *= 0.78;
+        if (Math.abs(s.vy) < 2.2) s.vy = 0;
+        s.bounces++;
+      }
+      if (s.bounces >= 2 || (s.bounces >= 1 && Math.abs(s.vy) < 1.2)) {
+        s.opacity -= 0.028;
+      }
+      if (s.opacity > 0.01) alive = true;
+    }
+    strokes = strokes.filter(s => !s.falling || s.opacity > 0.01);
+    renderStrokes();
+    if (alive && strokes.some(s => s.falling)) {
+      physRaf = requestAnimationFrame(stepPhysics);
+    } else {
+      physRaf = 0;
+    }
+  };
+
+  const dropStrokes = () => {
+    let dropped = false;
+    for (const s of strokes) {
+      if (s.falling || !s.pts.length) continue;
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      for (const [x, y] of s.pts) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      s.cx = (minX + maxX) * 0.5;
+      s.cy = (minY + maxY) * 0.5;
+      s.maxY = maxY;
+      s.ox = 0; s.oy = 0;
+      s.vx = (Math.random() - 0.5) * 6.5;
+      s.vy = -(3.5 + Math.random() * 5.5);
+      s.rot = 0;
+      s.vrot = (Math.random() - 0.5) * 0.09;
+      s.bounces = 0;
+      s.falling = true;
+      dropped = true;
+    }
+    if (dropped && !physRaf) physRaf = requestAnimationFrame(stepPhysics);
+  };
+
   const resizePad = () => {
     if (!pad) return;
     const w = document.documentElement.scrollWidth;
     const h = document.documentElement.scrollHeight;
-    const snap = pad.width && pad.height ? pad.toDataURL() : null;
     pad.width = w; pad.height = h;
     pad.style.width = w + 'px'; pad.style.height = h + 'px';
     ctx = pad.getContext('2d');
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (snap) { const img = new Image(); img.onload = () => ctx && ctx.drawImage(img, 0, 0); img.src = snap; }
+    renderStrokes();
   };
 
   const setTool = next => {
@@ -693,6 +788,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       c.classList.remove('wiggle');
       setTimeout(() => { c.classList.add('wiggle'); setTimeout(() => c.classList.remove('wiggle'), 480); }, i * 38);
     });
+    dropStrokes();
   };
 
   const spawnPlay = () => {
@@ -708,17 +804,27 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     pad.addEventListener('pointerdown', e => {
       if (tool !== 'draw') return;
       drawing = true; pad.setPointerCapture(e.pointerId);
-      lastPt = [e.pageX, e.pageY];
+      const isInk = ink === '#111111';
+      curStroke = {
+        color: ink,
+        width: SIZES[brushSize][isInk ? 0 : 1],
+        alpha: isInk ? 0.88 : 0.55,
+        pts: [[e.pageX, e.pageY]],
+        opacity: 1,
+        falling: false
+      };
+      strokes.push(curStroke);
+      renderStrokes();
     });
     pad.addEventListener('pointermove', e => {
-      if (!drawing || !ctx || !lastPt) return;
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = ink === '#111111' ? 2.4 : 4.2;
-      ctx.globalAlpha = ink === '#111111' ? 0.85 : 0.45;
-      ctx.beginPath(); ctx.moveTo(lastPt[0], lastPt[1]); ctx.lineTo(e.pageX, e.pageY); ctx.stroke();
-      lastPt = [e.pageX, e.pageY];
+      if (!drawing || !curStroke) return;
+      const last = curStroke.pts[curStroke.pts.length - 1];
+      if (Math.hypot(e.pageX - last[0], e.pageY - last[1]) > 2.2) {
+        curStroke.pts.push([e.pageX, e.pageY]);
+        renderStrokes();
+      }
     });
-    const stopDraw = () => { drawing = false; lastPt = null; };
+    const stopDraw = () => { drawing = false; curStroke = null; };
     pad.addEventListener('pointerup', stopDraw);
     pad.addEventListener('pointercancel', stopDraw);
 
@@ -730,14 +836,22 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       <button type="button" data-act="paper" title="Switch paper texture">Paper: Notebook</button>
       <span class="dsep"></span>
       <button type="button" data-act="draw" title="Draw directly on the page">Draw ✎</button>
-      <span class="swatches" aria-label="Pen color">${INKS.map((c, i) => `<button type="button" class="sw${i === 1 ? ' on' : ''}" data-ink="${c}" style="--sw:${c}" aria-label="Color ${c}"></button>`).join('')}</span>
+      <span class="sizes" aria-label="Brush size">${['s','m','l'].map(sz => `<button type="button" class="sz${sz === brushSize ? ' on' : ''}" data-size="${sz}">${sz.toUpperCase()}</button>`).join('')}</span>
+      <span class="swatches" aria-label="Pen color">${INKS.map(c => `<button type="button" class="sw${c === ink ? ' on' : ''}" data-ink="${c}" style="--sw:${c}" aria-label="Color ${c}"></button>`).join('')}</span>
       <button type="button" data-act="stamp" title="Click anywhere to place stickers">Stamp ✦</button>
       <span class="dsep"></span>
-      <button type="button" data-act="shake" title="Wiggle cards">Shake ↻</button>
+      <button type="button" data-act="shake" title="Wiggle cards &amp; drop drawings with gravity">Shake ↻</button>
       <button type="button" data-act="clear" title="Clear drawings, stamps &amp; reset chips">Clear</button>
       <button type="button" class="dclose" data-act="exit" title="Return to clean mode">Clean ×</button>
     `;
     dock.addEventListener('click', e => {
+      const sz = e.target.closest('[data-size]');
+      if (sz) {
+        brushSize = sz.dataset.size;
+        dock.querySelectorAll('.sz').forEach(b => b.classList.toggle('on', b === sz));
+        if (tool !== 'draw') setTool('draw');
+        return;
+      }
       const sw = e.target.closest('[data-ink]');
       if (sw) {
         ink = sw.dataset.ink;
@@ -759,6 +873,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       } else if (act === 'shake') {
         shakeCards();
       } else if (act === 'clear') {
+        cancelAnimationFrame(physRaf); physRaf = 0;
+        strokes = []; curStroke = null;
         if (ctx && pad) ctx.clearRect(0, 0, pad.width, pad.height);
         stamps.forEach(s => s.remove()); stamps = [];
         document.querySelectorAll('.card-chip').forEach(c => { c.style.removeProperty('--dx'); c.style.removeProperty('--dy'); c.classList.remove('moved'); });
@@ -773,6 +889,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
 
   const clearPlay = () => {
     setTool('none');
+    cancelAnimationFrame(physRaf); physRaf = 0;
+    strokes = []; curStroke = null;
     document.body.classList.remove('sec-cur-on');
     const sc = document.querySelector('.sec-cursor'); if (sc) sc.classList.remove('on', 'over-link');
     document.removeEventListener('click', onDocClick, true);
