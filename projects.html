@@ -58,7 +58,22 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 .map-methods button:hover{border-color:var(--ink);color:var(--ink)}
 .map-methods button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .map-methods .mcount{margin-left:auto;font-size:10.5px;color:var(--mute)}
-.map-stage{position:relative;height:212px;background-color:#fff;background-image:radial-gradient(#e5e7eb 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+.head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.head-row h1{margin:0}
+.ab-toggle{display:inline-flex;align-items:center;gap:3px;background:#efefef;padding:2px;border-radius:999px}
+.ab-toggle button{font:500 11px/1 "Inter Tight",sans-serif;border:0;background:transparent;color:var(--mute);padding:5px 10px;border-radius:999px;cursor:pointer;transition:all .14s}
+.ab-toggle button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.map-stage{position:relative;height:156px;background-color:#fff;background-image:radial-gradient(#e5e7eb 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+/* Version B: Hyewon.me-inspired minimal interactive canvas strip */
+.hw-strip{position:relative;height:152px;margin:0 0 18px;border-radius:6px;background:#f4f5f6;overflow:hidden;cursor:crosshair}
+.hw-strip[hidden],.map-box[hidden]{display:none}
+.hw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hw-tip{position:absolute;display:flex;align-items:center;gap:8px;padding:5px 9px 5px 5px;border-radius:8px;background:rgba(255,255,255,.96);border:1px solid #e5e7eb;box-shadow:0 6px 20px rgba(15,23,42,.09);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease;z-index:5;max-width:260px}
+.hw-tip.on{opacity:1;transform:translateY(0)}
+.hw-tip img{width:54px;height:34px;object-fit:cover;border-radius:4px;flex:none;display:block;background:#eef0f2}
+.hw-tip-t{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hw-tip-m{font-size:10px;color:var(--mute);margin-top:1px}
+.hw-hint{position:absolute;right:12px;bottom:8px;font-size:10px;letter-spacing:.04em;color:#94a3b8;pointer-events:none;user-select:none}
 .map-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .map-axis{position:absolute;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;pointer-events:none;background:rgba(255,255,255,.9);padding:1px 5px;border-radius:999px}
 .map-axis.top{top:6px;left:50%;transform:translateX(-50%)}
@@ -131,10 +146,22 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
   </div>
 </aside>
 <main class="main">
-  <h1>All Projects</h1>
+  <div class="head-row">
+    <h1>All Projects</h1>
+    <div class="ab-toggle" role="group" aria-label="Compare top interaction styles">
+      <button type="button" data-ab="compact" aria-pressed="true">1 · Compact Map</button>
+      <button type="button" data-ab="hyewon" aria-pressed="false">2 · Hyewon Style</button>
+    </div>
+  </div>
   <p class="lead">Everything I’ve researched, designed, and shipped — cognitive AI studies, UX/UI products, and Obsidian plugins.</p>
 
-  <section class="map-box" aria-label="Interactive 2D project map">
+  <section class="hw-strip" id="hw-strip" hidden aria-label="Minimal interactive project field">
+    <canvas class="hw-canvas" id="hw-canvas"></canvas>
+    <div class="hw-tip" id="hw-tip" aria-hidden="true"></div>
+    <span class="hw-hint">move cursor · click any square to open</span>
+  </section>
+
+  <section class="map-box" id="map-box" aria-label="Interactive 2D project map">
     <div class="map-bar">
       <div class="map-bar-l">
         <span class="map-title">Project Map</span>
@@ -160,7 +187,7 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
       <span class="mcount" id="map-count">16 / 16</span>
     </div>
     <div class="map-stage" id="map-stage">
-      <svg class="map-svg" id="map-svg" viewBox="0 0 1000 212" preserveAspectRatio="none"></svg>
+      <svg class="map-svg" id="map-svg" viewBox="0 0 1000 156" preserveAspectRatio="none"></svg>
       <span class="map-axis top disc">↑ AI &amp; System Architecture</span>
       <span class="map-axis bot disc">↓ Human Understanding &amp; Interface</span>
       <span class="map-axis left disc">← Theory &amp; Research</span>
@@ -331,14 +358,14 @@ const getFocusId = () => hoveredId || (mapMode === 'discipline' ? spotlightId : 
 const renderAxesAndEdges = () => {
   let html = '';
   if (mapMode === 'discipline') {
-    html += `<line x1="500" y1="22" x2="500" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-    html += `<line x1="24" y1="106" x2="976" y2="106" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+    html += `<line x1="500" y1="18" x2="500" y2="138" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4 4"/>`;
+    html += `<line x1="22" y1="78" x2="978" y2="78" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4 4"/>`;
   } else {
     [160, 380, 600, 860].forEach(x => {
-      html += `<line x1="${x}" y1="14" x2="${x}" y2="192" stroke="#e2e8f0" stroke-width="1.1" stroke-dasharray="4 5"/>`;
+      html += `<line x1="${x}" y1="12" x2="${x}" y2="138" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 5"/>`;
     });
-    [76, 142].forEach(y => {
-      html += `<line x1="24" y1="${y}" x2="976" y2="${y}" stroke="#e5e7eb" stroke-width="1"/>`;
+    [56, 104].forEach(y => {
+      html += `<line x1="22" y1="${y}" x2="978" y2="${y}" stroke="#e5e7eb" stroke-width="1"/>`;
     });
   }
   const fid = getFocusId();
@@ -352,7 +379,7 @@ const renderAxesAndEdges = () => {
         const shared = p.methods.some(m => src.methods.includes(m));
         if (!shared || !isMatch(p)) return;
         const [tx, ty] = getCoords(p);
-        html += `<line x1="${sx*10}" y1="${sy*2.12}" x2="${tx*10}" y2="${ty*2.12}" stroke="${col}" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+        html += `<line x1="${sx*10}" y1="${sy*1.56}" x2="${tx*10}" y2="${ty*1.56}" stroke="${col}" stroke-opacity="0.34" stroke-width="1.3" stroke-dasharray="4 4"/>`;
       });
     }
   }
@@ -381,7 +408,7 @@ const showTip = p => {
   const [x, y] = getCoords(p);
   const onLeft = x > 54;
   const sw = stage.clientWidth || 780;
-  const sh = stage.clientHeight || 212;
+  const sh = stage.clientHeight || 156;
   const tw = 264;
   const th = 72;
   const px = (x / 100) * sw;
@@ -527,6 +554,114 @@ const syncHash = () => {
 };
 window.addEventListener('hashchange', syncHash);
 syncHash();
+
+/* ---- A/B Top Interaction Switcher (1: Compact Map | 2: Hyewon.me-inspired Pixel Field) ---- */
+{
+  const mapBox = document.getElementById('map-box');
+  const hwStrip = document.getElementById('hw-strip');
+  const hwCanvas = document.getElementById('hw-canvas');
+  const hwTip = document.getElementById('hw-tip');
+  const ctx = hwCanvas.getContext('2d');
+  let abMode = 'compact', raf = 0, mx = -999, my = -999, hwHover = null;
+  let W = 780, H = 152, dpr = Math.min(2, devicePixelRatio || 1);
+
+  const resizeHw = () => {
+    const r = hwStrip.getBoundingClientRect();
+    W = Math.max(300, r.width || 780);
+    H = Math.max(120, r.height || 152);
+    hwCanvas.width = W * dpr; hwCanvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const getProjectPos = p => [
+    Math.max(24, Math.min(W - 24, (p.xy[0] / 100) * W)),
+    Math.max(22, Math.min(H - 22, (p.xy[1] / 100) * H))
+  ];
+
+  const drawHw = t => {
+    if (abMode !== 'hyewon') { raf = 0; return; }
+    ctx.clearRect(0, 0, W, H);
+    const step = 16;
+    // Subtle Hyewon-style pixel grid that gently reacts to cursor proximity
+    for (let y = 10; y < H; y += step) {
+      for (let x = 10; x < W; x += step) {
+        const d = Math.hypot(x - mx, y - my);
+        const k = Math.max(0, 1 - d / 110);
+        const sz = 2.2 + k * 5.2;
+        ctx.fillStyle = k > 0.05 ? `rgba(17,17,17,${(0.1 + k * 0.42).toFixed(2)})` : 'rgba(148,163,184,0.22)';
+        ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      }
+    }
+    // 16 clickable project pixel-squares
+    let hit = null;
+    ITEMS.forEach((p, idx) => {
+      const ok = isMatch(p);
+      const [px, py] = getProjectPos(p);
+      const floatY = py + Math.sin(t / 900 + idx * 0.7) * 2.2;
+      const dist = Math.hypot(px - mx, floatY - my);
+      const isH = ok && dist < 18;
+      if (isH) hit = {p, x: px, y: floatY};
+      const s = isH ? 13 : (ok ? 9 : 6);
+      ctx.globalAlpha = ok ? 1 : 0.18;
+      ctx.fillStyle = CAT_COLOR[p.cats[0]];
+      ctx.fillRect(px - s / 2, floatY - s / 2, s, s);
+      if (isH) {
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(px - s / 2 - 3, floatY - s / 2 - 3, s + 6, s + 6);
+      }
+      ctx.globalAlpha = 1;
+    });
+    if (hit !== hwHover) {
+      hwHover = hit;
+      if (hit) {
+        hwStrip.style.cursor = 'pointer';
+        hwTip.innerHTML = `<img src="${hit.p.img}" alt=""><div><div class="hw-tip-t">${hit.p.title}</div><div class="hw-tip-m">${CAT_NAME[hit.p.cats[0]]} · ${hit.p.stat}</div></div>`;
+        const left = hit.x > W * 0.56 ? Math.max(8, hit.x - 266) : Math.min(W - 266, hit.x + 16);
+        const top = Math.max(8, Math.min(H - 58, hit.y - 26));
+        hwTip.style.left = left + 'px';
+        hwTip.style.top = top + 'px';
+        hwTip.classList.add('on');
+      } else {
+        hwStrip.style.cursor = 'crosshair';
+        hwTip.classList.remove('on');
+      }
+    }
+    raf = requestAnimationFrame(drawHw);
+  };
+
+  hwStrip.addEventListener('pointermove', e => {
+    const r = hwStrip.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  hwStrip.addEventListener('pointerleave', () => {
+    mx = -999; my = -999; hwHover = null; hwTip.classList.remove('on');
+  });
+  hwStrip.addEventListener('click', () => {
+    if (!hwHover) return;
+    const p = hwHover.p;
+    if (p.slug) location.href = `projects/${p.slug}.html`;
+    else {
+      const card = document.getElementById(`card-${p.id}`);
+      if (card) { card.scrollIntoView({behavior:'smooth', block:'center'}); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1200); }
+    }
+  });
+  window.addEventListener('resize', () => { if (abMode === 'hyewon') resizeHw(); });
+
+  document.querySelectorAll('.ab-toggle button').forEach(b => b.addEventListener('click', () => {
+    abMode = b.dataset.ab;
+    document.querySelectorAll('.ab-toggle button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    mapBox.hidden = (abMode !== 'compact');
+    hwStrip.hidden = (abMode !== 'hyewon');
+    if (abMode === 'hyewon') {
+      resizeHw();
+      if (!raf) raf = requestAnimationFrame(drawHw);
+    } else {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      positionNodes();
+    }
+  }));
+}
 </script>
 </body>
 </html>

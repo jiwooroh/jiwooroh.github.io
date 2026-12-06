@@ -123,19 +123,24 @@ section.cont{margin-top:-8px}
 .glance-card h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.3}
 .glance-card p{font-size:13.8px;color:var(--mute);margin:0;line-height:1.52}
 .ca-gal{display:flex;flex-direction:column;gap:26px;margin:20px 0 28px}
-.ca-gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 28px;align-items:start;max-width:740px}
+.ca-gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px auto 28px;align-items:stretch;max-width:740px}
 .ca-gal-item{border-top:1px solid var(--line);padding-top:14px}
+.ca-gal-grid .ca-gal-item{display:flex;flex-direction:column}
 .ca-gal-head{display:flex;align-items:baseline;gap:9px;margin-bottom:4px;flex-wrap:wrap}
+.ca-gal-grid .ca-gal-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:6px}
 .ca-num{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:999px;flex:none}
 .ca-gal-head h3{font-size:15px;font-weight:600;color:var(--ink);margin:0;line-height:1.35}
 .ca-gal-desc{font-size:13.5px;color:var(--mute);margin:0 0 12px;line-height:1.5}
-.ca-frame{position:relative;display:block;width:100%;max-width:620px;border-radius:14px;overflow:hidden;background:#fff}
-.ca-gal-item.narrow .ca-frame{max-width:440px}
+.ca-gal-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0 0 14px}
+.ca-gal-2col h4{font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 3px}
+.ca-gal-2col p{font-size:13px;color:var(--mute);margin:0;line-height:1.5}
+.ca-frame{position:relative;display:block;width:100%;max-width:620px;margin:0 auto;border-radius:14px;overflow:hidden;background:#fff}
+.ca-gal-item.narrow .ca-frame{max-width:480px}
 .ca-gal-item.mid .ca-frame{max-width:520px}
-.ca-gal-grid .ca-frame{max-width:100%}
+.ca-gal-grid .ca-frame{max-width:100%;margin-top:auto}
 .ca-frame img{display:block;width:100%;height:auto;border:0;border-radius:0;background:#fff;box-shadow:none}
 .ca-frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(15,23,42,.09),inset 0 2px 6px rgba(15,23,42,.06),inset 0 -3px 10px rgba(15,23,42,.04)}
-@media(max-width:820px){.glance-grid,.ca-gal-grid{grid-template-columns:1fr}}
+@media(max-width:820px){.glance-grid,.ca-gal-grid,.ca-gal-2col{grid-template-columns:1fr}}
 :root{--accent:#0f7f6c;--accent-soft:#e6f4f1}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -208,20 +213,18 @@ section.cont{margin-top:-8px}
   <div class="ca-gal-item narrow">
     <div class="ca-gal-head"><span class="ca-num">01</span><h3>Professor Voice Tutor · Socratic Guidance</h3></div>
     <p class="ca-gal-desc">Grounds every reply strictly in uploaded lecture PDFs and guides students through concepts like BST vs. Heap Tree with Socratic follow-up questions instead of handing out direct answers.</p>
-    <div class="ca-frame"><img src="../images/ca-ui/ca-sec-chat.png?v=2" alt="Student tutor chat interface demonstrating slide-grounded Socratic guidance on BST vs. Heap Tree." loading="lazy"></div>
-  </div>
-  <div class="ca-gal-item mid">
-    <div class="ca-gal-head"><span class="ca-num">02</span><h3>Question-Type Distribution &amp; Learning Log</h3></div>
-    <p class="ca-gal-desc">Automatically classifies every turn across four cognitive types (Concept, Surface, Inference, Misconception Exposure) and logs how many turns each concept took to reach understanding.</p>
-    <div class="ca-frame"><img src="../images/ca-ui/ca-stu-dist.png" alt="Question type distribution bar across four cognitive categories and recent learning log table." loading="lazy"></div>
+    <div class="ca-frame"><img src="../images/ca-ui/ca-sec-chat.png?v=3" alt="Student tutor chat interface demonstrating slide-grounded Socratic guidance on BST vs. Heap Tree." loading="lazy"></div>
   </div>
   <div class="ca-gal-item">
-    <div class="ca-gal-head"><span class="ca-num">03</span><h3>Learning Trail Dashboard</h3></div>
-    <p class="ca-gal-desc">Combines weekly learning KPIs (12 questions, 3.2 avg turns, 2 misconceptions) with Still Difficult Concepts cards and one-click re-tutoring links.</p>
+    <div class="ca-gal-head"><span class="ca-num">02</span><h3>Learning Trail Dashboard</h3></div>
+    <div class="ca-gal-2col">
+      <div><h4>Question-Type Distribution &amp; Learning Log</h4><p>Automatically classifies every turn across four cognitive types (Concept, Surface, Inference, Misconception Exposure) and logs how many turns each concept took to reach understanding.</p></div>
+      <div><h4>Weekly KPIs &amp; Still Difficult Concepts</h4><p>Combines weekly learning KPIs (12 questions, 3.2 avg turns, 2 misconceptions) with Still Difficult Concepts cards, weekly activity dots, and one-click re-tutoring links.</p></div>
+    </div>
     <div class="ca-frame"><img src="../images/ca-ui/ca-stu-trail.png" alt="Full Student Learning Trail dashboard showing weekly KPIs, question distribution, Still Difficult Concepts, and weekly activity." loading="lazy"></div>
   </div>
   <div class="ca-gal-item">
-    <div class="ca-gal-head"><span class="ca-num">04</span><h3>Pre-Exam Summary &amp; Privacy Guarantee</h3></div>
+    <div class="ca-gal-head"><span class="ca-num">03</span><h3>Pre-Exam Summary &amp; Privacy Guarantee</h3></div>
     <p class="ca-gal-desc">Compiles each student’s top bottlenecks ahead of midterms alongside weekly study streaks, explicitly reassuring students that individual chat transcripts are never shared with faculty.</p>
     <div class="ca-frame"><img src="../images/ca-ui/ca-stu-exam.png" alt="Pre-Exam Summary view compiling top weak concepts alongside weekly study consistency and privacy assurance note." loading="lazy"></div>
   </div>
