@@ -113,6 +113,24 @@ section.cont{margin-top:-8px}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
 .snav a.sub{color:var(--mute);font-weight:500}
 .snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.cs-kicker{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.cs-callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0 26px;font-size:16px;line-height:1.65;color:var(--ink)}
+.cs-callout b{color:var(--ink)}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.cs-card{border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:#fff}
+.cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+.cs-card h3{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.58}
+.cs-showcase{margin:26px 0 38px}
+.cs-showcase-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:14px}
+.cs-showcase-head h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:1.3}
+.cs-showcase-head p{font-size:14.8px;line-height:1.62;color:var(--body);margin:0}
+.cs-stage{background:transparent;border-radius:0;padding:0;margin:0}
+.cs-stage img{border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.06);background:#fff;width:100%}
+.cs-stage figcaption{font-size:12.5px;margin-top:10px;color:var(--mute)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feat-tags span{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+@media(max-width:760px){.cs-grid,.cs-showcase-head{grid-template-columns:1fr!important}}
 :root{--accent:#6D28D9;--accent-soft:#F5F3FF}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -124,20 +142,45 @@ section.cont{margin-top:-8px}
 <div class="links"><a href="https://community.obsidian.md/plugins/multi-ai-assistant" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Website</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Developer, designer &amp; pixel artist</dd></div><div><dt>Project Period</dt><dd>2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>TypeScript · Obsidian API · Claude / Gemini / OpenAI / Groq APIs · Local CLI bridge</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>4 APIs + 2 CLIs</b><span>Claude, Gemini, OpenAI, Groq + zero-key desktop CLI auth</span></div><div class="stat"><b>16 sprites</b><span>original pixel-art companion personas with distinct tones</span></div><div class="stat"><b>4 modes</b><span>Chat, Vault Knowledge Base, Quiz, and Flashcards</span></div></div>
-<section><h2>Problem and context</h2>
-<p>Most AI plugins for Obsidian lock users into a single paid API provider, require managing separate API keys even when they already subscribe to Claude or Gemini locally, and treat notes as isolated copy-paste snippets rather than an active study workspace. <b>Multi-AI Assistant</b> solves both friction points in one sidebar: <b><u>it indexes your active note, selected folders, PDFs, and images, and routes queries through either cloud HTTP APIs or your existing desktop Claude / Gemini CLI sessions with zero API-key setup</u></b>.</p>
-<p>Beyond chat, the plugin turns personal research notes into active-recall study sessions — generating grounded quizzes and flashcards directly from your vault, paired with a floating selection trigger (<code>Ask</code>) and 16 custom pixel-art companion personas that adapt greeting and explanation style.</p>
-<figure class="wide"><img src="../images/p/ma-hero.jpg" alt="Multi-AI Assistant running inside Obsidian alongside Deep Residual Learning paper notes with Sassy Cat Neo answering via Claude CLI." loading="lazy"><figcaption>Vault-grounded QA in Obsidian: automatically includes the active paper note and linked vault sources via Claude CLI.</figcaption></figure>
+<section><div class="cs-kicker">01 · Problem &amp; Core Idea</div><h2>Vault-Grounded AI Without API Lock-In or Key Fatigue</h2>
+<p>Most Obsidian AI plugins force users into one paid API provider, require paying separately for API tokens even when they already hold a desktop Claude or Gemini subscription, and treat notes as isolated copy-paste snippets rather than an active study workspace.</p>
+<div class="cs-callout"><b>What It Solves:</b> <b><u>Indexes your active note, selected folders, PDFs, and images, and routes queries through 4 cloud HTTP APIs or your existing desktop Claude / Gemini CLI sessions with zero API-key setup</u></b>—plus built-in Quiz and Flashcard modes.</div>
+<figure class="cs-stage"><img src="../images/p/ma-hero.jpg" alt="Multi-AI Assistant running inside Obsidian alongside Deep Residual Learning paper notes with Sassy Cat Neo answering via Claude CLI." loading="lazy"><figcaption>Vault-grounded QA in Obsidian: automatically includes the active paper note and linked vault sources via local Claude CLI.</figcaption></figure>
 </section>
-<section><h2>Core capabilities &amp; architecture</h2>
-<dl class="rows">
-  <div><dt>Hybrid API + local CLI</dt><dd>Supports <b>Groq, Gemini, OpenAI, and Claude</b> over HTTP APIs alongside native desktop <b>Claude CLI</b> and <b>Gemini CLI</b> bridges that reuse existing terminal login sessions without separate API billing.</dd></div>
-  <div><dt>Flexible knowledge base</dt><dd>Auto-includes the active Markdown file and lets users attach additional folders, notes, PDFs, or images via drag-and-drop — clearly surfacing when a question falls outside what the vault actually covers.</dd></div>
-  <div><dt>16 companion personas</dt><dd>Features 16 original pixel-art companions (e.g., <i>Sassy Cat · Neo</i>, <i>Chatty Robot · Blip</i>, <i>Wise Turtle · Shell</i>) with tailored tone and custom greeting behavior so studying feels approachable rather than sterile.</dd></div>
-  <div><dt>Active-recall study modes</dt><dd>Switches seamlessly between <b>Chat</b>, <b>Quiz</b> (multiple-choice recall checks grounded in selected notes), and <b>Flashcards</b> (flip-card review directly inside the sidebar).</dd></div>
-</dl>
-<figure class="wide"><img src="../images/p/ma-chars.jpg" alt="16 custom pixel-art assistant characters including Neo, Luna, Blip, Mochi, Ember, Cosmo, Fern, Nova, Pudding, Cinder, Shell, Ziggy, Pebble, Wisp, Dusk, and Glimmer." loading="lazy"><figcaption>16 original pixel-art assistant personas with configurable personalities and explanation styles.</figcaption></figure>
-<figure class="wide"><img src="../images/p/ma-study.jpg" alt="Quiz and Flashcards modes generated directly from vault notes inside the Multi-AI Assistant sidebar." loading="lazy"><figcaption>Built-in Quiz and Flashcard modes turning indexed Markdown notes into active-recall drills.</figcaption></figure>
+
+<section><div class="cs-kicker">02 · Key Features Added</div><h2>What Multi-AI Assistant Adds to Obsidian</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">FEATURE 01 · HYBRID ROUTER</span><h3>4 Cloud APIs + 2 Zero-Key Local CLIs</h3><p>Switch seamlessly between <b>Claude, Gemini, OpenAI, and Groq</b> HTTP APIs or native desktop <b>Claude CLI</b> and <b>Gemini CLI</b> bridges that reuse local terminal login sessions without separate API billing.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 02 · KNOWLEDGE BASE</span><h3>Multi-format vault &amp; drag-and-drop grounding</h3><p>Auto-includes the active Markdown file and attaches folders, notes, PDFs, and images via drag-and-drop—explicitly flagging when a query falls outside what your indexed vault actually covers.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 03 · INLINE TRIGGER</span><h3>Selection-triggered <code>Ask</code> + 16 companion personas</h3><p>Highlight any passage to invoke a floating <code>Ask</code> trigger right inside the editor, answered by one of <b>16 original pixel-art companions</b> (<i>Sassy Cat · Neo</i>, <i>Chatty Robot · Blip</i>, <i>Wise Turtle · Shell</i>) with tailored greetings and tone.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 04 · ACTIVE RECALL</span><h3>Vault-generated Quizzes &amp; Flashcards</h3><p>Turns selected notes directly into multiple-choice <b>Quiz</b> checks and interactive flip-card <b>Flashcards</b> inside the sidebar—converting passive reading into active retrieval practice.</p></div>
+</div>
+</section>
+
+<section><div class="cs-kicker">03 · Feature Walkthrough</div><h2>Companions &amp; Active-Recall Study Workspace</h2>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 01 · 16 Pixel-Art Personas</div><h3>Approachable study companions crafted from scratch</h3></div>
+    <div><p>I designed and illustrated 16 original pixel-art characters—each paired with distinct explanation tone and greeting behaviors so long study sessions feel personal rather than sterile.</p><div class="feat-tags"><span>16 original sprites</span><span>Custom system tones</span><span>Instant persona switch</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/ma-chars.jpg" alt="16 custom pixel-art assistant characters including Neo, Luna, Blip, Mochi, Ember, Cosmo, Fern, Nova, Pudding, Cinder, Shell, Ziggy, Pebble, Wisp, Dusk, and Glimmer." loading="lazy"><figcaption>16 original pixel-art assistant personas with configurable personalities and explanation styles.</figcaption></figure>
+</div>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 02 · Study Modes</div><h3>Built-in Quiz &amp; Flashcard drills grounded in your notes</h3></div>
+    <div><p>Switch tabs from <b>Chat</b> to <b>Quiz</b> or <b>Flashcards</b> to test comprehension directly on the current paper or lecture folder without exporting notes to an external flashcard app.</p><div class="feat-tags"><span>Grounded MCQs</span><span>Flip-card review</span><span>Active-note context</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/ma-study.jpg" alt="Quiz and Flashcards modes generated directly from vault notes inside the Multi-AI Assistant sidebar." loading="lazy"><figcaption>Built-in Quiz and Flashcard modes turning indexed Markdown notes into active-recall drills.</figcaption></figure>
+</div>
+</section>
+
+<section><div class="cs-kicker">04 · Engineering &amp; Product Takeaways</div><h2>Lowering the Barrier to Local-First AI Study</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">ARCHITECTURE</span><h3>CLI bridge removes API onboarding friction</h3><p>Bridging local Claude and Gemini CLIs let everyday subscribers use their existing plans inside Obsidian with zero API-key configuration.</p></div>
+  <div class="cs-card"><span class="num">CRAFT</span><h3>Utility + personality in one sidebar</h3><p>Combining grounded multi-format retrieval, active-recall drills, and original pixel-art companions turned a utility plugin into a daily study tool.</p></div>
+</div>
 </section>
 <nav class="pn"><a href="typefold.html">← Typefold</a><a href="notion-style-comments.html">Notion-Style Comments →</a></nav>
 </main></div></body></html>

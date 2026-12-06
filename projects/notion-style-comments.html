@@ -113,6 +113,24 @@ section.cont{margin-top:-8px}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
 .snav a.sub{color:var(--mute);font-weight:500}
 .snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.cs-kicker{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.cs-callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0 26px;font-size:16px;line-height:1.65;color:var(--ink)}
+.cs-callout b{color:var(--ink)}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.cs-card{border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:#fff}
+.cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+.cs-card h3{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.58}
+.cs-showcase{margin:26px 0 38px}
+.cs-showcase-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:14px}
+.cs-showcase-head h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:1.3}
+.cs-showcase-head p{font-size:14.8px;line-height:1.62;color:var(--body);margin:0}
+.cs-stage{background:transparent;border-radius:0;padding:0;margin:0}
+.cs-stage img{border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.06);background:#fff;width:100%}
+.cs-stage figcaption{font-size:12.5px;margin-top:10px;color:var(--mute)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feat-tags span{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+@media(max-width:760px){.cs-grid,.cs-showcase-head{grid-template-columns:1fr!important}}
 :root{--accent:#1D4ED8;--accent-soft:#EFF6FF}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -124,20 +142,45 @@ section.cont{margin-top:-8px}
 <div class="links"><a href="https://community.obsidian.md/plugins/notion-style-comments" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Website</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (fork &amp; evolution of Document Comments)</dd></div><div><dt>My Role</dt><dd>Developer and UX designer</dd></div><div><dt>Project Period</dt><dd>2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>TypeScript · CodeMirror 6 · Obsidian API · Inline HTML Markdown markers</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>23</b><span>iterative community releases</span></div><div class="stat"><b>Zero lock-in</b><span>comments stored inline as standard HTML comments</span></div><div class="stat"><b>Suggesting Mode</b><span>tracked additions &amp; deletions with 1-click Accept / Reject</span></div></div>
-<section><h2>Problem and context</h2>
-<p>Writers and researchers who draft papers in Obsidian often miss two collaborative editing staples from Notion and Google Docs: <b>side-by-side margin comments</b> anchored directly to passages, and a <b>Suggesting Mode</b> for reviewing edits without immediately overwriting the text. Existing note-comment workarounds either clutter Reading View with raw syntax or hide metadata inside proprietary sidecar databases that break in Git diffs and AI tools.</p>
-<p>Built by forking and extensively evolving Kyle McDonald’s <i>Document Comments</i>, <b>Notion-Style Comments</b> brings <b><u>Notion/Linear-style anchored margin cards and Google Docs-style tracked suggestions directly into Obsidian while storing every comment inline as clean HTML comment markers inside the plain Markdown file</u></b> — remaining invisible in Reading View yet completely readable by Git, external editors, and coding agents.</p>
-<figure class="wide"><img src="../images/p/nc-margin.jpg" alt="Side-by-side margin comment cards with color-coded left bars, status menu, and card style options in Obsidian." loading="lazy"><figcaption>Side-by-side margin comment cards with configurable card views (Default, Compact, PDF-style), left-bar colors, and highlight/underline styles.</figcaption></figure>
+<section><div class="cs-kicker">01 · Problem &amp; Fork Evolution</div><h2>Bringing Notion Margin Cards &amp; Google Docs Suggesting Mode to Plain Markdown</h2>
+<p>Writers and researchers drafting in Obsidian miss two collaborative editing staples: <b>side-by-side margin comments</b> anchored to passages and a <b>Suggesting Mode</b> that tracks revisions without overwriting text. Existing workarounds either pollute Reading View with raw syntax or trap annotations in sidecar databases invisible to Git and coding agents.</p>
+<div class="cs-callout"><b>Fork Evolution (23 Releases):</b> Forking and extensively evolving Kyle McDonald’s <i>Document Comments</i>, <b>Notion-Style Comments</b> adds <b><u>Notion/Linear-style anchored margin cards and Google Docs-style tracked suggestions while storing every thread inline as clean HTML markers inside the plain Markdown file</u></b>.</div>
+<figure class="cs-stage"><img src="../images/p/nc-margin.jpg" alt="Side-by-side margin comment cards with color-coded left bars, status menu, and card style options in Obsidian." loading="lazy"><figcaption>Side-by-side margin comment cards with configurable layouts (Default, Compact, PDF-style), left-bar colors, and highlight/underline styles.</figcaption></figure>
 </section>
-<section><h2>Design decisions &amp; local-first architecture</h2>
-<dl class="rows">
-  <div><dt>Inline Markdown storage</dt><dd>Every anchor and thread lives directly in the <code>.md</code> file as hidden HTML markers (<code>&lt;!--c:ID--&gt;</code> / <code>&lt;!--co:ID ...--&gt;</code>), guaranteeing portability across devices, version control, and LLM workflows with zero external database files.</dd></div>
-  <div><dt>Suggesting Mode</dt><dd>Toggle Suggesting Mode to track insertions and deletions inline without losing original phrasing; margin cards surface one-click <b>Accept</b> and <b>Reject</b> controls for clean revision passes.</dd></div>
-  <div><dt>Floating selection toolbar</dt><dd>Highlighting text reveals a compact Notion-inspired formatting and comment bar with custom highlight colors, underline styling, and instant comment anchoring.</dd></div>
-  <div><dt>Adaptive layouts</dt><dd>Supports full side-by-side margin cards on desktop and iPad, compact single-line cards, and minimal PDF-style margin note icons for narrow panes.</dd></div>
-</dl>
-<figure class="wide"><img src="../images/p/nc-toolbar.jpg" alt="Floating selection toolbar with highlight colors, formatting controls, and one-click Comment button over literary text." loading="lazy"><figcaption>Floating selection toolbar combining highlight/underline styling with one-click margin commenting.</figcaption></figure>
-<figure class="wide"><img src="../images/p/nc-pdf.jpg" alt="Compact PDF-style margin note icons keeping dense documents uncluttered." loading="lazy"><figcaption>Optional PDF-style icon view for dense reading and narrow split panes.</figcaption></figure>
+
+<section><div class="cs-kicker">02 · Key Features Added</div><h2>What Notion-Style Comments Adds to Obsidian</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">FEATURE 01 · SUGGESTING MODE</span><h3>Tracked insertions &amp; deletions with 1-click Accept / Reject</h3><p>Toggle Suggesting Mode to propose edits without losing original phrasing; margin cards render clean inline diffs with one-click <b>Accept</b> and <b>Reject</b> controls for fast revision passes.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 02 · INLINE MARKDOWN</span><h3>Zero sidecar database—portable HTML markers</h3><p>Stores every anchor and comment thread directly inside the <code>.md</code> file (<code>&lt;!--c:ID--&gt;</code> / <code>&lt;!--co:ID ...--&gt;</code>): completely hidden in Reading View, yet readable by Git diffs, external editors, and AI coding agents.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 03 · SELECTION BAR</span><h3>Floating highlight, underline &amp; comment toolbar</h3><p>Highlighting any passage opens a compact Notion-inspired bar to apply custom highlight colors, underline styles, or anchor a new comment thread in one click.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 04 · ADAPTIVE VIEWS</span><h3>Three margin card densities (Default / Compact / PDF)</h3><p>Switches cleanly between full side-by-side margin cards (desktop &amp; iPad), compact single-line cards, and minimal PDF-style margin icons for narrow split panes.</p></div>
+</div>
+</section>
+
+<section><div class="cs-kicker">03 · Feature Walkthrough</div><h2>Designed for Deep Drafting &amp; Dense Reading</h2>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 01 · Instant Anchoring</div><h3>Highlight, style, and comment directly on selected text</h3></div>
+    <div><p>The floating selection toolbar pairs highlight/underline accents with one-click commenting and color-coded left bars so reviewers can distinguish conceptual notes from copy edits at a glance.</p><div class="feat-tags"><span>Custom highlight colors</span><span>Underline anchors</span><span>Color-coded left bars</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/nc-toolbar.jpg" alt="Floating selection toolbar with highlight colors, formatting controls, and one-click Comment button over literary text." loading="lazy"><figcaption>Floating selection toolbar combining highlight/underline styling with one-click margin commenting.</figcaption></figure>
+</div>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 02 · Narrow-Pane Ergonomics</div><h3>PDF-style margin icons keep dense text uncluttered</h3></div>
+    <div><p>When working in split-screen panes or annotating dense literature, collapsing full cards into PDF-style margin icons preserves reading width while keeping every thread one click away.</p><div class="feat-tags"><span>Default cards</span><span>Compact mode</span><span>PDF-style icons</span><span>iPad support</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/nc-pdf.jpg" alt="Compact PDF-style margin note icons keeping dense documents uncluttered." loading="lazy"><figcaption>Optional PDF-style icon view for dense reading and narrow split panes.</figcaption></figure>
+</div>
+</section>
+
+<section><div class="cs-kicker">04 · Engineering Takeaways</div><h2>Local-First Editing That Plays Well with Git &amp; AI</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">PORTABILITY</span><h3>Inline markers beat external JSON stores</h3><p>Because annotations travel inside the Markdown file itself, renaming notes, syncing across devices, or asking an LLM to address your margin comments works out of the box.</p></div>
+  <div class="cs-card"><span class="num">ITERATION</span><h3>23 releases shaped by real drafting friction</h3><p>Building directly on CodeMirror 6 decorations enabled responsive anchor alignment, multi-density card views, and reliable undo/redo across Suggesting Mode revisions.</p></div>
+</div>
 </section>
 <nav class="pn"><a href="multi-ai-assistant.html">← Multi-AI Assistant</a><a href="notion-selection-toolbar.html">Notion Selection Toolbar →</a></nav>
 </main></div></body></html>

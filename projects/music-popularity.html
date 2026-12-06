@@ -63,6 +63,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 .pn{margin-bottom:48px}
 @media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:26px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}.info{grid-template-columns:1fr;gap:10px}.rows>div{grid-template-columns:1fr;gap:2px}}
 .links a:hover span,.links a:hover,.pn a:hover,.sfoot a:hover,.main a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.refs{margin:0;padding-left:20px;font-size:14px;line-height:1.65;color:var(--mute)}.refs li{margin:6px 0}.refs li::marker{color:var(--mute);font-size:12.5px}.refs em{font-style:italic;color:var(--body)}
 </style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -86,7 +87,8 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 </div>
 
 <section><h2>Abstract</h2>
-<p>Music-popularity studies typically optimize hit prediction from acoustic or metadata features, yet leave most real-world variance unexplained. Across <b>6,849 tracks split strictly by release chronology</b> (5,479 earlier releases for training, 1,370 later releases held out), I show that <b><u>audio features alone explain virtually none of track popularity (R² = 0.003, MAE = 14.17)</u></b>, while adding artist reputation and prior-release momentum reaches only <b>R² = 0.198 (MAE = 12.07)</b> — leaving <b>80.2% of variance outside pre-release signals</b>. Rather than treating prediction error as noise, I analyze the <b>residuals (actual − predicted)</b> to expose structural discovery gaps: roughly <b>20% of tracks</b> sit in the top or bottom 10% tails, where niche genres (Classical +3.75 pp, Children’s Music +2.06 pp, Metal +1.78 pp, Country +1.37 pp) are systematically underexposed despite matching artist baselines, whereas mainstream genres are amplified. Finally, I translate the 9,544-track audio-preview corpus into a live Streamlit producer tool (<b>Sonic Analytics: Hit Predictor</b>) that extracts <code>librosa</code> features, predicts a 0–100 score, and prescribes genre-specific “Doctor’s Orders” edits.</p>
+<p>Streaming platforms mediate music discovery at massive scale, and hit-prediction studies traditionally optimize popularity models from acoustic descriptors and artist metadata. Yet conventional pipelines treat unexplained variance as irreducible noise and rely on random splits that leak temporal dynamics, obscuring how cumulative advantage and algorithmic exposure distort visibility across genres. Reframing prediction residuals as a diagnostic signal rather than modeling error makes it possible to audit structural discovery gaps between a track’s pre-release expectation and its observed platform reach.</p>
+<p>Across <b>6,849 tracks merged from Apple Music and Spotify and split strictly by release chronology</b> (5,479 earlier releases for training, 1,370 later releases held out), I benchmark pre-release acoustic, artist-reputation, and momentum models, perform percentile residual analysis (<code>actual − predicted</code>) to measure genre-level underexposure, and deploy a companion Streamlit tool (<b>Sonic Analytics: Hit Predictor</b>) trained on <b>9,544 audio previews</b>. Results show that <b><u>audio features alone explain virtually none of future popularity (R² = 0.003, MAE = 14.17)</u></b>, and adding artist reputation plus prior-release momentum reaches only <b>R² = 0.198 (MAE = 12.07)</b>—leaving <b>80.2% of variance outside pre-release signals</b>. Roughly <b>20% of tracks</b> occupy extreme residual tails extending down to <b>−60 points</b>, where niche genres—Classical (+3.75 pp), Children’s Music (+2.06 pp), Metal (+1.78 pp), and Country (+1.37 pp)—are systematically underexposed despite matching artist baselines, while mainstream genres are amplified. These findings imply that residual auditing provides an interpretable exposure-bias diagnostic for streaming recommenders—supporting residual-adjusted re-ranking, long-tail diversification, and practical acoustic benchmarking tools for independent artists.</p>
 </section>
 
 <section><h2>Research question</h2>
@@ -162,6 +164,15 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
   <li><b>Unobserved exposure logs:</b> Direct impression counts, editorial playlist placements, and algorithmic feed rank were not observable; residuals capture their combined footprint indirectly.</li>
   <li><b>Linear baseline &amp; causality:</b> OLS captures interpretable additive expectations, but future work pairing nonlinear ensemble baselines with exposure logs or quasi-experimental audits could separate causal amplification from latent listener taste.</li>
 </ul>
+</section>
+
+<section><h2>References</h2>
+<ol class="refs">
+  <li>Salganik, M. J., Dodds, P. S., &amp; Watts, D. J. (2006). Experimental study of inequality and unpredictability in an artificial cultural market. <em>Science</em>, 311(5762), 854–856.</li>
+  <li>Abdollahpouri, H., Mansoury, M., Burke, R., &amp; Mobasher, B. (2019). The unfairness of popularity bias in recommendation. <em>Proceedings of the RMSE Workshop at ACM RecSys 2019</em>. arXiv:1907.13286.</li>
+  <li>McFee, B., Raffel, C., Liang, D., Ellis, D. P. W., McVicar, M., Battenberg, E., &amp; Nieto, O. (2015). librosa: Audio and music signal analysis in Python. <em>Proceedings of the 14th Python in Science Conference (SciPy 2015)</em>, 18–25.</li>
+  <li>Breiman, L. (2001). Random forests. <em>Machine Learning</em>, 45(1), 5–32.</li>
+</ol>
 </section>
 
 <nav class="pn"><a href="class-agent.html">← Class Agent</a><a href="lucaus.html">LUCAUS →</a></nav>

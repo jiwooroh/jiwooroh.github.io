@@ -110,6 +110,24 @@ section.cont{margin-top:-8px}
 .pn a:hover,.sfoot a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .main a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}.snav a.sub{color:var(--mute);font-weight:500}.snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.cs-kicker{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.cs-callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0 26px;font-size:16px;line-height:1.65;color:var(--ink)}
+.cs-callout b{color:var(--ink)}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.cs-card{border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:#fff}
+.cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+.cs-card h3{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.58}
+.cs-showcase{margin:26px 0 38px}
+.cs-showcase-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:14px}
+.cs-showcase-head h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:1.3}
+.cs-showcase-head p{font-size:14.8px;line-height:1.62;color:var(--body);margin:0}
+.cs-stage{background:transparent;border-radius:0;padding:0;margin:0}
+.cs-stage img{border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.06);background:#fff;width:100%}
+.cs-stage figcaption{font-size:12.5px;margin-top:10px;color:var(--mute)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feat-tags span{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+@media(max-width:760px){.cs-grid,.cs-showcase-head{grid-template-columns:1fr!important}}
 :root{--accent:#15803D;--accent-soft:#EDF7F2}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -121,6 +139,54 @@ section.cont{margin-top:-8px}
 <div class="links"><a href="https://community.obsidian.md/plugins/typefold" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Website</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Developer and designer</dd></div><div><dt>Project Period</dt><dd>Nov 2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>JavaScript · Obsidian API · Bases</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>251</b><span>downloads since its Nov 25 release</span></div><div class="stat"><b>13</b><span>releases in the first week</span></div><div class="stat"><b>9</b><span>GitHub stars</span></div></div>
-<section class=""><h2>Problem and context</h2><p>Object-based note tools (such as Capacities or Tana) give every note type — People, Books, Projects, Courses — its own structured view and properties, whereas Obsidian relies on plain folders or manually maintained frontmatter schemas that easily drift. <b>Typefold</b> bridges both paradigms with a single zero-lock-in principle: <b><u>a note’s object type is simply the folder it lives in</u></b>.</p><p>No custom frontmatter is required, and nested folders allow a note to belong to multiple types at once. Registering any folder gives it a dedicated sidebar home, a live Obsidian Bases board of its contents, Notion-style note headers with banners and chips, a customizable Home dashboard, an integrated task calendar, and a fuzzy new-tab search panel — shipped in November 2026 with <b>13 first-week releases, 251 downloads, and 9 GitHub stars</b>.</p><figure class="wide"><img src="../images/p/tf-home.jpg" alt="Typefold’s Home: types in the sidebar, a dashboard of recent notes, and today’s tasks." loading="lazy"><figcaption>Typefold Home dashboard: typed sidebar navigator, customizable cards, recent notes, and integrated daily tasks.</figcaption></figure></section><section class=""><h2>System modules &amp; progressive disclosure</h2><dl class="rows"><div><dt>Zero-friction setup</dt><dd>On first run, <b>Start here</b> scans existing top-level vault folders so users check which folders become object types in one click. Every feature can be toggled off independently so the plugin stays as lightweight as the vault needs.</dd></div><div><dt>3-tab type builder</dt><dd>One dialog configures folder scope (<i>Don’t create</i>, <i>This folder</i>, or <i>Folder + subfolders</i> boards), custom icons/palettes (Lucide, Iconize, emoji, or framed images across 5 color palettes), and smart properties inferred from existing notes or folder paths (e.g., <code>School/2026-1/Statistics</code> → <code>semester: 2026-1</code>, <code>course: Statistics</code>) plus template variables (<code>{{title}}</code>, <code>{{date}}</code>, <code>{{time}}</code>).</dd></div><div><dt>Sidebar &amp; notes</dt><dd>Combines <b>Home</b>, <b>Inbox</b> (untyped files), <b>Calendar</b>, <b>Favorites</b>, <b>Recents</b>, <b>Object Types</b>, and full folder trees with multi-select batch actions. Notes gain adaptive light/dark banners, inline type/property chips, folder breadcrumbs, tag &amp; file-collection views, and typed <b>Related</b> backlink cards.</dd></div><div><dt>Calendar, tasks &amp; search</dt><dd>Aggregates tasks from <b>TaskNotes</b> (natural-language entry), the <b>Tasks</b> plugin, or plain <code>- [ ]</code> checkboxes across <i>Daily, Today, Week, Month, and All</i> views, alongside a <code>⌘T</code> fuzzy new-tab search panel with live note previews.</dd></div></dl><figure class="wide"><img src="../images/p/tf-start.jpg" alt="Start here: the first-run setup." loading="lazy"><figcaption>Start here onboarding: turns existing top-level folders into structured object types without rewriting notes.</figcaption></figure></section><section class="cont"><figure class="wide"><img src="../images/p/tf-sidebar.jpg" alt="The sidebar navigator and a type page." loading="lazy"><figcaption>Sidebar navigator and type page pairing folder-derived object types with live Obsidian Bases boards.</figcaption></figure></section><section class="cont"><figure class="wide"><img src="../images/p/tf-calendar.jpg" alt="Calendar, Today view." loading="lazy"><figcaption>Integrated Calendar &amp; Tasks sidebar supporting Today, Week, Month, and All views across multiple task backends.</figcaption></figure></section>
+<section><div class="cs-kicker">01 · Problem &amp; Core Principle</div><h2>Object-Based Note Structure Without Frontmatter Lock-In</h2>
+<p>Object-based tools (Capacities, Tana) give every entity type—People, Books, Projects, Courses—a dedicated structured view, whereas Obsidian relies on plain folders or manually maintained frontmatter schemas that drift over time.</p>
+<div class="cs-callout"><b>Core Principle:</b> <b><u>A note’s object type is simply the folder it lives in.</u></b> Zero custom frontmatter is required, and nested folders naturally let one note belong to multiple object types while keeping the vault 100% portable Markdown.</div>
+<figure class="cs-stage"><img src="../images/p/tf-home.jpg" alt="Typefold’s Home: types in the sidebar, a dashboard of recent notes, and today’s tasks." loading="lazy"><figcaption>Typefold Home dashboard: typed sidebar navigator, customizable cards, recent notes, and integrated daily tasks.</figcaption></figure>
+</section>
+
+<section><div class="cs-kicker">02 · Key Features Added</div><h2>What Typefold Adds to Obsidian</h2>
+<p>Every capability is modular and can be toggled off independently so the plugin stays as lightweight as the vault needs:</p>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">FEATURE 01 · ONBOARDING</span><h3>One-click Start Here &amp; 3-tab Type Builder</h3><p>Scans existing top-level folders to turn them into object types immediately. A 3-tab builder sets folder scope (<i>Don’t create / This folder / + subfolders</i>), custom icons across 5 palettes (Lucide, Iconize, emoji, framed images), and template variables (<code>{{title}}</code>, <code>{{date}}</code>, <code>{{time}}</code>).</p></div>
+  <div class="cs-card"><span class="num">FEATURE 02 · SMART PROPERTIES</span><h3>Path-inferred schemas without manual tagging</h3><p>Infers structured properties automatically from existing notes or nested folder paths (e.g., <code>School/2026-1/Statistics</code> → <code>semester: 2026-1</code>, <code>course: Statistics</code>) and attaches a live Obsidian Bases board to every registered type.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 03 · SIDEBAR &amp; CHROME</span><h3>Typed navigator &amp; Notion-style note headers</h3><p>Combines <b>Home</b>, <b>Inbox</b> (untyped notes), <b>Calendar</b>, <b>Favorites</b>, <b>Recents</b>, <b>Object Types</b>, and full folder trees with batch actions—plus adaptive light/dark banners, inline property chips, folder breadcrumbs, and typed <b>Related</b> backlink cards.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 04 · TASKS &amp; SEARCH</span><h3>Multi-backend Calendar &amp; ⌘T fuzzy new-tab panel</h3><p>Aggregates tasks from <b>TaskNotes</b> (natural-language entry), the <b>Tasks</b> plugin, or plain <code>- [ ]</code> checkboxes across <i>Daily, Today, Week, Month, and All</i> views, alongside a <code>⌘T</code> fuzzy new-tab search panel with live previews.</p></div>
+</div>
+</section>
+
+<section><div class="cs-kicker">03 · Feature Walkthrough</div><h2>From Existing Folders to a Typed Workspace</h2>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 01 · First-Run Onboarding</div><h3>Start Here turns existing folders into types in seconds</h3></div>
+    <div><p>Rather than asking users to migrate their vault or add YAML keys across hundreds of notes, <b>Start Here</b> scans top-level folders so users check which folders become object types in one click.</p><div class="feat-tags"><span>Zero migration</span><span>Auto folder scan</span><span>Modular toggles</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/tf-start.jpg" alt="Start here: the first-run setup." loading="lazy"><figcaption>Start Here onboarding: converts existing top-level folders into structured object types without modifying note contents.</figcaption></figure>
+</div>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 02 · Typed Navigation</div><h3>Dedicated sidebar homes paired with live Bases boards</h3></div>
+    <div><p>Clicking any object type opens a live Obsidian Bases view of every note inside that folder—paired with adaptive banners, inline type/property chips, and typed backlink collections.</p><div class="feat-tags"><span>Live Bases boards</span><span>5 color palettes</span><span>Multi-select batch actions</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/tf-sidebar.jpg" alt="The sidebar navigator and a type page." loading="lazy"><figcaption>Sidebar navigator and type page pairing folder-derived object types with live Obsidian Bases boards.</figcaption></figure>
+</div>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 03 · Unified Task Calendar</div><h3>Daily, Today, Week, Month, and All task views</h3></div>
+    <div><p>Works across whatever task syntax a vault already uses—<b>TaskNotes</b>, <b>Tasks</b> plugin, or standard Markdown checkboxes—so users don’t have to adopt a proprietary task format.</p><div class="feat-tags"><span>TaskNotes</span><span>Tasks plugin</span><span>Plain checkboxes</span><span>⌘T quick preview</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/tf-calendar.jpg" alt="Calendar, Today view." loading="lazy"><figcaption>Integrated Calendar &amp; Tasks view supporting Today, Week, Month, and All schedules across multiple task backends.</figcaption></figure>
+</div>
+</section>
+
+<section><div class="cs-kicker">04 · Traction &amp; Design Takeaways</div><h2>Shipped Fast with Zero Lock-In</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">TRACTION</span><h3>251 downloads &amp; 13 first-week releases</h3><p>Released November 25, 2026 on the Obsidian Community Directory, reaching 251 downloads and 9 GitHub stars in week one through rapid user-driven iteration.</p></div>
+  <div class="cs-card"><span class="num">DESIGN PRINCIPLE</span><h3>Respect existing vault habits</h3><p>Deriving types from folders and reading existing task backends eliminated adoption friction—users keep every Obsidian workflow intact if they ever disable a module.</p></div>
+</div>
+</section>
 <nav class="pn"><a href="stated-vs-revealed.html">← Stated vs. Revealed Preferences</a><a href="multi-ai-assistant.html">Multi-AI Assistant →</a></nav>
 </main></div></body></html>

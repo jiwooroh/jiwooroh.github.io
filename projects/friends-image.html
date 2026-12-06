@@ -113,6 +113,25 @@ section.cont{margin-top:-8px}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}
 .snav a.sub{color:var(--mute);font-weight:500}
 .snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.cs-kicker{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.cs-callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0 26px;font-size:16px;line-height:1.65;color:var(--ink)}
+.cs-callout b{color:var(--ink)}
+.cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.cs-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;display:block}
+.cs-card h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.55}
+.cs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px;align-items:center;margin:28px 0 38px}
+.cs-feature.rev .cs-copy{order:2}
+.cs-feature.rev .cs-stage{order:1}
+.cs-copy h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 10px;line-height:1.3}
+.cs-copy p{font-size:15px;line-height:1.68;margin:0 0 12px}
+.cs-stage{background:transparent;border-radius:0;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:14px}
+.cs-stage figure{margin:0;flex:1;max-width:215px}
+.cs-stage img{border-radius:0;box-shadow:none;background:transparent}
+.cs-stage figcaption{font-size:12.5px;margin-top:8px;color:var(--mute)}
+@media(max-width:760px){.cs-grid,.cs-grid.two,.cs-feature{grid-template-columns:1fr!important}.cs-feature.rev .cs-copy,.cs-feature.rev .cs-stage{order:unset}}
 :root{--accent:#64422E;--accent-soft:#F5EFEA}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -124,30 +143,50 @@ section.cont{margin-top:-8px}
 <dl class="info"><div><dt>Members</dt><dd>LIKELION 11th CAU team (영춘기)</dd></div><div><dt>My Role</dt><dd>Sole UX/UI &amp; 3D Character Designer (100%)</dd></div><div><dt>Project Period</dt><dd>Nov 2023</dd></div></dl><dl class="extra"><div><dt>Tools</dt><dd>Figma · Procreate · Nomad Sculpt</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>100%</b><span>UI/UX, branding &amp; 3D character design</span></div><div class="stat"><b>6 + 1</b><span>original sculpted 3D characters &amp; empty ghost state</span></div><div class="stat"><b>1-link</b><span>frictionless Kakao &amp; URL share flow</span></div></div>
-<section><h2>Problem and context</h2>
-<p>Link-sharing social personality quizzes are hugely popular among Korean university students, yet most rely on static 2D illustrations or generic MBTI templates that feel interchangeable once shared. Built in a focused one-month sprint with Chung-Ang University’s <b>LIKELION 11th</b> team, <b>친구들이 생각하는 나는?</b> turns friend impressions into a warm, collectible character card: <b><u>friends answer five rapid prompts about you — animal look-alike, emoji, color, first impression, and current impression — to generate your image and keyword summary</u></b>.</p>
-<p>I owned <b>100% of the visual direction, 3D character sculpting, and mobile UI</b>, sculpting six original animal characters (bear, fox, puppy, gray cat, squirrel, and bunny) plus an empty-state ghost in <b>Nomad Sculpt</b> and pairing them with soft tactile pill buttons designed for effortless thumb tapping on mobile.</p>
-<figure class="wide"><img src="../images/p/thumb-friends-image.jpg" alt="Mobile UI showcase of 친구들이 생각하는 나는?: landing screen, 3D animal quiz prompts, and friend impression result card." loading="lazy"><figcaption>End-to-end mobile flow: shareable link landing, rapid impression quiz cards, and personalized character result.</figcaption></figure>
+<section><div class="cs-kicker">01 · Background &amp; Opportunity</div><h2>Turning Friend Impressions into a Tactile 3D Collectible</h2>
+<p>Built in a one-month sprint with Chung-Ang University’s <b>LIKELION 11th</b> team, <b>친구들이 생각하는 나는?</b> invites friends to answer five rapid prompts about you—animal look-alike, emoji, color, first impression, and current impression—and generates a shareable character card and keyword summary. I owned <b>100% of visual direction, 3D character sculpting (Nomad Sculpt), and mobile UI</b>.</p>
+<div class="cs-callout"><b>Design Opportunity:</b> Viral personality quizzes on Korean campuses rely heavily on flat 2D templates that look interchangeable once shared. Replacing stock art with original <b>clay-shaded 3D animal characters</b> and a 30-second thumb-friendly quiz turns every shared link into a warm keepsake.</div>
+<figure class="wide"><img src="../images/p/thumb-friends-image.jpg" alt="Mobile UI showcase of 친구들이 생각하는 나는?: landing screen, 3D animal quiz prompts, and friend impression result card." loading="lazy"><figcaption>End-to-end mobile showcase: shareable link landing, rapid impression quiz cards, and personalized character result.</figcaption></figure>
 </section>
-<section><h2>3D character system &amp; visual identity</h2>
-<p>Each prompt introduces a distinct 3D animal character rendered with soft clay-like shading against a crisp off-white canvas (<code>#F6F8FB</code>) and warm cocoa accents (<code>#64422E</code>, <code>#866B5B</code>). Pairing bold display headings (<b>Partial Sans</b>) with clean body copy (<b>Spoqa Han Sans Neo</b>) keeps every screen playful without losing legibility on small mobile viewports.</p>
-<figure class="wide"><img src="../images/p/fr-guide.jpg" alt="Six 3D sculpted characters (bear, fox, puppy, gray cat, squirrel, bunny), Font Guide, and Color Guide." loading="lazy"><figcaption>Character Design lineup (6 original 3D sculpted animals), Typography Guide, and Cocoa/Neutral Color System.</figcaption></figure>
+
+<section><div class="cs-kicker">02 · Visual System &amp; 3D Craft</div><h2>Sculpting a Cohesive 6+1 Character World</h2>
+<p>I sculpted six original animals (bear, fox, puppy, gray cat, squirrel, bunny) plus a playful empty-state ghost in <b>Nomad Sculpt</b>, pairing soft clay lighting against an airy off-white canvas (<code>#F6F8FB</code>) and warm cocoa accents (<code>#64422E</code>, <code>#866B5B</code>). Expressive <b>Partial Sans</b> headers contrast with crisp <b>Spoqa Han Sans Neo</b> body copy for legibility on mobile screens.</p>
+<figure class="wide"><img src="../images/p/fr-guide.jpg" alt="Six 3D sculpted characters (bear, fox, puppy, gray cat, squirrel, bunny), Font Guide, and Color Guide." loading="lazy"><figcaption>Original 3D character lineup (6 sculpted animals), Typography Guide, and Cocoa/Neutral Color System.</figcaption></figure>
 </section>
-<section><h2>Mobile quiz flow &amp; share loop</h2>
-<dl class="rows">
-  <div><dt>Entry &amp; nickname</dt><dd>Invited friends land directly on a personalized greeting (<i>“내가 생각하는 루씨는?”</i>) with all characters peeking around the screen and start in one tap after entering a nickname.</dd></div>
-  <div><dt>5 rapid prompts</dt><dd>Each step limits choices to 6–8 rounded tactile chips (animal look-alike, emoji, color, first impression, current impression) so answering takes under 30 seconds.</dd></div>
-  <div><dt>Result &amp; viral loop</dt><dd>Friends immediately see the resulting character and narrative summary, with a prominent CTA (<i>“친구가 보는 내가 궁금하다면? 물어보러 가기”</i>) inviting them to generate their own link.</dd></div>
-</dl>
-<div class="phones row" style="grid-template-columns:repeat(3,minmax(0,220px))">
-  <figure><img src="../images/ui/fr-landing.png" alt="Personalized link landing screen" loading="lazy"><figcaption>Personalized link entry</figcaption></figure>
-  <figure><img src="../images/ui/fr-animal.png" alt="Animal look-alike prompt with 3D ghost" loading="lazy"><figcaption>Animal look-alike prompt</figcaption></figure>
-  <figure><img src="../images/ui/fr-emoji.png" alt="Emoji selection prompt with 3D puppy" loading="lazy"><figcaption>Emoji impression step</figcaption></figure>
+
+<section><div class="cs-kicker">03 · Mobile Experience &amp; Viral Loop</div><h2>Designed for 30-Second Completion and Effortless Sharing</h2>
+
+<div class="cs-feature">
+  <div class="cs-copy">
+    <div class="cs-kicker">Flow 01 · Zero-Friction Entry</div>
+    <h3>Personalized link landing &amp; playful 3D prompts</h3>
+    <p>Invited friends land straight on a personalized greeting (<i>“내가 생각하는 루씨는?”</i>) with all six characters peeking around the frame. After entering a nickname, each prompt presents 6–8 rounded tactile pill chips—keeping cognitive load minimal so friends finish all five questions in under 30 seconds.</p>
+  </div>
+  <div class="cs-stage">
+    <figure><img src="../images/ui/fr-landing.png" alt="Personalized link landing screen" loading="lazy"><figcaption>Personalized entry</figcaption></figure>
+    <figure><img src="../images/ui/fr-animal.png" alt="Animal look-alike prompt with 3D ghost" loading="lazy"><figcaption>Animal prompt</figcaption></figure>
+    <figure><img src="../images/ui/fr-emoji.png" alt="Emoji selection prompt with 3D puppy" loading="lazy"><figcaption>Emoji prompt</figcaption></figure>
+  </div>
 </div>
-<div class="phones row" style="grid-template-columns:repeat(3,minmax(0,220px))">
-  <figure><img src="../images/ui/fr-first.png" alt="First impression prompt with 3D gray cat" loading="lazy"><figcaption>First impression tags</figcaption></figure>
-  <figure><img src="../images/ui/fr-now.png" alt="Current impression prompt with 3D fox" loading="lazy"><figcaption>Current impression tags</figcaption></figure>
-  <figure><img src="../images/ui/fr-result.png" alt="Generated friend impression result card" loading="lazy"><figcaption>Generated character result</figcaption></figure>
+
+<div class="cs-feature rev">
+  <div class="cs-copy">
+    <div class="cs-kicker">Flow 02 · Impression Delta &amp; Share Loop</div>
+    <h3>First vs. current impression—and a one-tap viral handoff</h3>
+    <p>Pairing <i>first impression</i> with <i>current impression</i> creates a fun emotional contrast that makes results worth screenshotting. The generated character card closes with a prominent CTA (<i>“친구가 보는 내가 궁금하다면? 물어보러 가기”</i>), turning every respondent into the next creator in one tap.</p>
+  </div>
+  <div class="cs-stage">
+    <figure><img src="../images/ui/fr-first.png" alt="First impression prompt with 3D gray cat" loading="lazy"><figcaption>First impression</figcaption></figure>
+    <figure><img src="../images/ui/fr-now.png" alt="Current impression prompt with 3D fox" loading="lazy"><figcaption>Current impression</figcaption></figure>
+    <figure><img src="../images/ui/fr-result.png" alt="Generated friend impression result card" loading="lazy"><figcaption>Result card</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section><div class="cs-kicker">04 · Reflection</div><h2>Balancing Visual Delight with Completion Speed</h2>
+<div class="cs-grid two">
+  <div class="cs-card"><span class="num">CRAFT</span><h3>Tactile identity drives sharing</h3><p>Investing in original 3D sculpted assets and a warm cocoa palette made the result cards immediately recognizable in KakaoTalk and Instagram Story shares.</p></div>
+  <div class="cs-card"><span class="num">INTERACTION</span><h3>Short loops beat heavy customization</h3><p>Constraining every prompt to one screen and 6–8 thumb-friendly chips kept drop-off minimal while letting the 3D characters carry the emotional personality.</p></div>
 </div>
 </section>
 <nav class="pn"><a href="danim.html">← Danim (다님)</a><span></span></nav>

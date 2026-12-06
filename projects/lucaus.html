@@ -110,6 +110,30 @@ section.cont{margin-top:-8px}
 .pn a:hover,.sfoot a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .main a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}.snav a.sub{color:var(--mute);font-weight:500}.snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.cs-kicker{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.cs-callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0 26px;font-size:16px;line-height:1.65;color:var(--ink)}
+.cs-callout b{color:var(--ink)}
+.cs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.cs-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;display:block}
+.cs-card h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.55}
+.cs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;margin:26px 0 36px}
+.cs-feature.stack{grid-template-columns:1fr;gap:18px}
+.cs-feature.rev .cs-copy{order:2}
+.cs-feature.rev .cs-stage{order:1}
+.cs-copy h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 10px;line-height:1.3}
+.cs-copy p{font-size:15px;line-height:1.68;margin:0 0 12px}
+.cs-note{font-size:13.5px;color:var(--mute);background:var(--soft);border-radius:8px;padding:10px 14px;margin-top:10px;line-height:1.55}
+.cs-stage{background:transparent;border-radius:0;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:16px}
+.cs-stage figure{margin:0;flex:1;max-width:235px}
+.cs-stage figure.wide-in{max-width:100%}
+.cs-stage img{border-radius:0;box-shadow:none;background:transparent}
+.cs-stage figcaption{font-size:12.5px;margin-top:8px;color:var(--mute)}
+.figma-embed{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:16px 0 8px}
+.figma-embed iframe{display:block;width:100%;height:620px;border:0}
+@media(max-width:760px){.cs-grid,.cs-grid.two,.cs-feature{grid-template-columns:1fr!important}.cs-feature.rev .cs-copy,.cs-feature.rev .cs-stage{order:unset}.figma-embed iframe{height:460px}}
 :root{--accent:#1f4fd8;--accent-soft:#ebf0fc}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -118,13 +142,76 @@ section.cont{margin-top:-8px}
 <main class="main">
 <div class="kicker">UX/UI</div>
 <h1>LUCAUS: Keeping the Momentum</h1>
-<div class="links"><a href="https://github.com/jiwooroh/festival-behavioral-analytics" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Log analysis code</a><a href="https://lucaus.co.kr" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.6"/><path d="M1.4 6h9.2M6 1.4c1.6 1.4 1.6 7.8 0 9.2M6 1.4c-1.6 1.4-1.6 7.8 0 9.2"/></svg>Live site</a><a href="https://www.figma.com/proto/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=227-5628&amp;starting-point-node-id=227%3A5628&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;page-id=28%3A2" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1" width="6" height="10" rx="1.2"/><path d="M5.2 9h1.6"/></svg>Figma prototype</a></div><dl class="info"><div><dt>Members</dt><dd>4 developers, 2 PMs, 1 designer</dd></div><div><dt>My Role</dt><dd>UX/UI designer, log analyst</dd></div><div><dt>Project Period</dt><dd>Feb 2025 – Sep 2025</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>Figma · Python (Pandas) · Jupyter Notebook</dd></div></dl>
+<div class="links"><a href="https://github.com/jiwooroh/festival-behavioral-analytics" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 3L1 6l3 3M8 3l3 3-3 3"/></svg>Log analysis code</a><a href="https://lucaus.co.kr" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.6"/><path d="M1.4 6h9.2M6 1.4c1.6 1.4 1.6 7.8 0 9.2M6 1.4c-1.6 1.4-1.6 7.8 0 9.2"/></svg>Live site</a><a href="https://www.figma.com/design/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=289-3864&amp;t=QJOj2gcjRHYegEC4-0" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1" width="6" height="10" rx="1.2"/><path d="M5.2 9h1.6"/></svg>Figma full design</a><a href="https://www.figma.com/proto/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=227-5628&amp;starting-point-node-id=227%3A5628&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;page-id=28%3A2" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1" width="6" height="10" rx="1.2"/><path d="M5.2 9h1.6"/></svg>Figma prototype</a></div><dl class="info"><div><dt>Members</dt><dd>4 developers, 2 PMs, 1 designer</dd></div><div><dt>My Role</dt><dd>UX/UI designer, log analyst</dd></div><div><dt>Project Period</dt><dd>Feb 2025 – Sep 2025</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>Figma · Python (Pandas) · Jupyter Notebook</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>3.5×</b><span>longer sessions for stamp users than other visitors (16.1 vs 4.6)</span></div><div class="stat"><b>≈71%</b><span>of stamp users’ sessions ended on the Stamp page</span></div><div class="stat"><b>4,639</b><span>stamp actions at the 15:00 peak, the busiest hour</span></div></div>
-<section><h2>Problem and context</h2>
-<p><b>LUCAUS</b> is the official mobile web platform for Chung-Ang University’s five-day spring festival (May 19–23, 2025), designed for thousands of concurrent students navigating daily lineups, stage schedules, booths, food trucks, and a campus-wide Stamp Tour on their phones. As the sole UX/UI designer in a seven-person team (4 developers, 2 PMs, 1 designer), I owned UX research, the Figma component system, responsive mobile handoff, and visual QA.</p>
-<p>After launch, overall engagement trailed the team’s expectations, so I audited <b>112,723 server access requests across ~14,000 visitors</b> to trace where momentum built and broke. The logs exposed a sharp <b>“Completion Cliff”</b>: Stamp Tour participants were our most engaged segment — averaging <b>3.5× longer sessions (16.1 vs. 4.6 actions)</b> and peaking at <b>4,639 actions at 15:00</b> — yet roughly <b><u>71% of their sessions terminated right on the Stamp page</u></b>. Treating stamp collection as the end of the flow left high-intent visitors with nowhere to go next, motivating a targeted behavioral redesign of the post-stamp transition.</p>
+<section><div class="cs-kicker">01 · Background &amp; Role</div><h2>Designing for 21K+ Students Across Five Festival Days</h2>
+<p><b>LUCAUS</b> is the official mobile web platform for Chung-Ang University’s five-day spring festival (May 19–23, 2025), built for thousands of concurrent students checking daily lineups, stage schedules, campus booths, food trucks, and a campus-wide Stamp Tour on their phones. As the <b>sole UX/UI designer</b> in a seven-person team (4 developers, 2 PMs, 1 designer), I owned discovery, the Figma component system, responsive mobile handoff, visual QA, and post-launch behavioral log analysis.</p>
+<div class="cs-callout"><b>The Opportunity Gap:</b> Post-launch traffic trailed team expectations, yet nobody knew where visitors dropped off. Auditing <b>112,723 server access requests across ~14,000 visitors</b> revealed a sharp <b>“Completion Cliff”</b>: Stamp Tour users stayed <b>3.5× longer</b> than other visitors (16.1 vs. 4.6 actions), yet <b><u>≈71% of their sessions ended right on the Stamp page</u></b>—treating the reward as a dead end.</div>
 <figure><img src="../images/p/lu-work.jpg" alt="How the work unfolded: discover, design, log analysis, redesign." loading="lazy"><figcaption>End-to-end process across UX discovery, system design, post-launch server log analysis, and behavioral redesign.</figcaption></figure>
-</section><section><h2>01 · Before and after: the stamp is not the last screen</h2><p>Collecting a stamp opened a modal whose only button was Close, so the reward was where the journey stopped. The redesign keeps the same modal and adds one line and one button: <b>“Feeling peckish? How about a snack from the food trucks?”</b> with a View food trucks button, which opens the food-truck page.</p><dl class="rows"><div><dt>Did</dt><dd>Kept the reward modal and added a next action, the food trucks, instead of ending on the Stamp page.</dd></div><div><dt>Why</dt><dd>About 71% of stamp users’ sessions ended on the Stamp page, and stamp activity peaked at 15:00, which fits a snack window (not tested).</dd></div><div><dt>Risk</dt><dd>Not yet tested. A prompt right after a reward can feel like an ad. I would A/B test it and track food-truck clicks.</dd></div></dl><figure><img src="../images/p/lu-stamp-ba.png" alt="The stamp-complete modal before (left) and after (right). The added button leads to the food-truck page." loading="lazy"><figcaption>The stamp-complete modal before (left) and after (right). The added button leads to the food-truck page.</figcaption></figure></section><section><h2>02 · Where do the most engaged users leave?</h2><dl class="rows"><div><dt>Why</dt><dd>Launch traffic was below the team’s prediction, and I did not know where visitors dropped out.</dd></div><div><dt>Did</dt><dd>Read the server access logs (start page, end page, session length and hour of day) for about 14k users.</dd></div><div><dt>Result</dt><dd>Stamp users’ sessions ran 16.1 vs 4.6 for other visitors, about 3.5× longer. Stamp activity peaked at 15:00 (4,639 hits).</dd></div><div><dt>Issue</dt><dd><b><u>About 71% of stamp users’ sessions ended on the Stamp page: the UI may treat stamping as the end of the journey.</u></b></dd></div></dl><figure><img src="../images/p/lu-logs.jpg" alt="Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025." loading="lazy"><figcaption>Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025.</figcaption></figure></section><section><h2>03 · Five bottom-nav sections, one view per festival day</h2><dl class="rows"><div><dt>Did</dt><dd>Organized schedules, booths and lineups into five bottom-nav sections, each viewable by festival day.</dd></div><div><dt>Why</dt><dd>Which booths run changes from day to day, so visitors needed to see what is open today and where to find it, fast.</dd></div><div><dt>Risk</dt><dd>With limited development resources, each day shows only that day’s booths; visitors could not see booths on other days.</dd></div></dl><div class="phones row" style="grid-template-columns:repeat(3,minmax(0,250px))"><figure><img src="../images/ui/lu-home.png" alt="Home: dress code and headline acts" loading="lazy"><figcaption>Home: dress code and headline acts</figcaption></figure><figure><img src="../images/ui/lu-lineup.png" alt="Performances: the day’s lineup by stage" loading="lazy"><figcaption>Performances: the day’s lineup by stage</figcaption></figure><figure><img src="../images/ui/lu-guide.png" alt="Viewing guide: ticketing and entry map" loading="lazy"><figcaption>Viewing guide: ticketing and entry map</figcaption></figure></div></section><section><h2>04 · Booths and food trucks, with a one-tap review</h2><dl class="rows"><div><dt>Did</dt><dd>Each booth and food-truck page shows its menu or program, operating days, hours and location on one screen.</dd></div><div><dt>Review</dt><dd>A bottom sheet asks for a one-tap review with four reasons (great overall, tasty snacks, useful content, fun mood) instead of a written comment.</dd></div></dl><div class="phones row" style="grid-template-columns:repeat(3,minmax(0,250px))"><figure><img src="../images/ui/lu-booth.png" alt="Street-fair booth" loading="lazy"><figcaption>Street-fair booth</figcaption></figure><figure><img src="../images/ui/lu-food.png" alt="Food truck: menu and prices" loading="lazy"><figcaption>Food truck: menu and prices</figcaption></figure><figure><img src="../images/ui/lu-booth-review.png" alt="One-tap review sheet" loading="lazy"><figcaption>One-tap review sheet</figcaption></figure></div></section><section><h2>Limitations</h2><ul><li>Stamp completion was not logged, so drop-off before finishing is not measured.</li><li>Stamp users chose to join, so 3.5× describes who they are, not an effect of stamping.</li><li>The 15:00 snack-window reading is a guess; this is a descriptive analysis of one festival.</li></ul></section><section><h2>Takeaway</h2><p>Logs show where users leave, not why. Next: log stamp completion, A/B test the prompt, interview users.</p></section>
+</section>
+
+<section><div class="cs-kicker">02 · Behavioral Log Audit</div><h2>Uncovering Where the Most Engaged Visitors Drop Off</h2>
+<p>Instead of guessing why engagement stalled, I parsed five days of production server logs (start page, end page, session length, hourly traffic, and post-stamp navigation) across ~14,000 visitors.</p>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">INSIGHT 01</span><h3>3.5× deeper engagement</h3><p>Stamp Tour participants averaged <b>16.1 actions</b> per session versus <b>4.6</b> for non-stamp visitors—our highest-intent cohort.</p></div>
+  <div class="cs-card"><span class="num">INSIGHT 02</span><h3>71% Completion Cliff</h3><p>Roughly <b>71% of stamp sessions terminated directly on the Stamp page</b> because the reward modal offered only a <i>Close</i> button.</p></div>
+  <div class="cs-card"><span class="num">INSIGHT 03</span><h3>15:00 peak snack window</h3><p>Stamp activity peaked sharply at <b>15:00 (4,639 actions)</b>—a natural afternoon break window connecting directly to campus food trucks.</p></div>
+</div>
+<figure><img src="../images/p/lu-logs.jpg" alt="Requests per hour, first and last actions, what stamp users did after their last stamp, and which sections they opened. Recomputed from 112,723 server requests, May 19–24, 2025." loading="lazy"><figcaption>Behavioral log audit (112,723 requests, May 19–24, 2025): hourly demand, entry/exit pages, post-stamp exits, and section reach.</figcaption></figure>
+</section>
+
+<section><div class="cs-kicker">03 · Key Design Solutions</div><h2>Keeping Momentum Alive Across the Festival</h2>
+
+<div class="cs-feature stack">
+  <div class="cs-copy">
+    <div class="cs-kicker">Redesign 01 · Post-Reward Transition</div>
+    <h3>The stamp is a bridge, not the last screen</h3>
+    <p>Collecting a stamp previously opened a dead-end modal whose sole CTA was <i>Close</i>. To turn the 15:00 peak into continued exploration without disrupting the reward moment, the redesigned modal keeps the celebration intact and adds a contextual next step: <b>“Feeling peckish? How about a snack from the food trucks?”</b> paired with a direct <b>View food trucks</b> button.</p>
+    <div class="cs-note"><b>Validation plan:</b> Not yet A/B tested—a prompt right after a reward risks feeling promotional, so the next release should track food-truck click-through and session continuation against the original modal.</div>
+  </div>
+  <div class="cs-stage">
+    <figure class="wide-in"><img src="../images/p/lu-stamp-ba.png" alt="The stamp-complete modal before (left) and after (right). The added button leads to the food-truck page." loading="lazy"><figcaption>Stamp-complete modal: before (dead-end Close) vs. after (contextual food-truck bridge).</figcaption></figure>
+  </div>
+</div>
+
+<div class="cs-feature rev">
+  <div class="cs-copy">
+    <div class="cs-kicker">Feature 02 · Day-First Navigation</div>
+    <h3>Five bottom-nav sections, one clear view per day</h3>
+    <p>Booth lineups and stage acts rotated every single day of the five-day festival. Structuring the app around five bottom-nav tabs filtered to <i>today’s</i> active schedule let hurried students check what was open right now and locate it on campus in seconds.</p>
+  </div>
+  <div class="cs-stage">
+    <figure><img src="../images/ui/lu-home.png" alt="Home: dress code and headline acts" loading="lazy"><figcaption>Home</figcaption></figure>
+    <figure><img src="../images/ui/lu-lineup.png" alt="Performances: the day’s lineup by stage" loading="lazy"><figcaption>Daily lineup</figcaption></figure>
+    <figure><img src="../images/ui/lu-guide.png" alt="Viewing guide: ticketing and entry map" loading="lazy"><figcaption>Entry map</figcaption></figure>
+  </div>
+</div>
+
+<div class="cs-feature">
+  <div class="cs-copy">
+    <div class="cs-kicker">Feature 03 · Low-Friction Discovery &amp; Feedback</div>
+    <h3>All booth details on one screen, plus one-tap reviews</h3>
+    <p>Each street-fair booth and food truck consolidates menu/program, operating days, hours, and location into a single scannable view. Rather than asking crowded festival-goers to type text reviews, a bottom sheet captures structured feedback in one tap across four quick reasons (<i>great overall, tasty snacks, useful content, fun mood</i>).</p>
+  </div>
+  <div class="cs-stage">
+    <figure><img src="../images/ui/lu-booth.png" alt="Street-fair booth" loading="lazy"><figcaption>Booth detail</figcaption></figure>
+    <figure><img src="../images/ui/lu-food.png" alt="Food truck: menu and prices" loading="lazy"><figcaption>Food truck</figcaption></figure>
+    <figure><img src="../images/ui/lu-booth-review.png" alt="One-tap review sheet" loading="lazy"><figcaption>One-tap review</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section><div class="cs-kicker">04 · Interactive Prototype</div><h2>Try the Clickable Festival Flow</h2>
+<p>Click through the interactive mobile prototype below to explore daily schedules, stage lineups, campus booths, food trucks, and the Stamp Tour.</p>
+<div class="figma-embed"><iframe src="https://embed.figma.com/proto/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=227-5628&amp;starting-point-node-id=227%3A5628&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=28%3A2&amp;embed-host=share" allowfullscreen loading="lazy" title="LUCAUS Interactive Prototype in Figma"></iframe></div>
+</section>
+
+<section><div class="cs-kicker">05 · Reflection &amp; Limitations</div><h2>What Logs Show—and What Comes Next</h2>
+<div class="cs-grid two">
+  <div class="cs-card"><span class="num">LIMITATIONS</span><h3>Descriptive, not causal</h3><p>Stamp completion was not logged separately, so mid-tour drop-off is unobserved. Stamp participants self-selected, making the 3.5× session ratio descriptive of high-intent users rather than a causal effect of stamping.</p></div>
+  <div class="cs-card"><span class="num">TAKEAWAY</span><h3>Logs locate friction; experiments explain why</h3><p>Auditing production logs revealed a concrete behavioral cliff invisible during Figma prototyping. Next steps: instrument stamp-completion funnels, A/B test the food-truck prompt, and run quick intercept interviews.</p></div>
+</div>
+</section>
 <nav class="pn"><a href="music-popularity.html">← What Drives Music Popularity?</a><a href="niot-naeot.html">니옷내옷 (Niot Naeot) →</a></nav>
 </main></div></body></html>

@@ -110,6 +110,24 @@ section.cont{margin-top:-8px}
 .pn a:hover,.sfoot a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .main a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}.snav a.sub{color:var(--mute);font-weight:500}.snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.cs-kicker{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.cs-callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:20px 0 26px;font-size:16px;line-height:1.65;color:var(--ink)}
+.cs-callout b{color:var(--ink)}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.cs-card{border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:#fff}
+.cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+.cs-card h3{font-size:16px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
+.cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.58}
+.cs-showcase{margin:26px 0 38px}
+.cs-showcase-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:14px}
+.cs-showcase-head h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:1.3}
+.cs-showcase-head p{font-size:14.8px;line-height:1.62;color:var(--body);margin:0}
+.cs-stage{background:transparent;border-radius:0;padding:0;margin:0}
+.cs-stage img{border-radius:10px;border:1px solid var(--line);box-shadow:0 4px 20px rgba(15,23,42,.06);background:#fff;width:100%}
+.cs-stage figcaption{font-size:12.5px;margin-top:10px;color:var(--mute)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feat-tags span{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+@media(max-width:760px){.cs-grid,.cs-showcase-head{grid-template-columns:1fr!important}}
 :root{--accent:#C2410C;--accent-soft:#FFF5EC}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -121,6 +139,45 @@ section.cont{margin-top:-8px}
 <div class="links"><a href="https://community.obsidian.md/plugins/notion-selection-toolbar" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 6L6 2l4.5 4M3 5v5.5h6V5"/></svg>Website</a></div><dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Developer and designer</dd></div><div><dt>Project Period</dt><dd>Oct 2026</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>TypeScript · Obsidian API</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>897</b><span>downloads in the Obsidian community directory</span></div><div class="stat"><b>17</b><span>releases</span></div><div class="stat"><b>9 + 9</b><span>text and highlight colors</span></div></div>
-<section class=""><h2>Problem and context</h2><p>People migrating from Notion to Obsidian often hit an immediate writing friction: routine visual edits — converting a line into a callout, applying semantic text colors, or splitting a section into a subpage — require memorizing raw Markdown syntax or repeatedly opening the command palette. Built from scratch in TypeScript across <b>17 releases</b> (<b>897 community downloads</b>), <b>Notion Selection Toolbar</b> brings Notion’s immediate floating selection bar into Obsidian while keeping notes clean and portable.</p><p>Whenever text or a line is selected, a compact toolbar appears right above the cursor for one-click block conversion, inline formatting, dual-theme color styling, and comments — writing standard Markdown or theme-aware markup under the hood so notes remain readable across Obsidian’s Live Preview and Reading views.</p><figure class="wide"><img src="../images/p/nt-toolbar.jpg" alt="The toolbar appears on any text selection." loading="lazy"><figcaption>Floating selection toolbar appearing directly above highlighted text for zero-syntax editing.</figcaption></figure></section><section class=""><h2>Core interactions &amp; Markdown portability</h2><dl class="rows"><div><dt>Turn into (12+ blocks)</dt><dd>Converts selected lines into Headings 1–4, auto-renumbered bulleted/numbered/to-do lists, quotes, Obsidian callouts (<code>&gt; [!type]</code> submenu), fenced code blocks, <code>$$</code> math blocks, collapsible <code>&lt;details&gt;</code> toggles, and 2-column layouts.</dd></div><div><dt>Page extraction</dt><dd><b>Page</b> and <b>Page in</b> move the selected text into a new note (using the first line as its title, in the same or a chosen folder) and leave a <code>[[wikilink]]</code> in its place.</dd></div><div><dt>Dual color schemes</dt><dd>Provides <b><u>9 text colors + 9 highlight colors</u></b> in switchable <b>Notion</b> and <b>Apple</b> palettes that adapt automatically to light and dark mode — switching schemes recolors existing notes without modifying file contents. Tracks the last 5 colors with a <code>Cmd/Ctrl + Shift + H</code> repeat shortcut.</dd></div><div><dt>Native syntax &amp; Live Preview</dt><dd>On Obsidian 1.14+, writes native colored highlight syntax (<code>==🟠text==</code> / <code>==text==</code>) and falls back cleanly to <code>&lt;mark&gt;</code> when preserving stacked text colors. Inline bold/italic inside colored spans emits Live-Preview-safe HTML (e.g., <code>&lt;span class="nst-fg-red"&gt;&lt;strong&gt;…&lt;/strong&gt;&lt;/span&gt;</code>) even via Obsidian’s own <code>Cmd/Ctrl + B/I</code> shortcuts.</dd></div></dl><figure class="wide"><img src="../images/p/nt-turninto.jpg" alt="Turn into: change the block type." loading="lazy"><figcaption>Turn into menu: converts lines across headings, lists, callouts, toggles, math blocks, and linked subpages in portable Markdown.</figcaption></figure></section><section class="cont"><figure class="wide"><img src="../images/p/nt-result.jpg" alt="Colored and highlighted text in a note." loading="lazy"><figcaption>9 text colors and 9 highlights adapting automatically across Notion/Apple palettes and light/dark themes.</figcaption></figure></section>
+<section><div class="cs-kicker">01 · Problem &amp; Core Idea</div><h2>Instant Notion Formatting Without Memorizing Markdown</h2>
+<p>People migrating from Notion to Obsidian immediately hit writing friction: routine visual edits—converting a paragraph into a callout, applying semantic text colors, or extracting a section into a subpage—require typing raw syntax or digging through the command palette.</p>
+<div class="cs-callout"><b>Built From Scratch (17 Releases · 897 Downloads):</b> Selecting any text or line pops up a compact floating bar directly above the cursor for one-click block conversions, inline styling, <b><u>9 text + 9 highlight dual-theme colors</u></b>, and subpage extraction—emitting clean, portable Markdown under the hood.</div>
+<figure class="cs-stage"><img src="../images/p/nt-toolbar.jpg" alt="The toolbar appears on any text selection." loading="lazy"><figcaption>Floating selection toolbar appearing directly above highlighted text for zero-syntax editing.</figcaption></figure>
+</section>
+
+<section><div class="cs-kicker">02 · Key Features Added</div><h2>What Notion Selection Toolbar Adds to Obsidian</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">FEATURE 01 · TURN INTO</span><h3>One-click conversion across 12+ block types</h3><p>Transforms selected lines into Headings 1–4, auto-renumbered bulleted/numbered/to-do lists, quotes, Obsidian callouts (<code>&gt; [!type]</code> submenu), fenced code blocks, <code>$$</code> math blocks, collapsible <code>&lt;details&gt;</code> toggles, and 2-column layouts.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 02 · PAGE EXTRACTION</span><h3>Extract selection to a linked subpage in one click</h3><p><b>Page</b> and <b>Page in</b> move selected text into a new note (using the first line as its title, in the current or chosen folder) and leave a clean <code>[[wikilink]]</code> in place.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 03 · DUAL PALETTES</span><h3>9 text + 9 highlight colors in Notion &amp; Apple themes</h3><p>Switchable <b>Notion</b> and <b>Apple</b> palettes adapt automatically to light and dark mode—switching themes recolors existing notes without modifying file contents. Tracks the last 5 colors with a <code>Cmd/Ctrl + Shift + H</code> repeat shortcut.</p></div>
+  <div class="cs-card"><span class="num">FEATURE 04 · NATIVE SYNTAX</span><h3>Obsidian 1.14+ colored highlights &amp; Live Preview safety</h3><p>Writes native colored highlight syntax (<code>==🟠text==</code> / <code>==text==</code>) on Obsidian 1.14+, falls back cleanly to <code>&lt;mark&gt;</code> when stacking text colors, and emits Live-Preview-safe HTML (<code>&lt;span class="nst-fg-red"&gt;&lt;strong&gt;…&lt;/strong&gt;&lt;/span&gt;</code>) even via Obsidian’s native <code>Cmd/Ctrl + B/I</code> shortcuts.</p></div>
+</div>
+</section>
+
+<section><div class="cs-kicker">03 · Feature Walkthrough</div><h2>Block Transformation &amp; Theme-Aware Color System</h2>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 01 · Turn Into Menu</div><h3>Restructure headings, callouts, toggles, and subpages inline</h3></div>
+    <div><p>Every transformation writes idiomatic Markdown or standard Obsidian callout syntax so documents stay readable even when opened outside Obsidian.</p><div class="feat-tags"><span>12+ block types</span><span>Callout submenu</span><span>Page / Page in</span><span>Auto-renumbering</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/nt-turninto.jpg" alt="Turn into: change the block type." loading="lazy"><figcaption>Turn into menu: converts lines across headings, lists, callouts, toggles, math blocks, and linked subpages.</figcaption></figure>
+</div>
+
+<div class="cs-showcase">
+  <div class="cs-showcase-head">
+    <div><div class="cs-kicker">Walkthrough 02 · Adaptive Color Palettes</div><h3>Consistent readability across Light, Dark, Notion &amp; Apple palettes</h3></div>
+    <div><p>Semantic CSS classes keep color choices decoupled from hard-coded hex values, so switching themes or palettes updates every styled span cleanly without touching the Markdown file.</p><div class="feat-tags"><span>9 text + 9 highlight</span><span>Notion &amp; Apple palettes</span><span>Last-5 quick repeat</span></div></div>
+  </div>
+  <figure class="cs-stage"><img src="../images/p/nt-result.jpg" alt="Colored and highlighted text in a note." loading="lazy"><figcaption>9 text colors and 9 highlights adapting automatically across Notion/Apple palettes and light/dark themes.</figcaption></figure>
+</div>
+</section>
+
+<section><div class="cs-kicker">04 · Traction &amp; Engineering Takeaways</div><h2>Zero-Friction UX Without Compromising Markdown</h2>
+<div class="cs-grid">
+  <div class="cs-card"><span class="num">ADOPTION</span><h3>897 downloads across 17 community releases</h3><p>Rapidly iterated on editor edge cases—including nested bold/italic inside colored spans and Obsidian 1.14+ native highlight syntax compatibility.</p></div>
+  <div class="cs-card"><span class="num">CRAFT</span><h3>Native shortcuts must keep working</h3><p>Intercepting <code>Cmd/Ctrl + B/I</code> inside styled spans prevented broken Live Preview rendering, making rich formatting feel built-in rather than bolted on.</p></div>
+</div>
+</section>
 <nav class="pn"><a href="notion-style-comments.html">← Notion-Style Comments</a><a href="fit-over-depth.html">Fit Over Depth →</a></nav>
 </main></div></body></html>
