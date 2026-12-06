@@ -118,7 +118,17 @@ section.cont{margin-top:0}
 .tbl tr.hi td{background:var(--accent-soft);color:var(--ink);font-weight:600}
 .snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}.snav a.sub{color:var(--mute);font-weight:500}.snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
 .refs{margin:0;padding-left:20px;font-size:14px;line-height:1.65;color:var(--mute)}.refs li{margin:6px 0}.refs li::marker{color:var(--mute);font-size:12.5px}.refs em{font-style:italic;color:var(--body)}
-:root{--accent:#4a4fc4;--accent-soft:#efeffb}</style></head><body>
+:root{--accent:#4a4fc4;--accent-soft:#efeffb}
+.mbar-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:22px 0 26px}
+.mbar-grp h4{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.mbar-row{margin-bottom:12px}
+.mbar-meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--ink)}
+.mbar-meta b{font-weight:700}
+.mbar-track{height:11px;border-radius:999px;background:#eceef2;overflow:hidden}
+.mbar-fill{height:100%;width:0;border-radius:999px;background:var(--bc,var(--accent));transition:width 1.05s cubic-bezier(.22,1,.36,1)}
+.mbar-box.in .mbar-fill{width:var(--w,0%)}
+@media(max-width:680px){.mbar-box{grid-template-columns:1fr}}
+</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
 <nav class="snav"><a href="../#top">About</a><a href="../#research" class="on">Research</a><a href="../#design">UX/UI</a><a href="../#product">Product</a><a href="../#experience">Experience</a><span class="sep" aria-hidden="true"></span><a class="sub" href="../projects.html">All Projects ↗</a><a class="sub" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
@@ -188,6 +198,18 @@ section.cont{margin-top:0}
 <figure style="max-width:720px"><img src="../images/p/fod-repair-v2.jpg?v=4" alt="What local repair changed: fiction gap closed 100%, case law 60%." loading="lazy"><figcaption>Genre-asymmetric impact of local coherence repair (window = 1): 100% recovery on narrative fiction and 60% on case law.</figcaption></figure>
 
 <h3>05 · Full-scale results: final model vs. RAG</h3>
+<div class="mbar-box" data-mbar>
+  <div class="mbar-grp">
+    <h4>Exact Match Accuracy (n = 579)</h4>
+    <div class="mbar-row"><div class="mbar-meta"><span>Adaptive-k RAG</span><b>254 / 579 (43.9%)</b></div><div class="mbar-track"><div class="mbar-fill" style="--w:43.9%;--bc:#94a3b8"></div></div></div>
+    <div class="mbar-row"><div class="mbar-meta"><span>Fit Over Depth (Ours)</span><b style="color:var(--accent)">254 / 579 (43.9% · Tie)</b></div><div class="mbar-track"><div class="mbar-fill" style="--w:43.9%;--bc:var(--accent)"></div></div></div>
+  </div>
+  <div class="mbar-grp">
+    <h4>Mean Context Tokens / Question</h4>
+    <div class="mbar-row"><div class="mbar-meta"><span>Adaptive-k RAG</span><b>3,588 tok (100%)</b></div><div class="mbar-track"><div class="mbar-fill" style="--w:100%;--bc:#94a3b8"></div></div></div>
+    <div class="mbar-row"><div class="mbar-meta"><span>Fit Over Depth (Ours)</span><b style="color:var(--accent)">3,081 tok (−14%)</b></div><div class="mbar-track"><div class="mbar-fill" style="--w:85.9%;--bc:var(--accent)"></div></div></div>
+  </div>
+</div>
 <p>Across all 579 questions, the final model ties Adaptive-k RAG to the exact number of correct answers — <b>254 vs. 254 (0.4387)</b> — while cutting mean context length by <b>507 tokens per question (−14%: 3,081 vs. 3,588)</b>, saving roughly <b>290,000 tokens</b> across the benchmark and matching or reducing token cost in every single genre. Meanwhile, query-aware testing-effect extraction offers a distinct efficiency point (<code>0.366</code> accuracy with <b>5.3× fewer tokens</b> and <b>34% shorter latency</b>) for cost-sensitive deployments.</p>
 <table class="tbl">
   <thead><tr><th>Condition (n = 579)</th><th class="num">Wiki</th><th class="num">News</th><th class="num">Novel</th><th class="num">Case law</th><th class="num">Overall</th><th class="num">Mean Tokens</th></tr></thead>
@@ -230,4 +252,7 @@ section.cont{margin-top:0}
 </ol>
 </section>
 <nav class="pn"><a href="notion-selection-toolbar.html">← Notion Selection Toolbar</a><a href="extended-base.html">Extended Base →</a></nav>
-</main></div></body></html>
+</main></div><script>
+const mb=document.querySelector('[data-mbar]');
+if(mb){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mb.classList.add('in');io.disconnect();}},{threshold:.3});io.observe(mb);}
+</script></body></html>
