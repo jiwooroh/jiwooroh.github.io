@@ -41,20 +41,12 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 .filters button:hover{border-color:var(--ink);color:var(--ink)}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-/* Minimal interactive strip: Hyewon.me-inspired pastel keyword trail + auto-random spotlight */
-.hw-strip{position:relative;height:118px;margin:0 0 18px;border-radius:8px;background:#f5f6f7;overflow:hidden;cursor:default;user-select:none}
+/* Minimal interactive strip: Hyewon.me-inspired pastel keyword trail */
+.hw-strip{position:relative;height:118px;margin:0 0 24px;border-radius:8px;background:#f5f6f7;overflow:hidden;cursor:default;user-select:none}
 .hw-pill{position:absolute;padding:4px 11px;border-radius:999px;font:500 11.5px/1.2 "Inter Tight",sans-serif;color:#1f2937;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) scale(.72);opacity:0;animation:hwPill 2.1s cubic-bezier(.22,1,.36,1) forwards;z-index:2}
 @keyframes hwPill{0%{opacity:0;transform:translate(-50%,-50%) scale(.72) rotate(var(--r,0deg))}14%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg))}72%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg))}100%{opacity:0;transform:translate(-50%,-50%) scale(.88) translateY(-4px) rotate(var(--r,0deg))}}
-.hw-spot{position:absolute;left:14px;bottom:12px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border-radius:9px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid #e5e7eb;box-shadow:0 4px 14px rgba(15,23,42,.06);text-decoration:none;color:var(--ink);max-width:290px;transition:opacity .28s ease,transform .28s ease,border-color .15s}
-.hw-spot:hover{border-color:#94a3b8}
-.hw-spot.swap{opacity:0;transform:translateY(4px)}
-.hw-spot img{width:46px;height:30px;object-fit:cover;border-radius:5px;flex:none;display:block;background:#eef0f2}
-.hw-spot-t{font-size:11.5px;font-weight:600;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.hw-spot-m{font-size:10px;color:var(--mute);margin-top:1px;display:flex;align-items:center;gap:5px}
-.hw-spot-m i{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
-.hw-hint{position:absolute;right:12px;bottom:10px;font-size:10px;letter-spacing:.03em;color:#94a3b8;pointer-events:none;z-index:1}
 .card.flash{outline:2px solid var(--ink);outline-offset:6px;border-radius:8px;transition:outline-color .6s}
-@media(max-width:720px){.hw-strip{height:100px}.hw-spot{max-width:224px}.hw-hint{display:none}}
+@media(max-width:720px){.hw-strip{height:100px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 44px}
 .card{position:relative;display:flex;flex-direction:column}
 .card[hidden]{display:none}
@@ -102,10 +94,7 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
   <h1>All Projects</h1>
   <p class="lead">Everything I’ve researched, designed, and shipped — cognitive AI studies, UX/UI products, and Obsidian plugins.</p>
 
-  <section class="hw-strip" id="hw-strip" aria-label="Interactive keyword trail and project preview">
-    <a class="hw-spot" id="hw-spot" href="#"></a>
-    <span class="hw-hint">move cursor across</span>
-  </section>
+  <section class="hw-strip" id="hw-strip" aria-label="Interactive keyword trail"></section>
 
   <div class="filters" role="group" aria-label="Filter projects by category">
     <button type="button" data-cat="all" aria-pressed="true">All (16)</button>
@@ -239,12 +228,10 @@ grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" 
   ${p.links.length ? `<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>` : ''}
 </article>`).join('');
 
-/* ---- Hyewon.me-inspired pastel keyword trail + auto-random project preview ---- */
+/* ---- Hyewon.me-inspired pastel keyword trail ---- */
 let activeCat = 'all';
-const isMatch = p => (activeCat === 'all' || p.cats.includes(activeCat));
 
 const hwStrip = document.getElementById('hw-strip');
-const hwSpot = document.getElementById('hw-spot');
 
 const KEYWORDS = [
   ['human-ai', '#a7f3d0'],
@@ -255,13 +242,11 @@ const KEYWORDS = [
   ['memory', '#fef08a'],
   ['ux/ui', '#99f6e4'],
   ['socratic', '#fbcfe8'],
-  ['systems', '#bfdbfe'],
-  ['obsidian', '#e9d5ff']
+  ['systems', '#bfdbfe']
 ];
 let kwIdx = 0, lastX = -999, lastY = -999, lastSpawn = 0;
 
 hwStrip.addEventListener('pointermove', e => {
-  if (e.target.closest('.hw-spot')) return;
   const r = hwStrip.getBoundingClientRect();
   const x = e.clientX - r.left, y = e.clientY - r.top;
   const now = performance.now();
@@ -279,47 +264,12 @@ hwStrip.addEventListener('pointermove', e => {
   setTimeout(() => pill.remove(), 2150);
 });
 
-let spotId = null, spotPaused = false;
-hwSpot.addEventListener('mouseenter', () => { spotPaused = true; });
-hwSpot.addEventListener('mouseleave', () => { spotPaused = false; });
-
-const renderSpot = p => {
-  if (!p) { hwSpot.style.display = 'none'; return; }
-  hwSpot.style.display = 'inline-flex';
-  hwSpot.classList.add('swap');
-  setTimeout(() => {
-    hwSpot.href = p.slug ? `projects/${p.slug}.html` : `#card-${p.id}`;
-    hwSpot.dataset.id = p.id;
-    hwSpot.dataset.slug = p.slug || '';
-    hwSpot.innerHTML = `<img src="${p.img}" alt=""><div><div class="hw-spot-t">${p.title}</div><div class="hw-spot-m"><i style="background:${CAT_COLOR[p.cats[0]]}"></i>${CAT_NAME[p.cats[0]]} · ${p.stat}</div></div>`;
-    hwSpot.classList.remove('swap');
-  }, 220);
-};
-
-const pickRandomSpot = (force = false) => {
-  if (spotPaused && !force) return;
-  const vis = ITEMS.filter(isMatch);
-  if (!vis.length) { spotId = null; renderSpot(null); return; }
-  const pool = vis.length > 1 ? vis.filter(p => p.id !== spotId) : vis;
-  const next = pool[Math.floor(Math.random() * pool.length)];
-  spotId = next.id;
-  renderSpot(next);
-};
-
-hwSpot.addEventListener('click', e => {
-  if (hwSpot.dataset.slug) return;
-  e.preventDefault();
-  const card = document.getElementById(`card-${hwSpot.dataset.id}`);
-  if (card) { card.scrollIntoView({behavior:'smooth', block:'center'}); card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 1200); }
-});
-
 const syncAll = () => {
   document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === activeCat ? 'true' : 'false'));
   document.querySelectorAll('.card').forEach(c => {
     const cats = c.dataset.cats.split(' ');
     c.hidden = !(activeCat === 'all' || cats.includes(activeCat));
   });
-  if (!spotId || !isMatch(ITEMS.find(i => i.id === spotId) || {})) pickRandomSpot(true);
 };
 
 document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
@@ -335,7 +285,6 @@ const syncHash = () => {
 };
 window.addEventListener('hashchange', syncHash);
 syncHash();
-setInterval(() => pickRandomSpot(false), 3200);
 </script>
 </body>
 </html>
