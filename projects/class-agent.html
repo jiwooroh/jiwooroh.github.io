@@ -122,7 +122,13 @@ section.cont{margin-top:-8px}
 .glance-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px}
 .glance-card h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.3}
 .glance-card p{font-size:13.8px;color:var(--mute);margin:0;line-height:1.52}
-@media(max-width:760px){.glance-grid{grid-template-columns:1fr}}
+.ca-ui-grid{display:grid;gap:18px;margin:20px 0 28px;align-items:start}
+.ca-ui-grid.two{grid-template-columns:1.38fr 1fr}
+.ca-ui-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ca-ui-card{margin:0;text-align:center}
+.ca-ui-card img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.05)}
+.ca-ui-card figcaption{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.48;text-align:center}
+@media(max-width:760px){.glance-grid,.ca-ui-grid.two,.ca-ui-grid.three{grid-template-columns:1fr}}
 :root{--accent:#0f7f6c;--accent-soft:#e6f4f1}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -191,13 +197,17 @@ section.cont{margin-top:-8px}
   <div><dt>01 · Professor Voice Tutor</dt><dd>General LLMs often contradict an instructor’s terminology, cite unclear sources, or hallucinate. To prevent off-syllabus drift, the tutor grounds every response via RAG strictly in the professor’s uploaded materials — PDFs, slides, and recorded audio (e.g., <code>Lecture 1_What is a Data Structure?.pdf</code>).</dd></div>
   <div><dt>02 · Guides instead of answering</dt><dd>Ready-made answers feel clear without building retention. Instead of handing over a solution, the tutor responds with Socratic hints and follow-up questions calibrated to the professor’s rules. When a student asks about the difference between a <i>heap tree</i> and a <i>binary search tree (BST)</i>, the tutor tags the turn as <code>Concept Exploration</code> and asks the student to recall BST insertion rules first before bridging to heaps — while keeping individual chats strictly private.</dd></div>
 </dl>
-<figure style="max-width:680px"><img src="../images/ClassAgent.png" alt="Student tutor chat demonstrating Socratic Concept Exploration on BST vs. Heap Tree." loading="lazy"><figcaption>Professor Voice Tutor guiding a student through BST vs. Heap Tree via Socratic prompts instead of handing out the answer directly.</figcaption></figure>
+<figure style="max-width:560px"><img src="../images/ClassAgent.png" alt="Student tutor chat demonstrating Socratic Concept Exploration on BST vs. Heap Tree." loading="lazy"><figcaption>Professor Voice Tutor: guides a student through BST vs. Heap Tree via Socratic prompts instead of handing out the answer directly.</figcaption></figure>
 
 <dl class="rows">
-  <div><dt>03 · Learning Trail</dt><dd>After a long chat, students struggle to separate mastered concepts from lingering blind spots. Class Agent automatically classifies every question across four types — <b>Concept</b>, <b>Surface</b>, <b>Inference</b>, and <b>Exposure to Misconceptions</b> — and summarizes them in <i>Recent Learning Records</i> with the date, question summary, category, and <b>turns until understanding</b> (e.g., <code>BST? · Concept · 3 Turns</code>, <code>Class in Different Programming Languages · Inference · 2 Turns</code>).</dd></div>
-  <div><dt>04 · Practice on weak concepts</dt><dd>Seeing what was confusing is not enough to build recall. Concepts a student repeatedly queries are converted into targeted practice questions, automatically graded, and written back into the Learning Trail to track recovery over time.</dd></div>
+  <div><dt>03 · Learning Trail</dt><dd>After a long chat, students struggle to separate mastered concepts from lingering blind spots. Class Agent automatically classifies every question across four types — <b>Concept</b>, <b>Surface</b>, <b>Inference</b>, and <b>Exposure to Misconceptions</b> — and summarizes them in <i>Recent Learning Records</i> with the date, question summary, category, and <b>turns until understanding</b>.</dd></div>
+  <div><dt>04 · Weak-Concept Review</dt><dd>Seeing what was confusing is not enough to build recall. Concepts a student repeatedly queries or misunderstands are surfaced as <b>Still Difficult Concepts</b> and compiled into a <b>Pre-Exam Summary</b> with one-click re-questioning — while explicitly reassuring students that individual chat logs are never shared with faculty.</dd></div>
 </dl>
-<figure style="max-width:640px"><img src="../images/p/ca-trail.jpg" alt="Learning Trail showing distribution of four question types and recent records with turn counts until understanding." loading="lazy"><figcaption>Learning Trail: distribution across four question types (Concept, Surface, Inference, Exposure to Misconceptions) and recent turn-to-understanding logs.</figcaption></figure>
+<div class="ca-ui-grid two">
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-trail-dist.png" alt="Question type distribution bar across four cognitive categories and recent learning records table in Korean UI." loading="lazy"><figcaption><b>Question Type Distribution &amp; Learning Log:</b> breaks down turns across Concept Exploration, Surface, Inference, and Misconception Exposure with turn counts to mastery.</figcaption></figure>
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-trail-weak.png" alt="Still Difficult Concepts panel flagging repeated questions and detected misconceptions with quick re-ask links." loading="lazy"><figcaption><b>Weak-Concept Cards:</b> flags repeatedly queried concepts (3×) and misconceptions with one-click re-tutoring prompts.</figcaption></figure>
+</div>
+<figure class="ca-ui-card" style="max-width:760px;margin:16px auto 28px"><img src="../images/ca-ui/ca-el-exam.png" alt="Pre-Exam Summary view compiling top weak concepts alongside weekly study consistency and privacy assurance note." loading="lazy"><figcaption><b>Pre-Exam Summary &amp; Privacy Guarantee:</b> compiles each student’s top bottlenecks ahead of midterms alongside weekly study streaks, explicitly noting that individual chats stay private.</figcaption></figure>
 </section>
 
 <section><h2>For professors: shape the tutor, see the class</h2>
@@ -207,12 +217,20 @@ section.cont{margin-top:-8px}
 <dl class="rows">
   <div><dt>01 · Customize the AI tutor</dt><dd>Because AI cannot be banned outright, 57% of faculty prefer setting explicit pedagogical boundaries. In Agent Config, professors upload lecture files (PDF, PPT, audio), toggle two guardrails — <b>prohibit direct answers in exam scope</b> and <b>allow/block external general knowledge</b> — drag a continuous <b>Hint level</b> slider (<i>Hints only</i> → <i>Including solutions</i>), and pick a <b>Response style</b> (<i>Socratic method</i>, <i>Explanation-focused</i>, or <i>Short hint</i>) injected dynamically into every tutor reply.</dd></div>
 </dl>
-<figure style="max-width:561px"><img src="../images/p/ca-settings.jpg" alt="Professor Agent Config: uploaded lecture files, exam-scope block toggle, external-source toggle, hint slider, and Socratic response style." loading="lazy"><figcaption>Tutor configuration: course materials, exam-scope and external-material toggles, continuous hint-level slider, and response-style controls.</figcaption></figure>
+<div class="ca-ui-grid three">
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-cfg-rag.png" alt="Course material upload card supporting PDF, PPT, and lecture audio files." loading="lazy"><figcaption><b>Course Material Grounding:</b> upload PDFs, slides, and recorded audio directly into the course Vector DB.</figcaption></figure>
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-cfg-scope.png" alt="Answer scope settings with exam-scope direct-answer prohibition toggle, external source toggle, and continuous hint-level slider." loading="lazy"><figcaption><b>Scope &amp; Hint Guardrails:</b> block direct exam-scope answers, lock external sources, and tune hint depth.</figcaption></figure>
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-cfg-style.png" alt="Response style selector featuring Socratic method, explanation-focused, and concise hint modes." loading="lazy"><figcaption><b>Response Style Selector:</b> switch between Socratic questioning, explanation-focused, and concise hint styles.</figcaption></figure>
+</div>
 
 <dl class="rows">
-  <div><dt>02 · Professor Insight Dashboard</dt><dd>Finished assignments no longer show where a class is struggling, yet monitoring private chats would deter candid questions. Keeping individual logs private, Class Insights surfaces aggregated weekly KPIs (<code>247</code> total questions, top confusing concept <code>BST</code>, <code>31%</code> inferential questions, and <code>4 students</code> with zero activity), ranked concept hotspots (<code>BST 38</code>, <code>Binary Tree 31</code>, <code>Linked List 22</code>, <code>Pointer 14</code>), and clustered <b>Recurring Misconceptions</b> (<i>Difference Between BST and Heap Trees — 12 students</i>; <i>FIFO, LIFO, MLFQ — 8 students</i>) linked directly to <b>Next Lecture Improvement Points</b>.</dd></div>
+  <div><dt>02 · Professor Insight Dashboard</dt><dd>Finished assignments no longer show where a class is struggling, yet monitoring private chats would deter candid questions. Keeping individual logs private, Class Insights surfaces aggregated weekly KPIs (<code>247</code> total questions, top confusing concept <code>BST</code>, <code>31%</code> inferential questions, and <code>4 students</code> with zero activity), ranked concept hotspots (<code>BST 58</code>, <code>Binary Tree 31</code>, <code>Linked List 22</code>, <code>Pointer 14</code>), and clustered <b>Recurring Misconceptions</b> (<i>Difference Between BST and Heap Trees — 12 students</i>; <i>FIFO, LIFO, MLFQ — 8 students</i>) linked directly to <b>Next Lecture Improvement Points</b>.</dd></div>
 </dl>
-<figure style="max-width:664px"><img src="../images/p/ca-dashboard.jpg" alt="Professor Insight Dashboard showing weekly question volume, concept breakdown, recurring misconceptions, and inactive-student alert." loading="lazy"><figcaption>Class Insights dashboard: weekly KPIs, concept-level question volume, clustered misconceptions, and next-lecture supplement prompts.</figcaption></figure>
+<figure class="ca-ui-card" style="max-width:780px;margin:16px auto 16px"><img src="../images/ca-ui/ca-el-dash-kpi.png" alt="Weekly KPI strip showing 247 total questions, BST as top bottleneck, 4 inactive students, and 31% inferential questions." loading="lazy"><figcaption><b>Weekly Class KPIs:</b> total question volume (247), top bottleneck concept (BST), inactive students (4), and inferential-question share (31%).</figcaption></figure>
+<div class="ca-ui-grid two">
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-dash-concepts.png" alt="Concept-clustered question volume bars ranking BST, Binary Tree, Linked List, and Pointer." loading="lazy"><figcaption><b>Concept-Clustered Volume:</b> ranks weekly student questions by topic so instructors spot bottlenecks at a glance.</figcaption></figure>
+  <figure class="ca-ui-card"><img src="../images/ca-ui/ca-el-dash-miscon.png" alt="Recurring misconceptions card with Next Lecture Improvement Points CTA and inactive student warning banner." loading="lazy"><figcaption><b>Recurring Misconceptions &amp; Silent-Student Alert:</b> clusters common errors and flags students with zero tutor activity ahead of exams.</figcaption></figure>
+</div>
 </section>
 
 <section><h2>Scope &amp; reflection</h2>

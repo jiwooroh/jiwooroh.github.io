@@ -119,7 +119,7 @@ section.cont{margin-top:-8px}
 .cs-card .num{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;display:block}
 .cs-card h3{font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 6px;line-height:1.35}
 .cs-card p{font-size:14px;color:var(--mute);margin:0;line-height:1.55}
-.cs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;margin:28px 0 38px}
+.cs-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start;margin:28px 0 38px}
 .cs-feature.rev .cs-copy{order:2}
 .cs-feature.rev .cs-stage{order:1}
 .cs-copy h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 10px;line-height:1.3}
@@ -131,14 +131,27 @@ section.cont{margin-top:-8px}
 .cs-stage img{border-radius:0;box-shadow:none;background:transparent}
 .cs-stage figcaption{font-size:12.5px;margin-top:8px;color:var(--mute)}
 .cs-feature.text-only{grid-template-columns:1fr;margin:22px 0 28px}
-.zigzag-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin:34px 0 44px}
+.zigzag-item{margin:34px 0 46px}
+.zz-head{margin:0 0 16px}
+.zz-head h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:1.3}
+.zz-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
 .zigzag-item.rev .zz-phone{order:2}
 .zigzag-item.rev .zz-copy{order:1}
-.zz-phone{display:flex;justify-content:center}
-.zz-phone figure{margin:0;width:100%;max-width:295px}
-.zz-phone img{border-radius:0;background:transparent;box-shadow:none}
-.zz-copy h3{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin:0 0 10px;line-height:1.3}
-.zz-copy p{font-size:15px;line-height:1.68;margin:0}
+.zz-phone{display:flex;justify-content:flex-start}
+.zigzag-item.rev .zz-phone{justify-content:flex-end}
+.zz-phone .ui-screen{width:100%;max-width:300px}
+.zz-phone .ui-screen.sm{max-width:240px}
+.zz-phone .ui-plain{width:100%;max-width:340px}
+.zz-phone .ui-plain img{display:block;width:100%;height:auto;border-radius:0;background:transparent;box-shadow:none}
+.zz-copy p{font-size:15.5px;line-height:1.7;margin:0;color:var(--body)}
+.zigzag-item.wide-vis .zz-body{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:32px}
+.zigzag-item.wide-vis.rev .zz-body{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+.zigzag-item.wide-vis .zz-phone .ui-plain{max-width:100%}
+.ui-grid-3x2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 26px;margin:22px 0 12px}
+.ui-screen{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04);transition:transform .24s ease,box-shadow .24s ease}
+.ui-screen:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.12),0 4px 10px rgba(15,23,42,.06)}
+.ui-screen img{display:block;width:100%;height:auto;border-radius:0;background:#fff;box-shadow:none}
+.ui-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(15,23,42,.09),inset 0 2px 6px rgba(15,23,42,.07),inset 0 -3px 10px rgba(15,23,42,.05)}
 .donut-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 0}
 .donut-wrap{position:relative;width:184px;height:184px;margin:4px auto 12px}
 .donut-svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -151,7 +164,7 @@ section.cont{margin-top:-8px}
 .donut-legend span{display:inline-flex;align-items:center;gap:6px}
 .donut-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .donut-cap{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.45}
-@media(max-width:760px){.cs-grid,.cs-grid.two,.cs-feature,.zigzag-item{grid-template-columns:1fr!important}.cs-feature.rev .cs-copy,.cs-feature.rev .cs-stage,.zigzag-item.rev .zz-phone,.zigzag-item.rev .zz-copy{order:unset}}
+@media(max-width:760px){.cs-grid,.cs-grid.two,.cs-feature,.zz-body,.zigzag-item.wide-vis .zz-body,.zigzag-item.wide-vis.rev .zz-body{grid-template-columns:1fr!important}.cs-feature.rev .cs-copy,.cs-feature.rev .cs-stage,.zigzag-item.rev .zz-phone,.zigzag-item.rev .zz-copy{order:unset}.zz-phone,.zigzag-item.rev .zz-phone{justify-content:flex-start}.ui-grid-3x2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 :root{--accent:#d81e5b;--accent-soft:#fcebf1}</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
@@ -160,7 +173,7 @@ section.cont{margin-top:-8px}
 <main class="main">
 <div class="kicker">UX/UI</div>
 <h1>니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling</h1>
-<div class="links"><a href="https://www.figma.com/design/fZF0GmE7QTVeo77k0G0Mpc/%EB%8B%88%EC%98%B7%EB%82%B4%EC%98%B7-UI?node-id=1389-21623" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="1" width="6" height="10" rx="1.2"/><path d="M5.2 9h1.6"/></svg>Figma full design</a></div><dl class="info"><div><dt>Members</dt><dd>Startup team</dd></div><div><dt>My Role</dt><dd>Designer and researcher</dd></div><div><dt>Project Period</dt><dd>Feb 2024 – Feb 2025</dd></div></dl><dl class="extra"><div><dt>Tools</dt><dd>Figma</dd></div></dl>
+<dl class="info"><div><dt>Members</dt><dd>Startup team</dd></div><div><dt>My Role</dt><dd>Designer and researcher</dd></div><div><dt>Project Period</dt><dd>Feb 2024 – Feb 2025</dd></div></dl><dl class="extra"><div><dt>Tools</dt><dd>Figma</dd></div></dl>
 <hr class="top">
 <div class="stats"><div class="stat"><b>300</b><span>respondents in the team’s online survey</span></div><div class="stat"><b>45</b><span>interviews with women in their early 20s (Mar 2024)</span></div><div class="stat"><b>7</b><span>price-tier badges replace haggling</span></div></div>
 <section><div class="cs-kicker">01 · Background &amp; Problem</div><h2>Why Full Closets Still Feel Empty</h2>
@@ -233,47 +246,66 @@ section.cont{margin-top:-8px}
 <figure style="margin-top:12px"><img src="../images/p/ni-figma-handoff.jpg" alt="Full Figma UI canvas for Niot Naeot organized along user flows with directional arrows and inline engineering annotations." loading="lazy"><figcaption>Developer handoff canvas: all screens laid out along user flows with color-coded transition arrows and inline specs.</figcaption></figure>
 </section>
 
-<section><div class="cs-kicker">05 · Core UI Screens</div><h2>Launched Mobile Experience</h2>
-<p>Core screens from the launched app—from taste-curated home discovery and heart-based matching to swap-ready chat and verified tier-badge confirmation.</p>
+<section><div class="cs-kicker">05 · Key Feature Highlights</div><h2>Core Mechanisms Inside the App</h2>
+<p>Zooming directly into each core interaction—taste-curated swap recommendations, like-to-match conversion, zero-effort listing, and verified price-tier swaps.</p>
 
 <div class="zigzag-item">
-  <div class="zz-phone"><figure><img src="../images/ui/ni-home.png" alt="Home: tell the app your taste, get a closet picked for you" loading="lazy"></figure></div>
-  <div class="zz-copy">
-    <div class="cs-kicker">Screen 01 · Taste-Curated Home</div>
-    <h3>Discover closets matched to your style right on entry</h3>
-    <p>Instead of browsing endless unsorted resale feeds, users share their style preferences once and receive personalized closet recommendations—paired with quick entry points for onboarding events, style quizzes, and swap guides.</p>
+  <div class="zz-head">
+    <div class="cs-kicker">Feature 01 · Taste-Curated Recommendation</div>
+    <h3>Surface peer items most likely to match your closet</h3>
+  </div>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-rec.png" alt="Taste-curated swap recommendations sheet matching a user's closet item to high-probability swap peers" loading="lazy"></div></div>
+    <div class="zz-copy"><p>Instead of dumping users into unsorted resale feeds, Niot Naeot pairs each user’s stated style preferences and closet pieces to recommend peer items with the highest swap probability—with matching tier badges visible right on every card.</p></div>
+  </div>
+</div>
+
+<div class="zigzag-item rev wide-vis">
+  <div class="zz-head">
+    <div class="cs-kicker">Feature 02 · Like-to-Match</div>
+    <h3>Liking a post signals mutual interest—boosting swap completion</h3>
+  </div>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-match.png" alt="Like-to-match flow: tapping a heart triggers an instant match alert banner leading directly into swap chat" loading="lazy"></div></div>
+    <div class="zz-copy"><p>Tapping a heart replaces cold “is this still available?” messages. When a peer likes your item, an immediate toast invites you to browse their closet in one tap, turning mutual likes straight into high-intent swap chats and higher trade completion rates.</p></div>
+  </div>
+</div>
+
+<div class="zigzag-item wide-vis">
+  <div class="zz-head">
+    <div class="cs-kicker">Feature 03 · One-Link AI Auto-Listing</div>
+    <h3>Paste a marketplace URL—AI drafts title, colors, and tags</h3>
+  </div>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-url.png" alt="Three-step URL auto-listing flow: copy from resale app, paste link, and AI auto-fills title, color chips, and category" loading="lazy"></div></div>
+    <div class="zz-copy"><p>To eliminate blank-form listing fatigue found across 45 interviews, users simply paste an existing marketplace link (e.g., Karrot or shopping malls). AI extracts photos, drafts the title, and pre-selects color and category chips—cutting upload time from minutes to seconds.</p></div>
   </div>
 </div>
 
 <div class="zigzag-item rev">
-  <div class="zz-phone"><figure><img src="../images/ui/ni-picks.png" alt="Swap picks: like an item with a heart" loading="lazy"></figure></div>
-  <div class="zz-copy">
-    <div class="cs-kicker">Screen 02 · High-Match Swap Picks</div>
-    <h3>Tap a heart with tier badges visible on every card</h3>
-    <p>Recommended swap candidates surface items from peers most likely to accept a trade for your closet piece. Color-coded price-tier badges sit in the top-left corner of every photo so value parity is legible before tapping a heart.</p>
+  <div class="zz-head">
+    <div class="cs-kicker">Feature 04 · Verified Tier Swap</div>
+    <h3>Side-by-side badge parity replaces awkward price haggling</h3>
   </div>
-</div>
-
-<div class="zigzag-item">
-  <div class="zz-phone"><figure><img src="../images/ui/ni-chat.png" alt="After a match: a chat ready to swap" loading="lazy"></figure></div>
-  <div class="zz-copy">
-    <div class="cs-kicker">Screen 03 · Swap-Ready Chat</div>
-    <h3>Mutual likes open directly into structured swap negotiation</h3>
-    <p>Matched items pin cleanly to the top header with a one-tap <b>Swap</b> action, eliminating cold “still available?” openers and guiding both users cleanly through delivery confirmation.</p>
-  </div>
-</div>
-
-<div class="zigzag-item rev">
-  <div class="zz-phone"><figure><img src="../images/ui/ni-swap.png" alt="Swap screen: one item each, both with the same tier badge" loading="lazy"></figure></div>
-  <div class="zz-copy">
-    <div class="cs-kicker">Screen 04 · Verified Tier Swap</div>
-    <h3>Side-by-side badge parity removes awkward price haggling</h3>
-    <p>Both sides review their paired items and matching tier badges on one calm confirmation screen—turning fair-value checking into a single visual glance.</p>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="ui-plain" style="max-width:320px"><img src="../images/ui-clean/ni-feat-swap.png?v=2" alt="Side-by-side verified tier swap cards showing matching pink badges" loading="lazy"></div></div>
+    <div class="zz-copy"><p>Both sides review their paired items and matching color-coded price-tier badges on one calm confirmation screen—turning fair-value checking into a single visual glance.</p></div>
   </div>
 </div>
 </section>
 
-<section><div class="cs-kicker">06 · Outcome &amp; Reflection</div><h2>Shipping Live—and Pivot Toward Data &amp; AI</h2>
+<section><div class="cs-kicker">06 · Full UI Showcase</div><h2>Launched Screens at a Glance</h2>
+<div class="ui-grid-3x2">
+  <div class="ui-screen"><img src="../images/ui-clean/ni-1.png" alt="Niot Naeot Home screen" loading="lazy"></div>
+  <div class="ui-screen"><img src="../images/ui-clean/ni-2.png" alt="Niot Naeot Taste-curated swap recommendations" loading="lazy"></div>
+  <div class="ui-screen"><img src="../images/ui-clean/ni-3.png" alt="Niot Naeot Explore closets with heart match alert" loading="lazy"></div>
+  <div class="ui-screen"><img src="../images/ui-clean/ni-4.png" alt="Niot Naeot Clothing item detail with tier badge" loading="lazy"></div>
+  <div class="ui-screen"><img src="../images/ui-clean/ni-5.png" alt="Niot Naeot Active multi-item swap chat" loading="lazy"></div>
+  <div class="ui-screen"><img src="../images/ui-clean/ni-6.png" alt="Niot Naeot Matched tier swap confirmation" loading="lazy"></div>
+</div>
+</section>
+
+<section><div class="cs-kicker">07 · Outcome &amp; Reflection</div><h2>Shipping Live—and Pivot Toward Data &amp; AI</h2>
 <div class="cs-grid two">
   <div class="cs-card"><span class="num">LAUNCHED PRODUCT</span><h3>Full-cycle startup delivery</h3><p>Shipped to live users with Like-to-Connect matching, seven price-tier badges, URL-based AI listing, and taste-based closet discovery.</p></div>
   <div class="cs-card"><span class="num">PERSONAL REFLECTION</span><h3>From interface fixes to behavioral evidence</h3><p>Shipping live showed me I could solve a defined UI problem well, yet still needed deeper behavioral evidence to explain <i>why</i> users adopt a service—directly motivating my move into behavioral data and AI research.</p></div>
