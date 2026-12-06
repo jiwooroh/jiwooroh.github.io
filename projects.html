@@ -40,6 +40,53 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 .filters button{font:500 13px/1 "Inter Tight",sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:all .15s}
 .filters button:hover{border-color:var(--ink);color:var(--ink)}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Interactive 2D Research-Design-Engineering Map */
+.map-box{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.map-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 12px;border-bottom:1px solid var(--line);background:#fafafa}
+.map-bar-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.map-title{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.map-legend{display:inline-flex;align-items:center;gap:9px;font-size:11px;color:var(--mute)}
+.map-legend span{display:inline-flex;align-items:center;gap:4px}
+.map-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.map-modes{display:inline-flex;gap:2px;background:#efefef;padding:2px;border-radius:999px}
+.map-modes button{font:500 11px/1 "Inter Tight",sans-serif;border:0;background:transparent;color:var(--mute);padding:4px 9px;border-radius:999px;cursor:pointer;transition:all .15s}
+.map-modes button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.map-methods{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 12px;border-bottom:1px solid var(--line);background:#fff}
+.map-methods .mlbl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.map-methods button{font:500 10.5px/1 "Inter Tight",sans-serif;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:all .15s}
+.map-methods button:hover{border-color:var(--ink);color:var(--ink)}
+.map-methods button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.map-methods .mcount{margin-left:auto;font-size:10.5px;color:var(--mute)}
+.map-stage{position:relative;height:212px;background-color:#fff;background-image:radial-gradient(#e5e7eb 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+.map-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map-axis{position:absolute;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;pointer-events:none;background:rgba(255,255,255,.9);padding:1px 5px;border-radius:999px}
+.map-axis.top{top:6px;left:50%;transform:translateX(-50%)}
+.map-axis.bot{bottom:6px;left:50%;transform:translateX(-50%)}
+.map-axis.left{left:8px;top:50%;transform:translateY(-50%)}
+.map-axis.right{right:8px;top:50%;transform:translateY(-50%)}
+.map-ticks{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.map-stage.mode-time .map-ticks{opacity:1}
+.map-stage.mode-time .map-axis.disc{opacity:0}
+.map-tick{position:absolute;bottom:6px;transform:translateX(-50%);font-size:10px;font-weight:600;color:#64748b;background:rgba(255,255,255,.92);padding:1px 6px;border-radius:999px}
+.map-lane{position:absolute;left:10px;transform:translateY(-50%);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;background:rgba(255,255,255,.92);padding:1px 5px;border-radius:999px}
+.mnode{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;transition:left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1),opacity .22s;z-index:3;text-decoration:none}
+.mnode .dot{width:10px;height:10px;border-radius:50%;background:var(--nc,#111);border:2px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.22);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.mnode:hover,.mnode:focus-visible,.mnode.active{z-index:10;outline:none}
+.mnode:hover .dot,.mnode:focus-visible .dot,.mnode.active .dot{transform:scale(1.45);box-shadow:0 0 0 2px #fff,0 0 0 5.5px color-mix(in srgb,var(--nc) 26%,transparent)}
+.mnode.dim{opacity:.15;pointer-events:none}
+.mnode.dim .dot{transform:scale(.75)}
+.mnode.peer .dot{transform:scale(1.12);box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--nc) 20%,transparent)}
+.map-tip{position:absolute;width:264px;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:7px;box-shadow:0 8px 24px rgba(15,23,42,.12);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .22s ease,transform .22s ease,left .3s cubic-bezier(.22,1,.36,1),top .3s cubic-bezier(.22,1,.36,1);z-index:20}
+.map-tip.on{opacity:1;transform:translateY(0)}
+.map-tip img{width:84px;height:52px;object-fit:cover;border-radius:5px;display:block;flex:none;background:var(--soft)}
+.map-tip-body{min-width:0;flex:1}
+.map-tip-top{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.map-tip-cat{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.map-tip-stat{font-size:9.5px;font-weight:600;padding:1px 5px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.map-tip-t{font-size:11.5px;font-weight:600;line-height:1.28;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.flash{outline:2px solid var(--ink);outline-offset:6px;border-radius:8px;transition:outline-color .6s}
+@media(max-width:720px){.map-stage{height:190px}.map-tip{width:216px}.map-tip img{width:64px;height:42px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 44px}
 .card{position:relative;display:flex;flex-direction:column}
 .card[hidden]{display:none}
@@ -86,6 +133,52 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 <main class="main">
   <h1>All Projects</h1>
   <p class="lead">Everything I’ve researched, designed, and shipped — cognitive AI studies, UX/UI products, and Obsidian plugins.</p>
+
+  <section class="map-box" aria-label="Interactive 2D project map">
+    <div class="map-bar">
+      <div class="map-bar-l">
+        <span class="map-title">Project Map</span>
+        <div class="map-legend">
+          <span><i style="background:#4f46e5"></i>Research</span>
+          <span><i style="background:#0d9488"></i>UX/UI</span>
+          <span><i style="background:#d97706"></i>Product</span>
+        </div>
+      </div>
+      <div class="map-modes" role="group" aria-label="Map axis mode">
+        <button type="button" data-mode="discipline" aria-pressed="true">By Discipline</button>
+        <button type="button" data-mode="timeline" aria-pressed="false">By Timeline</button>
+      </div>
+    </div>
+    <div class="map-methods" role="group" aria-label="Filter by HCI methodology">
+      <span class="mlbl">Method</span>
+      <button type="button" data-method="all" aria-pressed="true">All</button>
+      <button type="button" data-method="Cognitive / LLM" aria-pressed="false">Cognitive / LLM</button>
+      <button type="button" data-method="Behavioral Data" aria-pressed="false">Behavioral Data</button>
+      <button type="button" data-method="UX Research" aria-pressed="false">UX Research</button>
+      <button type="button" data-method="Prototyping" aria-pressed="false">Prototyping</button>
+      <button type="button" data-method="Shipped Code" aria-pressed="false">Shipped Code</button>
+      <span class="mcount" id="map-count">16 / 16</span>
+    </div>
+    <div class="map-stage" id="map-stage">
+      <svg class="map-svg" id="map-svg" viewBox="0 0 1000 212" preserveAspectRatio="none"></svg>
+      <span class="map-axis top disc">↑ AI &amp; System Architecture</span>
+      <span class="map-axis bot disc">↓ Human Understanding &amp; Interface</span>
+      <span class="map-axis left disc">← Theory &amp; Research</span>
+      <span class="map-axis right disc">Shipped Engineering →</span>
+      <div class="map-ticks" aria-hidden="true">
+        <span class="map-lane" style="top:22%">Research</span>
+        <span class="map-lane" style="top:52%">UX/UI</span>
+        <span class="map-lane" style="top:80%">Product</span>
+        <span class="map-tick" style="left:16%">2023</span>
+        <span class="map-tick" style="left:38%">2024</span>
+        <span class="map-tick" style="left:60%">2025</span>
+        <span class="map-tick" style="left:86%">2026</span>
+      </div>
+      <div id="map-nodes"></div>
+      <div class="map-tip" id="map-tip" aria-hidden="true"></div>
+    </div>
+  </section>
+
   <div class="filters" role="group" aria-label="Filter projects by category">
     <button type="button" data-cat="all" aria-pressed="true">All (16)</button>
     <button type="button" data-cat="research" aria-pressed="false">Research (6)</button>
@@ -108,90 +201,109 @@ const LABEL = {code:'Code', paper:'Paper', web:'Website', prototype:'Prototype'}
 
 /* Ordered newest -> oldest across all categories */
 const ITEMS = [
-  {cats:['research'], date:'2026-12',
+  {id:'hfpsych', cats:['research'], date:'2026-12', label:'Value Shifts (SNU)', stat:'Ongoing',
+   xy:[17, 25], txy:[91, 18], methods:['Cognitive / LLM','UX Research'],
    img:'images/p/thumb-soon-hfpsych.jpg', meta:'Research · SNU HFPsych · Ongoing',
    title:'Can LLMs Keep Up When a Person’s Priorities Shift?',
    desc:'Designing scenarios and implicit-shift conditions to test whether LLMs track shifting human value priorities.',
    links:[]},
-  {cats:['research'], date:'2026-11-28', slug:'stated-vs-revealed',
+  {id:'stated-vs-revealed', cats:['research'], date:'2026-11-28', slug:'stated-vs-revealed', label:'Stated vs. Revealed', stat:'ρ = 0.21 vs 0.13',
+   xy:[25, 16], txy:[88, 30], methods:['Cognitive / LLM','Behavioral Data'],
    img:'images/p/thumb-stated-vs-revealed-v4.jpg?v=4', meta:'Research · Nov 2026 · In progress',
    title:'Stated vs. Revealed Preferences: What LLMs Read From Users’ Own Words',
    desc:'Probes on Qwen-7B and Llama-8B hidden states recover priorities better than verbal readouts (ρ ≈ 0.21 vs. 0.13); Llama reads negations right only 4%.',
    links:[['code',GH+'llm-personalization']]},
-  {cats:['product'], date:'2026-11-25', slug:'typefold',
+  {id:'typefold', cats:['product'], date:'2026-11-25', slug:'typefold', label:'Typefold', stat:'251 dl · wk 1',
+   xy:[83, 68], txy:[90, 74], methods:['Shipped Code','Prototyping'],
    img:'images/p/thumb-typefold.jpg', meta:'Product · Obsidian Plugin · Nov 2026',
    title:'Typefold: Folders Become Object Types',
    desc:'Folder-driven object types, boards, Home dashboard, and task calendar — 251 downloads in week one.',
    links:[['web','https://community.obsidian.md/plugins/typefold','Website']]},
-  {cats:['product'], date:'2026-11-15', slug:'multi-ai-assistant',
+  {id:'multi-ai-assistant', cats:['product'], date:'2026-11-15', slug:'multi-ai-assistant', label:'Multi-AI Assistant', stat:'4 APIs + 2 CLIs',
+   xy:[78, 22], txy:[87, 86], methods:['Cognitive / LLM','Shipped Code'],
    img:'images/p/thumb-multi-ai-assistant.jpg?v=2', meta:'Product · Obsidian Plugin · 2026',
    title:'Multi-AI Assistant: Ask Your Vault With Any LLM or Local CLI',
    desc:'Vault-grounded chat, quizzes, and flashcards across 4 cloud APIs and 2 local desktop CLIs, with 16 custom pixel-art companion personas.',
    links:[['web','https://community.obsidian.md/plugins/multi-ai-assistant','Website']]},
-  {cats:['product'], date:'2026-11-10', slug:'notion-style-comments',
+  {id:'notion-style-comments', cats:['product'], date:'2026-11-10', slug:'notion-style-comments', label:'Margin Comments', stat:'23 releases',
+   xy:[84, 52], txy:[78, 76], methods:['Shipped Code','Prototyping'],
    img:'images/p/thumb-notion-style-comments.jpg?v=2', meta:'Product · Obsidian Plugin · 2026',
    title:'Notion-Style Comments: Margin Comments & Suggesting Mode',
    desc:'Side-by-side Notion/Linear margin comments and Google Docs-style Suggesting Mode stored inline as plain Markdown HTML comments (23 releases).',
    links:[['web','https://community.obsidian.md/plugins/notion-style-comments','Website']]},
-  {cats:['product'], date:'2026-10', slug:'notion-selection-toolbar',
+  {id:'notion-selection-toolbar', cats:['product'], date:'2026-10', slug:'notion-selection-toolbar', label:'Selection Toolbar', stat:'897 installs',
+   xy:[74, 83], txy:[74, 88], methods:['Shipped Code','Prototyping'],
    img:'images/p/thumb-notion-selection-toolbar.jpg', meta:'Product · Obsidian Plugin · Oct 2026',
    title:'Notion Selection Toolbar',
    desc:'Floating formatting, color, and comment toolbar on text selection — 897 community downloads.',
    links:[['web','https://community.obsidian.md/plugins/notion-selection-toolbar','Website']]},
-  {cats:['research'], date:'2026-09-20', slug:'fit-over-depth',
+  {id:'fit-over-depth', cats:['research'], date:'2026-09-20', slug:'fit-over-depth', label:'Fit Over Depth', stat:'254 = 254 · −14% tok',
+   xy:[42, 16], txy:[80, 18], methods:['Cognitive / LLM','Shipped Code'],
    img:'images/p/thumb-fit-over-depth-v3.jpg?v=4', meta:'Research · CUAI 3rd Place · Jul – Sep 2026',
    title:'Fit Over Depth: Transfer-Appropriate Compression for Long-Context LLM QA',
    desc:'Verbatim maintenance rehearsal + ±1 local coherence repair ties Adaptive-k RAG (254 = 254, 0.439) with 14% fewer tokens.',
    links:[['paper','https://github.com/jiwooroh/fit-over-depth/blob/master/docs/paper/CUAI_하계컨퍼런스_NLP1팀_노지우_shortpaper.pdf','Paper'],['code',GH+'fit-over-depth']]},
-  {cats:['product'], date:'2026-09-01', slug:'extended-base',
+  {id:'extended-base', cats:['product'], date:'2026-09-01', slug:'extended-base', label:'Extended Base', stat:'3,131 installs',
+   xy:[84, 37], txy:[66, 82], methods:['Shipped Code','UX Research'],
    img:'images/p/thumb-extended-base.jpg', meta:'Product · Obsidian Plugin · Jul – Sep 2026',
    title:'Extended Base: Notion-Style Views for Obsidian Bases',
    desc:'List, Board, and Feed views with nested folder groups for Obsidian Bases — 3,131 downloads, 17 releases.',
    links:[['web','https://community.obsidian.md/plugins/extended-base','Website']]},
-  {cats:['research'], date:'2026-08', slug:'beyond-demographics',
+  {id:'beyond-demographics', cats:['research'], date:'2026-08', slug:'beyond-demographics', label:'Beyond Demographics', stat:'cos = 0.07',
+   xy:[22, 41], txy:[74, 32], methods:['Cognitive / LLM','Behavioral Data'],
    img:'images/p/thumb-beyond-demographics-v5.jpg?v=6', meta:'Research · Apr – Aug 2026',
    title:'Beyond Demographics: Do Personas Predict Taste?',
    desc:'Testing Nemotron-Personas-USA on 6,040 MovieLens 1M users: persona prose is nearly orthogonal to SVD taste (cos = 0.07).',
    links:[['code',GH+'nemotron-persona-fidelity'],['code',GH+'beyond-demographics-kr','Korean study code'],['paper',GH+'beyond-demographics-kr/blob/main/ANALYTIC_REPORT.md','Korean study report']]},
-  {cats:['research'], date:'2026-06', slug:'class-agent',
+  {id:'class-agent', cats:['research'], date:'2026-06', slug:'class-agent', label:'Class Agent', stat:'Closed-loop AI',
+   xy:[54, 34], txy:[67, 19], methods:['Cognitive / LLM','Prototyping','UX Research'],
    img:'images/p/thumb-class-agent-v4.jpg?v=9', meta:'Research · HCI/HAI · Mar – Jun 2026',
    title:'Class Agent: Closing the Classroom AI Loop with Configurable Guided Tutoring and Class Insights',
    desc:'Professor-configurable Socratic tutoring for students paired with concept-clustered Class Insights for instructors.',
    links:[]},
-  {cats:['research'], date:'2026-01', slug:'music-popularity',
+  {id:'music-popularity', cats:['research'], date:'2026-01', slug:'music-popularity', label:'Music Popularity', stat:'6,849 tracks',
+   xy:[58, 17], txy:[59, 31], methods:['Behavioral Data','Shipped Code'],
    img:'images/p/thumb-music-popularity-v3.jpg?v=2', meta:'Research · Behavioral Data + App · Dec 2025 – Jan 2026',
    title:'What Drives Music Popularity?: Residual Analysis of Exposure Bias',
    desc:'Residual analysis across 6,849 temporal-split tracks plus a live Sonic Analytics Streamlit companion app.',
    links:[['web','https://sonic-analytics-hit-predictor.streamlit.app','Live Streamlit app']]},
-  {cats:['design'], date:'2025-09', slug:'lucaus',
+  {id:'lucaus', cats:['design'], date:'2025-09', slug:'lucaus', label:'LUCAUS', stat:'110K+ logs',
+   xy:[45, 58], txy:[55, 50], methods:['Behavioral Data','UX Research','Prototyping'],
    img:'images/LUCAUS.png', meta:'UX/UI · Feb – Sep 2025',
    title:'LUCAUS: Keeping the Momentum',
    desc:'Festival web platform serving 21K+ students and behavioral analytics over 110K+ clickstream events.',
    links:[['code',GH+'festival-behavioral-analytics'],['prototype','https://www.figma.com/proto/10t7iQbVVLBba9GV3C7QUO/%EC%B6%95%EC%A0%9C-%EC%82%AC%EC%9D%B4%ED%8A%B8-?node-id=227-5628&starting-point-node-id=227%3A5628&scaling=scale-down&content-scaling=fixed&show-proto-sidebar=1&page-id=28%3A2']]},
-  {cats:['design'], date:'2025-02', slug:'niot-naeot',
+  {id:'niot-naeot', cats:['design'], date:'2025-02', slug:'niot-naeot', label:'Niot Naeot', stat:'300 survey · 45 int.',
+   xy:[31, 74], txy:[42, 57], methods:['UX Research','Prototyping'],
    img:'images/ClosetSwap.png', meta:'UX/UI · Feb 2024 – Feb 2025 · Launched',
    title:'니옷내옷 (Niot Naeot): Swap Clothes, Skip Haggling',
    desc:'Clothing swap app replacing haggling with 7 price-tier badges, mutual likes, and LLM-generated listings.',
    links:[]},
-  {cats:['design'], date:'2024-02', slug:'danim',
+  {id:'danim', cats:['design'], date:'2024-02', slug:'danim', label:'Danim (다님)', stat:'63 interviews',
+   xy:[51, 74], txy:[31, 45], methods:['UX Research','Prototyping'],
    img:'images/Danim.png', meta:'UX/UI · Dec 2023 – Feb 2024 · Launched',
    title:'Danim (다님): AI Travel Curation for Hidden Gems',
    desc:'Conversational AI travel curation shaped by 63 user interviews and 100+ early reviews.',
    links:[['prototype','https://www.figma.com/proto/hV6FxqiifEG2X85qc1tJoG/DANIM?node-id=84-8061&starting-point-node-id=84%3A8061&scaling=contain&content-scaling=responsive&show-proto-sidebar=1&page-id=33%3A2']]},
-  {cats:['design'], date:'2023-11', slug:'friends-image',
+  {id:'friends-image', cats:['design'], date:'2023-11', slug:'friends-image', label:'Friends 3D Quiz', stat:'6+1 3D chars',
+   xy:[43, 86], txy:[23, 59], methods:['Prototyping'],
    img:'images/p/thumb-friends-image.jpg', meta:'UX/UI · 3D Characters · Nov 2023',
    title:'친구들이 생각하는 나는?: How Friends See Me',
    desc:'Shareable social impression quiz featuring 6 original Nomad-sculpted 3D animal characters and tactile mobile UI.',
    links:[]},
-  {cats:['design'], date:'2023-08',
+  {id:'vebe', cats:['design'], date:'2023-08', label:'VEBE', stat:'INCIpedia',
+   xy:[22, 86], txy:[16, 46], methods:['UX Research','Prototyping'],
    img:'images/p/thumb-vebe.jpg', meta:'UX/UI · Web Platform · Jul – Aug 2023',
    title:'VEBE: Vegan Beauty Platform for Foreign Residents in Korea',
    desc:'English-first vegan cosmetics discovery platform featuring INCIpedia ingredient breakdowns, vegan certification badges, and Korean retail links (Olive Young, Sephora, Coupang).',
    links:[]},
 ];
 
+const CAT_COLOR = {research:'#4f46e5', design:'#0d9488', product:'#d97706'};
+const CAT_NAME  = {research:'Research', design:'UX/UI', product:'Product'};
+
 const grid = document.getElementById('projects-grid');
-grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" data-cats="${p.cats.join(' ')}">
+grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" id="card-${p.id}" data-cats="${p.cats.join(' ')}" data-methods="${p.methods.join('|')}">
   <div class="thumb"><img src="${p.img}" alt="" loading="lazy"></div>
   <div class="meta">${p.meta}</div>
   <h2 class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</h2>
@@ -199,20 +311,219 @@ grid.innerHTML = ITEMS.map(p => `<article class="card${p.slug ? ' click' : ''}" 
   ${p.links.length ? `<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>` : ''}
 </article>`).join('');
 
-const applyFilter = cat => {
-  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
+/* ---- Interactive 2D Project Map ---- */
+const stage = document.getElementById('map-stage');
+const svg = document.getElementById('map-svg');
+const nodesWrap = document.getElementById('map-nodes');
+const tip = document.getElementById('map-tip');
+const countEl = document.getElementById('map-count');
+
+let activeCat = 'all';
+let activeMethod = 'all';
+let mapMode = 'discipline';
+let hoveredId = null;
+let spotlightId = null;
+let autoTimer = null;
+
+const getCoords = p => (mapMode === 'timeline' ? p.txy : p.xy);
+const getFocusId = () => hoveredId || (mapMode === 'discipline' ? spotlightId : null);
+
+const renderAxesAndEdges = () => {
+  let html = '';
+  if (mapMode === 'discipline') {
+    html += `<line x1="500" y1="22" x2="500" y2="190" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+    html += `<line x1="24" y1="106" x2="976" y2="106" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  } else {
+    [160, 380, 600, 860].forEach(x => {
+      html += `<line x1="${x}" y1="14" x2="${x}" y2="192" stroke="#e2e8f0" stroke-width="1.1" stroke-dasharray="4 5"/>`;
+    });
+    [76, 142].forEach(y => {
+      html += `<line x1="24" y1="${y}" x2="976" y2="${y}" stroke="#e5e7eb" stroke-width="1"/>`;
+    });
+  }
+  const fid = getFocusId();
+  if (fid) {
+    const src = ITEMS.find(i => i.id === fid);
+    if (src && isMatch(src)) {
+      const [sx, sy] = getCoords(src);
+      const col = CAT_COLOR[src.cats[0]];
+      ITEMS.forEach(p => {
+        if (p.id === src.id) return;
+        const shared = p.methods.some(m => src.methods.includes(m));
+        if (!shared || !isMatch(p)) return;
+        const [tx, ty] = getCoords(p);
+        html += `<line x1="${sx*10}" y1="${sy*2.12}" x2="${tx*10}" y2="${ty*2.12}" stroke="${col}" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+      });
+    }
+  }
+  svg.innerHTML = html;
+};
+
+const isMatch = p => {
+  const catOk = (activeCat === 'all' || p.cats.includes(activeCat));
+  const metOk = (activeMethod === 'all' || p.methods.includes(activeMethod));
+  return catOk && metOk;
+};
+
+nodesWrap.innerHTML = ITEMS.map(p => {
+  const c = CAT_COLOR[p.cats[0]];
+  const href = p.slug ? `projects/${p.slug}.html` : `#card-${p.id}`;
+  return `<a class="mnode" data-id="${p.id}" href="${href}" aria-label="${p.label}: ${p.title}" style="--nc:${c};left:${p.xy[0]}%;top:${p.xy[1]}%"><span class="dot"></span></a>`;
+}).join('');
+
+const nodeEls = Array.from(nodesWrap.querySelectorAll('.mnode'));
+
+const showTip = p => {
+  const c = CAT_COLOR[p.cats[0]];
+  tip.innerHTML = `<img src="${p.img}" alt=""><div class="map-tip-body">
+    <div class="map-tip-top"><span class="map-tip-cat" style="color:${c}">${CAT_NAME[p.cats[0]]}</span><span class="map-tip-stat">${p.stat}</span></div>
+    <div class="map-tip-t">${p.title}</div></div>`;
+  const [x, y] = getCoords(p);
+  const onLeft = x > 54;
+  const sw = stage.clientWidth || 780;
+  const sh = stage.clientHeight || 212;
+  const tw = 264;
+  const th = 72;
+  const px = (x / 100) * sw;
+  const py = (y / 100) * sh;
+  let left = onLeft ? px - tw - 16 : px + 16;
+  left = Math.max(8, Math.min(sw - tw - 8, left));
+  let top = py - th / 2;
+  top = Math.max(8, Math.min(sh - th - 8, top));
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+  tip.style.right = 'auto';
+  tip.style.bottom = 'auto';
+  tip.classList.add('on');
+};
+
+const applyFocus = () => {
+  const fid = getFocusId();
+  const src = fid ? ITEMS.find(i => i.id === fid) : null;
+  if (!src || !isMatch(src)) {
+    tip.classList.remove('on');
+    nodeEls.forEach(n => n.classList.remove('active', 'peer'));
+    renderAxesAndEdges();
+    return;
+  }
+  nodeEls.forEach(n => {
+    const op = ITEMS.find(i => i.id === n.dataset.id);
+    n.classList.toggle('active', op.id === src.id);
+    const shared = op.id !== src.id && isMatch(op) && op.methods.some(m => src.methods.includes(m));
+    n.classList.toggle('peer', shared);
+  });
+  showTip(src);
+  renderAxesAndEdges();
+};
+
+const pickRandomSpotlight = () => {
+  if (mapMode !== 'discipline' || hoveredId) return;
+  const visible = ITEMS.filter(isMatch);
+  if (!visible.length) {
+    spotlightId = null;
+    applyFocus();
+    return;
+  }
+  const pool = visible.length > 1 ? visible.filter(p => p.id !== spotlightId) : visible;
+  spotlightId = pool[Math.floor(Math.random() * pool.length)].id;
+  applyFocus();
+};
+
+const restartAutoSpotlight = () => {
+  if (autoTimer) clearInterval(autoTimer);
+  if (mapMode === 'discipline') {
+    if (!spotlightId || !isMatch(ITEMS.find(i => i.id === spotlightId) || {})) {
+      pickRandomSpotlight();
+    } else {
+      applyFocus();
+    }
+    autoTimer = setInterval(pickRandomSpotlight, 3200);
+  } else {
+    spotlightId = null;
+    applyFocus();
+  }
+};
+
+const positionNodes = () => {
+  stage.classList.toggle('mode-time', mapMode === 'timeline');
+  let vis = 0;
+  nodeEls.forEach(el => {
+    const p = ITEMS.find(i => i.id === el.dataset.id);
+    const [x, y] = getCoords(p);
+    el.style.left = x + '%';
+    el.style.top = y + '%';
+    const ok = isMatch(p);
+    el.classList.toggle('dim', !ok);
+    if (ok) vis++;
+  });
+  countEl.textContent = `${vis} / ${ITEMS.length}`;
+  restartAutoSpotlight();
+};
+
+nodeEls.forEach(el => {
+  const p = ITEMS.find(i => i.id === el.dataset.id);
+  const enter = () => {
+    hoveredId = p.id;
+    applyFocus();
+  };
+  const leave = () => {
+    hoveredId = null;
+    if (mapMode === 'discipline') {
+      spotlightId = p.id;
+      applyFocus();
+    } else {
+      applyFocus();
+    }
+  };
+  el.addEventListener('mouseenter', enter);
+  el.addEventListener('focus', enter);
+  el.addEventListener('mouseleave', leave);
+  el.addEventListener('blur', leave);
+  if (!p.slug) {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const card = document.getElementById(`card-${p.id}`);
+      if (card) {
+        card.scrollIntoView({behavior:'smooth', block:'center'});
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'), 1200);
+      }
+    });
+  }
+});
+
+const syncAll = () => {
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === activeCat ? 'true' : 'false'));
+  document.querySelectorAll('.map-methods button').forEach(b => b.setAttribute('aria-pressed', b.dataset.method === activeMethod ? 'true' : 'false'));
   document.querySelectorAll('.card').forEach(c => {
     const cats = c.dataset.cats.split(' ');
-    c.hidden = (cat !== 'all' && !cats.includes(cat));
+    const mets = c.dataset.methods.split('|');
+    const catOk = (activeCat === 'all' || cats.includes(activeCat));
+    const metOk = (activeMethod === 'all' || mets.includes(activeMethod));
+    c.hidden = !(catOk && metOk);
   });
+  positionNodes();
 };
+
 document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-  applyFilter(b.dataset.cat);
-  history.replaceState(null, '', b.dataset.cat === 'all' ? 'projects.html' : `#${b.dataset.cat}`);
+  activeCat = b.dataset.cat;
+  syncAll();
+  history.replaceState(null, '', activeCat === 'all' ? 'projects.html' : `#${activeCat}`);
 }));
+document.querySelectorAll('.map-methods button').forEach(b => b.addEventListener('click', () => {
+  activeMethod = b.dataset.method;
+  syncAll();
+}));
+document.querySelectorAll('.map-modes button').forEach(b => b.addEventListener('click', () => {
+  mapMode = b.dataset.mode;
+  document.querySelectorAll('.map-modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === mapMode ? 'true' : 'false'));
+  positionNodes();
+}));
+
 const syncHash = () => {
   const h = location.hash.replace('#', '');
-  applyFilter(['research', 'design', 'product'].includes(h) ? h : 'all');
+  activeCat = ['research', 'design', 'product'].includes(h) ? h : 'all';
+  syncAll();
 };
 window.addEventListener('hashchange', syncHash);
 syncHash();
