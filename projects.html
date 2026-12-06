@@ -42,7 +42,7 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* Minimal interactive strip: Hyewon.me-inspired pastel keyword trail + auto-random spotlight */
-.hw-strip{position:relative;height:118px;margin:0 0 24px;border-radius:8px;background:#f5f6f7;overflow:hidden;cursor:default;user-select:none}
+.hw-strip{position:relative;height:118px;margin:0 0 18px;border-radius:8px;background:#f5f6f7;overflow:hidden;cursor:default;user-select:none}
 .hw-pill{position:absolute;padding:4px 11px;border-radius:999px;font:500 11.5px/1.2 "Inter Tight",sans-serif;color:#1f2937;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) scale(.72);opacity:0;animation:hwPill 2.1s cubic-bezier(.22,1,.36,1) forwards;z-index:2}
 @keyframes hwPill{0%{opacity:0;transform:translate(-50%,-50%) scale(.72) rotate(var(--r,0deg))}14%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg))}72%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg))}100%{opacity:0;transform:translate(-50%,-50%) scale(.88) translateY(-4px) rotate(var(--r,0deg))}}
 .hw-spot{position:absolute;left:14px;bottom:12px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border-radius:9px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border:1px solid #e5e7eb;box-shadow:0 4px 14px rgba(15,23,42,.06);text-decoration:none;color:var(--ink);max-width:290px;transition:opacity .28s ease,transform .28s ease,border-color .15s}
@@ -55,7 +55,7 @@ h1{margin:0 0 6px;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:
 .hw-hint{position:absolute;right:12px;bottom:10px;font-size:10px;letter-spacing:.03em;color:#94a3b8;pointer-events:none;z-index:1}
 .card.flash{outline:2px solid var(--ink);outline-offset:6px;border-radius:8px;transition:outline-color .6s}
 @media(max-width:720px){.hw-strip{height:100px}.hw-spot{max-width:224px}.hw-hint{display:none}}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 44px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 44px}
 .card{position:relative;display:flex;flex-direction:column}
 .card[hidden]{display:none}
 .thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin-bottom:14px}
