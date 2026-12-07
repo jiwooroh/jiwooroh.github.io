@@ -166,7 +166,25 @@ section.cont{margin-top:0}
 .donut-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .donut-cap{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.45}
 @media(max-width:760px){.cs-grid,.cs-grid.two,.cs-feature,.zz-body,.zigzag-item.wide-vis .zz-body,.zigzag-item.wide-vis.rev .zz-body{grid-template-columns:1fr!important}.cs-feature.rev .cs-copy,.cs-feature.rev .cs-stage,.zigzag-item.rev .zz-phone,.zigzag-item.rev .zz-copy{order:unset}.zz-phone,.zigzag-item.rev .zz-phone{justify-content:flex-start}.ui-grid-3x2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-:root{--accent:#d81e5b;--accent-soft:#fcebf1}</style></head><body>
+:root{--accent:#d81e5b;--accent-soft:#fcebf1}/* price-tier picker (rebuilt from the app) */
+.pt-card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px 16px;font-family:"Pretendard","Inter",system-ui,sans-serif}
+.pt-q{font-size:17px;font-weight:700;color:#111;letter-spacing:-.02em}
+.pt-sub{font-size:12px;color:#6b7280;margin-top:4px}
+.pt-track{position:relative;display:flex;justify-content:space-between;align-items:center;margin:30px 6px 0;height:44px}
+.pt-line{position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#e3e7ee}
+.pt-badge{position:relative;width:38px;height:38px;padding:0;border:0;background:none;cursor:pointer;opacity:.42;transform:scale(.92);transition:opacity .35s,transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s}
+.pt-badge svg{width:100%;height:100%;display:block;overflow:visible}
+.pt-scallop{fill:var(--c);opacity:.35}
+.pt-core{fill:var(--c)}
+.pt-badge.on{opacity:1;transform:scale(1.18);filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--c) 45%,transparent))}
+.pt-bubble-row{position:relative;height:66px;margin:12px 6px 0}
+.pt-bubble{position:absolute;top:10px;transform:translateX(-50%);background:#e3e7ee;color:#1f2937;border-radius:8px;padding:7px 12px;font-size:12.5px;line-height:1.35;text-align:center;white-space:nowrap;transition:left .4s cubic-bezier(.65,0,.35,1)}
+.pt-bubble:before{content:"";position:absolute;left:50%;top:-7px;margin-left:calc(-7px + var(--tip,0px));border:7px solid transparent;border-top:0;border-bottom-color:#e3e7ee}
+.pt-bubble.swap{animation:ptpop .4s}
+@keyframes ptpop{0%{opacity:.2}100%{opacity:1}}
+.pt-note{font-size:11.5px;color:var(--mute);margin-top:2px}
+@media(prefers-reduced-motion:reduce){.pt-badge,.pt-bubble{transition:none}}
+</style></head><body>
 <div class="shell">
 <aside class="side"><a class="name" href="../">Jiwoo Roh</a>
 <nav class="snav"><a href="../#top">About</a><a href="../#research">Research</a><a href="../#design" class="on">UX/UI</a><a href="../#product">Product</a><a href="../#experience">Experience</a><span class="sep" aria-hidden="true"></span><a class="sub" href="../projects.html">All Projects ↗</a><a class="sub" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
@@ -210,32 +228,50 @@ section.cont{margin-top:0}
 </div>
 </section>
 
-<section><div class="cs-kicker">03 · Design Solutions</div><h2>Three Targeted Mechanisms for Frictionless Swaps</h2>
+<section><div class="cs-kicker">03 · Design Solutions</div><h2>Three Blockers, Three Fixes</h2>
+<p>Each fix answers one blocker from the interviews. For each one, the idea comes first, then the screen that shipped.</p>
 
-<div class="cs-feature rev">
-  <div class="cs-copy">
-    <div class="cs-kicker">Solution 01 · Like-to-Connect</div>
+<div class="zigzag-item rev wide-vis">
+  <div class="zz-head">
+    <div class="cs-kicker">Blocker 01 · Low trust &amp; ghosting → Like-to-Match</div>
     <h3>Mutual likes open a swap-ready chat without waiting</h3>
-    <p>Instead of cold DMs, users tap a heart on items they genuinely want. When two people like items in each other’s closets within the same tier, the app opens a chat that is immediately ready to swap—anchoring the connection on shared taste rather than seller profiles.</p>
   </div>
-  <div class="cs-stage">
-    <figure class="wide-in"><img src="../images/p/ni-connect.jpg" alt="Before: cold messages and waiting. After: a mutual like opens a chat, no waiting on replies." loading="lazy"><figcaption>Before (cold DMs and ghosting) vs. After (mutual like opens a swap-ready chat).</figcaption></figure>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-match.png" alt="Like-to-match flow: tapping a heart triggers an instant match alert banner leading directly into swap chat" loading="lazy"></div></div>
+    <div class="zz-copy"><p>Instead of cold “is this still available?” messages, users tap a heart on items they want. When a peer likes your item, a toast invites you to browse their closet in one tap, and when two people like items in each other’s closets within the same tier, the app opens a chat that is ready to swap. The connection starts from shared taste, not from waiting on a stranger’s reply.</p></div>
   </div>
+  <figure class="wide-in" style="margin-top:26px"><img src="../images/p/ni-connect.jpg" alt="Before: cold messages and waiting. After: a mutual like opens a chat, no waiting on replies." loading="lazy"><figcaption>Before (cold DMs and ghosting) vs. after (a mutual like opens a swap-ready chat).</figcaption></figure>
 </div>
 
-<div class="cs-feature text-only">
-  <div class="cs-copy">
-    <div class="cs-kicker">Solution 02 · Price-Tier Badges</div>
+<div class="zigzag-item">
+  <div class="zz-head">
+    <div class="cs-kicker">Blocker 02 · Price ambiguity → Seven Price Tiers</div>
     <h3>Seven color-coded tiers replace awkward haggling</h3>
-    <p>Every item carries one color-coded badge representing its value band (from ≤10k to 100k+ KRW). Swaps clear automatically when both sides offer matching badge counts and colors—turning “is this fair?” into a one-glance visual check backed by a shared swap receipt.</p>
+  </div>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="pt-card" id="ptCard">
+      <div class="pt-q">옷의 가격을 얼마로 설정할까요?</div>
+      <div class="pt-sub">*설정한 가격대와 동일한 가격대의 옷으로만 교환 가능합니다.</div>
+      <div class="pt-track"><div class="pt-line"></div><button type="button" class="pt-badge" style="--c:#4fd8a8" data-r="~₩10,000" aria-label="Tier 1: ~₩10,000"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="pt-badge" style="--c:#f2cc3a" data-r="₩10,000~₩20,000" aria-label="Tier 2: ₩10,000~₩20,000"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="pt-badge" style="--c:#fd245e" data-r="₩20,000~₩30,000" aria-label="Tier 3: ₩20,000~₩30,000"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="pt-badge" style="--c:#7c86ef" data-r="₩30,000~₩40,000" aria-label="Tier 4: ₩30,000~₩40,000"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="pt-badge" style="--c:#c25cf0" data-r="₩40,000~₩50,000" aria-label="Tier 5: ₩40,000~₩50,000"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="pt-badge" style="--c:#9aa5b5" data-r="₩50,000~₩100,000" aria-label="Tier 6: ₩50,000~₩100,000"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="pt-badge" style="--c:#5f6775" data-r="₩100,000~" aria-label="Tier 7: ₩100,000~"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="pt-scallop" d="M38.60,20.00 L37.05,22.25 L37.97,24.81 L35.89,26.58 L36.11,29.30 L33.65,30.47 L33.15,33.15 L30.47,33.65 L29.30,36.11 L26.58,35.89 L24.81,37.97 L22.25,37.05 L20.00,38.60 L17.75,37.05 L15.19,37.97 L13.42,35.89 L10.70,36.11 L9.53,33.65 L6.85,33.15 L6.35,30.47 L3.89,29.30 L4.11,26.58 L2.03,24.81 L2.95,22.25 L1.40,20.00 L2.95,17.75 L2.03,15.19 L4.11,13.42 L3.89,10.70 L6.35,9.53 L6.85,6.85 L9.53,6.35 L10.70,3.89 L13.42,4.11 L15.19,2.03 L17.75,2.95 L20.00,1.40 L22.25,2.95 L24.81,2.03 L26.58,4.11 L29.30,3.89 L30.47,6.35 L33.15,6.85 L33.65,9.53 L36.11,10.70 L35.89,13.42 L37.97,15.19 L37.05,17.75Z"/><circle cx="20" cy="20" r="13.2" class="pt-core"/><circle cx="20" cy="20" r="11.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/><circle cx="20" cy="15" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M20 17.6v1.4L13.5 24.4h13L20 19" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div>
+      <div class="pt-bubble-row"><div class="pt-bubble" id="ptBubble">₩20,000<br>~₩30,000</div></div>
+      <div class="pt-note">Rebuilt from the app’s tier picker. Tiers cycle on their own; tap one to pick it.</div>
+    </div></div>
+    <div class="zz-copy"><p>Every item carries one color-coded badge for its value band, from under ₩10,000 to over ₩100,000, and an item can only be swapped for one in the same band. “Is this fair?” becomes a one-glance color check instead of a negotiation in chat.</p></div>
+  </div>
+  <div class="zz-body" style="margin-top:30px">
+    <div class="zz-copy"><p>At swap time, both sides see their paired items and matching badges side by side on one calm confirmation screen, backed by a shared swap receipt.</p></div>
+    <div class="zz-phone" style="justify-content:flex-end"><div class="ui-plain" style="max-width:320px"><img src="../images/ui-clean/ni-feat-swap.png?v=2" alt="Side-by-side verified tier swap cards showing matching pink badges" loading="lazy"></div></div>
   </div>
 </div>
 
-<div class="cs-feature text-only">
-  <div class="cs-copy">
-    <div class="cs-kicker">Solution 03 · LLM Listing Assistant</div>
+<div class="zigzag-item wide-vis">
+  <div class="zz-head">
+    <div class="cs-kicker">Blocker 03 · Listing fatigue → One-Link Listing</div>
     <h3>Paste one link or item name; AI drafts the full post</h3>
-    <p>Because interviewees abandoned listings when faced with blank forms, an LLM drafts the title and structured product details from a single shop URL or item name. The owner only adds a quick condition note and publishes—cutting listing effort from minutes to seconds.</p>
+  </div>
+  <div class="zz-body">
+    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-url.png" alt="Three-step URL auto-listing flow: copy from resale app, paste link, and AI auto-fills title, color chips, and category" loading="lazy"></div></div>
+    <div class="zz-copy"><p>Interviewees abandoned listings when faced with blank forms. Users paste an existing marketplace link (e.g., Karrot or a shopping mall) or an item name, and an LLM drafts the title and pre-selects color and category chips. The owner only adds a quick condition note and publishes, cutting listing effort from minutes to seconds.</p></div>
   </div>
 </div>
 </section>
@@ -245,14 +281,10 @@ section.cont{margin-top:0}
 <figure><img src="../images/p/ni-flow.jpg" alt="Two users, one swap: what each person does, and what the app carries between them." loading="lazy"><figcaption>End-to-end two-user swap flow connecting closet setup, mutual matching, tier verification, and badge receipts.</figcaption></figure>
 <p style="margin-top:26px"><b>Communicating with developers:</b> At the engineering team’s request, I organized the entire Figma screen library directly along these user flows—connecting every state transition with color-coded arrows and inline behavior specs so developers could implement edge cases without ambiguity.</p>
 <figure style="margin-top:12px"><img src="../images/p/ni-figma-handoff.jpg" alt="Full Figma UI canvas for Niot Naeot organized along user flows with directional arrows and inline engineering annotations." loading="lazy"><figcaption>Developer handoff canvas: all screens laid out along user flows with color-coded transition arrows and inline specs.</figcaption></figure>
-</section>
-
-<section><div class="cs-kicker">05 · Key Feature Highlights</div><h2>Core Mechanisms Inside the App</h2>
-<p>Zooming directly into each core interaction—taste-curated swap recommendations, like-to-match conversion, zero-effort listing, and verified price-tier swaps.</p>
 
 <div class="zigzag-item">
   <div class="zz-head">
-    <div class="cs-kicker">Feature 01 · Taste-Curated Recommendation</div>
+    <div class="cs-kicker">Supporting feature · Taste-Curated Recommendation</div>
     <h3>Surface peer items most likely to match your closet</h3>
   </div>
   <div class="zz-body">
@@ -260,42 +292,9 @@ section.cont{margin-top:0}
     <div class="zz-copy"><p>Instead of dumping users into unsorted resale feeds, Niot Naeot pairs each user’s stated style preferences and closet pieces to recommend peer items with the highest swap probability—with matching tier badges visible right on every card.</p></div>
   </div>
 </div>
-
-<div class="zigzag-item rev wide-vis">
-  <div class="zz-head">
-    <div class="cs-kicker">Feature 02 · Like-to-Match</div>
-    <h3>Liking a post signals mutual interest—boosting swap completion</h3>
-  </div>
-  <div class="zz-body">
-    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-match.png" alt="Like-to-match flow: tapping a heart triggers an instant match alert banner leading directly into swap chat" loading="lazy"></div></div>
-    <div class="zz-copy"><p>Tapping a heart replaces cold “is this still available?” messages. When a peer likes your item, an immediate toast invites you to browse their closet in one tap, turning mutual likes straight into high-intent swap chats and higher trade completion rates.</p></div>
-  </div>
-</div>
-
-<div class="zigzag-item wide-vis">
-  <div class="zz-head">
-    <div class="cs-kicker">Feature 03 · One-Link AI Auto-Listing</div>
-    <h3>Paste a marketplace URL—AI drafts title, colors, and tags</h3>
-  </div>
-  <div class="zz-body">
-    <div class="zz-phone"><div class="ui-plain"><img src="../images/ui-clean/ni-feat-url.png" alt="Three-step URL auto-listing flow: copy from resale app, paste link, and AI auto-fills title, color chips, and category" loading="lazy"></div></div>
-    <div class="zz-copy"><p>To eliminate blank-form listing fatigue found across 45 interviews, users simply paste an existing marketplace link (e.g., Karrot or shopping malls). AI extracts photos, drafts the title, and pre-selects color and category chips—cutting upload time from minutes to seconds.</p></div>
-  </div>
-</div>
-
-<div class="zigzag-item rev">
-  <div class="zz-head">
-    <div class="cs-kicker">Feature 04 · Verified Tier Swap</div>
-    <h3>Side-by-side badge parity replaces awkward price haggling</h3>
-  </div>
-  <div class="zz-body">
-    <div class="zz-phone"><div class="ui-plain" style="max-width:320px"><img src="../images/ui-clean/ni-feat-swap.png?v=2" alt="Side-by-side verified tier swap cards showing matching pink badges" loading="lazy"></div></div>
-    <div class="zz-copy"><p>Both sides review their paired items and matching color-coded price-tier badges on one calm confirmation screen—turning fair-value checking into a single visual glance.</p></div>
-  </div>
-</div>
 </section>
 
-<section><div class="cs-kicker">06 · Full UI Showcase</div><h2>Launched Screens at a Glance</h2>
+<section><div class="cs-kicker">05 · Full UI Showcase</div><h2>Launched Screens at a Glance</h2>
 <div class="ui-grid-3x2">
   <div class="ui-screen"><img src="../images/ui-clean/ni-1.png" alt="Niot Naeot Home screen" loading="lazy"></div>
   <div class="ui-screen"><img src="../images/ui-clean/ni-2.png" alt="Niot Naeot Taste-curated swap recommendations" loading="lazy"></div>
@@ -306,7 +305,7 @@ section.cont{margin-top:0}
 </div>
 </section>
 
-<section><div class="cs-kicker">07 · Outcome &amp; Reflection</div><h2>Shipping Live—and Pivot Toward Data &amp; AI</h2>
+<section><div class="cs-kicker">06 · Outcome &amp; Reflection</div><h2>Shipping Live—and Pivot Toward Data &amp; AI</h2>
 <div class="cs-grid two">
   <div class="cs-card"><span class="num">LAUNCHED PRODUCT</span><h3>Full-cycle startup delivery</h3><p>Shipped to live users with Like-to-Connect matching, seven price-tier badges, URL-based AI listing, and taste-based closet discovery.</p></div>
   <div class="cs-card"><span class="num">PERSONAL REFLECTION</span><h3>From interface fixes to behavioral evidence</h3><p>Shipping live showed me I could solve a defined UI problem well, yet still needed deeper behavioral evidence to explain <i>why</i> users adopt a service—directly motivating my move into behavioral data and AI research.</p></div>
@@ -353,6 +352,28 @@ section.cont{margin-top:0}
   } else {
     run();
   }
+})();
+</script>
+<script>
+(() => {
+  const card = document.getElementById('ptCard'); if (!card) return;
+  const bs = [...card.querySelectorAll('.pt-badge')], bub = document.getElementById('ptBubble'), row = card.querySelector('.pt-bubble-row');
+  let i = 2, timer = null, hold = false;
+  function pick(k) {
+    i = k; bs.forEach((b, j) => b.classList.toggle('on', j === k));
+    const r = bs[k].dataset.r, m = r.match(/^(₩[\d,]+)(~.+)$/);
+    bub.innerHTML = m ? m[1] + '<br>' + m[2] : r;
+    const br = bs[k].getBoundingClientRect(), rr = row.getBoundingClientRect();
+    const half = bub.offsetWidth / 2, x = br.left + br.width / 2 - rr.left;
+    bub.style.left = Math.max(half, Math.min(rr.width - half, x)) + 'px';
+    bub.style.setProperty('--tip', (x - Math.max(half, Math.min(rr.width - half, x))) + 'px');
+    bub.classList.remove('swap'); void bub.offsetWidth; bub.classList.add('swap');
+  }
+  const run = () => { clearInterval(timer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(() => { if (!hold) pick((i + 1) % bs.length); }, 1400); };
+  bs.forEach((b, j) => b.addEventListener('click', () => { pick(j); run(); }));
+  card.addEventListener('pointerenter', () => hold = true); card.addEventListener('pointerleave', () => hold = false);
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? run() : clearInterval(timer))).observe(card);
+  addEventListener('resize', () => pick(i)); requestAnimationFrame(() => pick(i));
 })();
 </script>
 </body></html>
