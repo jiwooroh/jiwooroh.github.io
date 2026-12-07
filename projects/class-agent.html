@@ -213,10 +213,9 @@ section.cont{margin-top:0}
 <p>Many students hesitate to ask questions during lectures for fear that peers already understand the material. General-purpose AI tools make readings feel clearer in the moment, yet they create an <b>illusion of competence</b>: students feel confident after reading a fluent answer without retaining the reasoning or recognizing which underlying concepts remain shaky. Over time, that disconnect breeds disengagement and isolation.</p>
 <figure class="full"><img src="../images/p/ca-flow-student.jpg" alt="Student-perspective 5-step user flow: Pick Course → Guard + RAG → Guided Hints → Learning Trail → Weak Drills." loading="lazy"><figcaption>Student-perspective user flow: low-stakes questions pass through course policy guards and slide-grounded RAG to return Socratic steps, logging privately to the Learning Trail and generating targeted drills on weak concepts.</figcaption></figure>
 
-<dl class="rows">
-  <div><dt>The professor’s voice</dt><dd>General LLMs often contradict an instructor’s terminology, cite unclear sources, or hallucinate. To prevent off-syllabus drift, the tutor grounds every response via RAG strictly in the professor’s uploaded materials — PDFs, slides, and recorded audio (e.g., <code>Lecture 1_What is a Data Structure?.pdf</code>).</dd></div>
-  <div><dt>Guides instead of answering</dt><dd>Ready-made answers feel clear without building retention. Instead of handing over a solution, the tutor responds with Socratic hints and follow-up questions calibrated to the professor’s rules. When a student asks about the difference between a <i>heap tree</i> and a <i>binary search tree (BST)</i>, the tutor tags the turn as <code>Concept Exploration</code> and asks the student to recall BST insertion rules first before bridging to heaps — while keeping individual chats strictly private.</dd></div>
-</dl>
+<h3>A tutor in the professor’s voice</h3>
+<p><b>The professor’s voice.</b> General LLMs often contradict an instructor’s terminology, cite unclear sources, or hallucinate. To prevent off-syllabus drift, the tutor grounds every response via RAG strictly in the professor’s uploaded materials — PDFs, slides, and recorded audio (e.g., <code>Lecture 1_What is a Data Structure?.pdf</code>).</p>
+<p><b>Guides instead of answering.</b> Ready-made answers feel clear without building retention. Instead of handing over a solution, the tutor responds with Socratic hints and follow-up questions calibrated to the professor’s rules. When a student asks about the difference between a <i>heap tree</i> and a <i>binary search tree (BST)</i>, the tutor tags the turn as <code>Concept Exploration</code> and asks the student to recall BST insertion rules first before bridging to heaps — while keeping individual chats strictly private.</p>
 <div class="ca-gal">
   <div class="ca-gal-item narrow">
     <div class="ca-gal-head"><span class="ca-num">01</span><h3>Professor Voice Tutor · Socratic Guidance</h3></div>
@@ -243,9 +242,8 @@ section.cont{margin-top:0}
 <p>As AI use spreads, instructors face a widening <b>visibility gap</b>: fewer questions reach office hours or lecture halls, and polished AI-assisted homework obscures whether students genuinely grasped the material or respected course policies. Class Agent splits the faculty workflow into two clear controls — shaping how the tutor behaves before study, and reading class-level understanding afterward.</p>
 <figure class="full"><img src="../images/p/ca-flow-professor.jpg" alt="Professor-perspective 5-step closed-loop user flow: Upload Files → Set Guardrails → Publish Agent → Class Insights → Tune Next Class." loading="lazy"><figcaption>Professor-perspective closed-loop flow: instructors ground the tutor in course materials, configure guardrails, and review anonymized class-level hotspots and misconception alerts to reshape the next lecture and hint rules.</figcaption></figure>
 
-<dl class="rows">
-  <div><dt>Shape the tutor</dt><dd>Because AI cannot be banned outright, 57% of faculty prefer setting explicit pedagogical boundaries. In Agent Config, professors upload lecture files (PDF, PPT, audio), toggle two guardrails — <b>prohibit direct answers in exam scope</b> and <b>allow/block external general knowledge</b> — drag a continuous <b>Hint level</b> slider (<i>Hints only</i> → <i>Including solutions</i>), and pick a <b>Response style</b> (<i>Socratic method</i>, <i>Explanation-focused</i>, or <i>Short hint</i>) injected dynamically into every tutor reply.</dd></div>
-</dl>
+<h3>Shape the tutor</h3>
+<p>Because AI cannot be banned outright, 57% of faculty prefer setting explicit pedagogical boundaries. In Agent Config, professors upload lecture files (PDF, PPT, audio), toggle two guardrails — <b>prohibit direct answers in exam scope</b> and <b>allow/block external general knowledge</b> — drag a continuous <b>Hint level</b> slider (<i>Hints only</i> → <i>Including solutions</i>), and pick a <b>Response style</b> (<i>Socratic method</i>, <i>Explanation-focused</i>, or <i>Short hint</i>) injected dynamically into every tutor reply.</p>
 <div class="ca-gal-grid">
   <div class="ca-gal-item">
     <div class="ca-gal-head"><span class="ca-num">01</span><h3>Course Material Grounding</h3></div>
@@ -264,9 +262,8 @@ section.cont{margin-top:0}
   </div>
 </div>
 
-<dl class="rows">
-  <div><dt>Read the class</dt><dd>Finished assignments no longer show where a class is struggling, yet monitoring private chats would deter candid questions. Keeping individual logs private, Class Insights surfaces aggregated weekly KPIs (<code>247</code> total questions, top confusing concept <code>BST</code>, <code>31%</code> inferential questions, and <code>4 students</code> with zero activity), ranked concept hotspots (<code>BST 58</code>, <code>Binary Tree 31</code>, <code>Linked List 22</code>, <code>Pointer 14</code>), and clustered <b>Recurring Misconceptions</b> (<i>Difference Between BST and Heap Trees — 12 students</i>; <i>FIFO, LIFO, MLFQ — 8 students</i>) linked directly to <b>Next Lecture Improvement Points</b>.</dd></div>
-</dl>
+<h3>Read the class</h3>
+<p>Finished assignments no longer show where a class is struggling, yet monitoring private chats would deter candid questions. Keeping individual logs private, Class Insights surfaces aggregated weekly KPIs (<code>247</code> total questions, top confusing concept <code>BST</code>, <code>31%</code> inferential questions, and <code>4 students</code> with zero activity), ranked concept hotspots (<code>BST 58</code>, <code>Binary Tree 31</code>, <code>Linked List 22</code>, <code>Pointer 14</code>), and clustered <b>Recurring Misconceptions</b> (<i>Difference Between BST and Heap Trees — 12 students</i>; <i>FIFO, LIFO, MLFQ — 8 students</i>) linked directly to <b>Next Lecture Improvement Points</b>.</p>
 <div class="ca-gal">
   <div class="ca-gal-item">
     <div class="ca-gal-head"><span class="ca-num">04</span><h3>Class Insights Dashboard</h3></div>
