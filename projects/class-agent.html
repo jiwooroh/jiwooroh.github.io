@@ -170,7 +170,7 @@ section.cont{margin-top:0}
 </div>
 </section>
 
-<section><h2>Problem &amp; before–after shift</h2>
+<section><h2>Problem: an open loop</h2>
 <p>In a global survey of <b>1,600+ faculty across 28 countries</b>, <b>82%</b> worry students are becoming over-reliant on AI, yet <b>57%</b> prefer setting explicit boundaries over blanket bans. <b><u>Banning AI is not enough; the classroom workflow itself has to shift from an open-loop answer machine to a closed feedback loop.</u></b></p>
 <figure class="full"><img src="../images/p/ca-before-after-v2.jpg?v=8" alt="Before vs. After user flow comparing unconstrained general-LLM coursework use (broken feedback loop) against Class Agent's professor-led, privacy-preserving closed learning loop." loading="lazy"><figcaption>Before vs. After user flow: replacing open-loop answer retrieval with a lecture-grounded, privacy-preserving feedback loop back into the next lecture.</figcaption></figure>
 <dl class="rows">
@@ -179,8 +179,22 @@ section.cont{margin-top:0}
 </dl>
 </section>
 
-<section><h2>Service &amp; system design: UML architecture &amp; four-stage loop</h2>
+<section><h2>Why existing tools fall short</h2>
+<p>No off-the-shelf platform closes the loop on its own: each covers one part, grounding, pedagogy or visibility, but not all three.</p>
+<table class="tbl">
+  <thead><tr><th>Tool</th><th>Source Grounding</th><th>Pedagogical Mode</th><th>Visibility into Understanding</th></tr></thead>
+  <tbody>
+    <tr><td><b>ChatGPT</b></td><td>Source unclear; prone to hallucination outside course scope</td><td>Hands out direct answers immediately</td><td>No structured record of concept gaps or misconceptions</td></tr>
+    <tr><td><b>Khan Academy</b></td><td>Generic curriculum; no instructor-specific materials</td><td>Fixed exercises not tuned to course rules</td><td>Professor cannot see class-level comprehension gaps</td></tr>
+    <tr><td><b>LearningX (LMS)</b></td><td>Static course files and announcements</td><td>Hard to ask questions in real time while studying</td><td>No diagnostic view of individual confusion or turn effort</td></tr>
+    <tr class="hi"><td><b>Class Agent</b></td><td>RAG over the professor’s own lecture PDFs, slides &amp; audio</td><td>Guides with Socratic hints tuned by the professor</td><td>Private Learning Trail for students + aggregated class dashboard for faculty</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section><h2>System design: a four-stage loop</h2>
 <p>Because Creative Design emphasized rigorous <b>service and system design</b> before implementation, we formalized actor boundaries, shared backend dependencies, and privacy rules across a four-stage loop before prototyping the Figma UI.</p>
+<figure class="full"><img src="../images/p/ca-flow-v2.jpg?v=8" alt="Dual-role system loop and privacy boundary redrawn from the team’s Visual Paradigm UML activity diagrams." loading="lazy"><figcaption>End-to-end dual-role system flow redrawn from our Visual Paradigm UML activity diagrams: the professor lane uploads lecture materials (PDF, PPT, audio) and configures dynamic prompt guardrails into the Course Vector DB, while the private student lane runs rule checks, RAG retrieval, Socratic guidance, and Learning Trail drills; only anonymized concept signals cross the privacy boundary back to the Professor Insight Dashboard. The clickable Figma prototype demonstrates the full interaction loop; the RAG Vector DB and dynamic-prompt agent backend are specified in the system report rather than live-deployed.</figcaption></figure>
 <dl class="rows">
   <div><dt>Stage 1 · Set rules</dt><dd>In <b>Agent Config</b>, uploaded PDFs, slides, and audio index into the Course Vector DB while four rule controls (<i>External sources</i>, <i>Exam-scope direct-answer block</i>, <i>Hint slider</i>, <i>Response style</i>) compile into a dynamic system prompt.</dd></div>
   <div><dt>Stage 2 · Ask &amp; retrieve</dt><dd>Student queries pass through policy guardrails first, retrieve strictly from the professor’s Course Vector DB via <b>RAG</b>, and return calibrated Socratic cues cited to lecture slides.</dd></div>
@@ -191,17 +205,8 @@ section.cont{margin-top:0}
 <figure class="full"><img src="../images/p/ca-usecase-v3.jpg?v=1" alt="UML Use Case Diagram showing Pre-Login User, Student, and Professor actors connected to shared AI Agent Core Services (Course Vector DB, Learning Data Analysis, RAG Answer Generation) via include and extend relationships." loading="lazy"><figcaption><b>UML Use Case Architecture:</b> actors, system boundary, and <code>«include»</code> / <code>«extend»</code> dependencies linking student tutoring and Learning Trail workflows with professor configuration and class-level diagnostics.</figcaption></figure>
 <p>To verify how dynamic prompt policies and privacy boundaries behave step by step, we modeled both roles as two-swimlane <b>UML Activity Diagrams</b> (<i>User ↔ System / AI Agent</i>). In the student swimlane, each query branches on the professor’s external-source rule before applying exam-scope limits and updating the personal Learning Trail, while weakness analysis loops into auto-graded practice drills. In the professor swimlane, material edits immediately re-index the Course Vector DB and policy edits compile a new dynamic system prompt, while Class Insights aggregates anonymized logs to flag weak concepts and silent students.</p>
 <figure class="full"><img src="../images/p/ca-activity-v3.jpg?v=1" alt="Dual-role UML swimlane activity diagrams for Student vs. System and Professor vs. System showing external-source checks, exam-scope guardrails, auto-graded practice loops, Vector DB re-indexing, and anonymized class aggregation." loading="lazy"><figcaption><b>Dual-role swimlane activity flows:</b> (a) Student ↔ System flow detailing external-source branching, Socratic policy filtering, and weakness-to-practice loops; (b) Professor ↔ System flow detailing Vector DB sync, dynamic prompt compilation, and privacy-preserving class aggregation.</figcaption></figure>
-<p>Mapping this loop against existing tools clarifies why no off-the-shelf platform solved the problem on its own:</p>
-<table class="tbl">
-  <thead><tr><th>Tool</th><th>Source Grounding</th><th>Pedagogical Mode</th><th>Visibility into Understanding</th></tr></thead>
-  <tbody>
-    <tr><td><b>ChatGPT</b></td><td>Source unclear; prone to hallucination outside course scope</td><td>Hands out direct answers immediately</td><td>No structured record of concept gaps or misconceptions</td></tr>
-    <tr><td><b>Khan Academy</b></td><td>Generic curriculum; no instructor-specific materials</td><td>Fixed exercises not tuned to course rules</td><td>Professor cannot see class-level comprehension gaps</td></tr>
-    <tr><td><b>LearningX (LMS)</b></td><td>Static course files and announcements</td><td>Hard to ask questions in real time while studying</td><td>No diagnostic view of individual confusion or turn effort</td></tr>
-    <tr class="hi"><td><b>Class Agent</b></td><td>RAG over the professor’s own lecture PDFs, slides &amp; audio</td><td>Guides with Socratic hints tuned by the professor</td><td>Private Learning Trail for students + aggregated class dashboard for faculty</td></tr>
-  </tbody>
-</table>
-<figure class="full"><img src="../images/p/ca-flow-v2.jpg?v=8" alt="Dual-role system loop and privacy boundary redrawn from the team’s Visual Paradigm UML activity diagrams." loading="lazy"><figcaption>End-to-end dual-role system flow redrawn from our Visual Paradigm UML activity diagrams: the professor lane uploads lecture materials (PDF, PPT, audio) and configures dynamic prompt guardrails into the Course Vector DB, while the private student lane runs rule checks, RAG retrieval, Socratic guidance, and Learning Trail drills; only anonymized concept signals cross the privacy boundary back to the Professor Insight Dashboard. The clickable Figma prototype demonstrates the full interaction loop; the RAG Vector DB and dynamic-prompt agent backend are specified in the system report rather than live-deployed.</figcaption></figure>
+
+
 </section>
 
 <section><h2>For students: a tutor that makes me think</h2>
@@ -209,8 +214,8 @@ section.cont{margin-top:0}
 <figure class="full"><img src="../images/p/ca-flow-student.jpg" alt="Student-perspective 5-step user flow: Pick Course → Guard + RAG → Guided Hints → Learning Trail → Weak Drills." loading="lazy"><figcaption>Student-perspective user flow: low-stakes questions pass through course policy guards and slide-grounded RAG to return Socratic steps, logging privately to the Learning Trail and generating targeted drills on weak concepts.</figcaption></figure>
 
 <dl class="rows">
-  <div><dt>01 · Professor Voice Tutor</dt><dd>General LLMs often contradict an instructor’s terminology, cite unclear sources, or hallucinate. To prevent off-syllabus drift, the tutor grounds every response via RAG strictly in the professor’s uploaded materials — PDFs, slides, and recorded audio (e.g., <code>Lecture 1_What is a Data Structure?.pdf</code>).</dd></div>
-  <div><dt>02 · Guides instead of answering</dt><dd>Ready-made answers feel clear without building retention. Instead of handing over a solution, the tutor responds with Socratic hints and follow-up questions calibrated to the professor’s rules. When a student asks about the difference between a <i>heap tree</i> and a <i>binary search tree (BST)</i>, the tutor tags the turn as <code>Concept Exploration</code> and asks the student to recall BST insertion rules first before bridging to heaps — while keeping individual chats strictly private.</dd></div>
+  <div><dt>The professor’s voice</dt><dd>General LLMs often contradict an instructor’s terminology, cite unclear sources, or hallucinate. To prevent off-syllabus drift, the tutor grounds every response via RAG strictly in the professor’s uploaded materials — PDFs, slides, and recorded audio (e.g., <code>Lecture 1_What is a Data Structure?.pdf</code>).</dd></div>
+  <div><dt>Guides instead of answering</dt><dd>Ready-made answers feel clear without building retention. Instead of handing over a solution, the tutor responds with Socratic hints and follow-up questions calibrated to the professor’s rules. When a student asks about the difference between a <i>heap tree</i> and a <i>binary search tree (BST)</i>, the tutor tags the turn as <code>Concept Exploration</code> and asks the student to recall BST insertion rules first before bridging to heaps — while keeping individual chats strictly private.</dd></div>
 </dl>
 <div class="ca-gal">
   <div class="ca-gal-item narrow">
@@ -239,7 +244,7 @@ section.cont{margin-top:0}
 <figure class="full"><img src="../images/p/ca-flow-professor.jpg" alt="Professor-perspective 5-step closed-loop user flow: Upload Files → Set Guardrails → Publish Agent → Class Insights → Tune Next Class." loading="lazy"><figcaption>Professor-perspective closed-loop flow: instructors ground the tutor in course materials, configure guardrails, and review anonymized class-level hotspots and misconception alerts to reshape the next lecture and hint rules.</figcaption></figure>
 
 <dl class="rows">
-  <div><dt>01 · Customize the AI tutor</dt><dd>Because AI cannot be banned outright, 57% of faculty prefer setting explicit pedagogical boundaries. In Agent Config, professors upload lecture files (PDF, PPT, audio), toggle two guardrails — <b>prohibit direct answers in exam scope</b> and <b>allow/block external general knowledge</b> — drag a continuous <b>Hint level</b> slider (<i>Hints only</i> → <i>Including solutions</i>), and pick a <b>Response style</b> (<i>Socratic method</i>, <i>Explanation-focused</i>, or <i>Short hint</i>) injected dynamically into every tutor reply.</dd></div>
+  <div><dt>Shape the tutor</dt><dd>Because AI cannot be banned outright, 57% of faculty prefer setting explicit pedagogical boundaries. In Agent Config, professors upload lecture files (PDF, PPT, audio), toggle two guardrails — <b>prohibit direct answers in exam scope</b> and <b>allow/block external general knowledge</b> — drag a continuous <b>Hint level</b> slider (<i>Hints only</i> → <i>Including solutions</i>), and pick a <b>Response style</b> (<i>Socratic method</i>, <i>Explanation-focused</i>, or <i>Short hint</i>) injected dynamically into every tutor reply.</dd></div>
 </dl>
 <div class="ca-gal-grid">
   <div class="ca-gal-item">
@@ -260,7 +265,7 @@ section.cont{margin-top:0}
 </div>
 
 <dl class="rows">
-  <div><dt>02 · Professor Insight Dashboard</dt><dd>Finished assignments no longer show where a class is struggling, yet monitoring private chats would deter candid questions. Keeping individual logs private, Class Insights surfaces aggregated weekly KPIs (<code>247</code> total questions, top confusing concept <code>BST</code>, <code>31%</code> inferential questions, and <code>4 students</code> with zero activity), ranked concept hotspots (<code>BST 58</code>, <code>Binary Tree 31</code>, <code>Linked List 22</code>, <code>Pointer 14</code>), and clustered <b>Recurring Misconceptions</b> (<i>Difference Between BST and Heap Trees — 12 students</i>; <i>FIFO, LIFO, MLFQ — 8 students</i>) linked directly to <b>Next Lecture Improvement Points</b>.</dd></div>
+  <div><dt>Read the class</dt><dd>Finished assignments no longer show where a class is struggling, yet monitoring private chats would deter candid questions. Keeping individual logs private, Class Insights surfaces aggregated weekly KPIs (<code>247</code> total questions, top confusing concept <code>BST</code>, <code>31%</code> inferential questions, and <code>4 students</code> with zero activity), ranked concept hotspots (<code>BST 58</code>, <code>Binary Tree 31</code>, <code>Linked List 22</code>, <code>Pointer 14</code>), and clustered <b>Recurring Misconceptions</b> (<i>Difference Between BST and Heap Trees — 12 students</i>; <i>FIFO, LIFO, MLFQ — 8 students</i>) linked directly to <b>Next Lecture Improvement Points</b>.</dd></div>
 </dl>
 <div class="ca-gal">
   <div class="ca-gal-item">
@@ -271,7 +276,7 @@ section.cont{margin-top:0}
 </div>
 </section>
 
-<section><h2>Scope &amp; reflection</h2>
+<section><h2>Limitations &amp; reflection</h2>
 <p>This project was delivered as a <b>system specification, UML activity-diagram suite, and clickable Figma prototype</b> rather than a live backend deployment. Separating student-facing private scaffolding from professor-facing aggregated patterns emerged as the central HAI design tension: students only ask candid, low-stakes questions when they trust their chat is private, yet faculty still need timely signals on class-wide misconceptions before exams.</p>
 </section>
 <section><h2>References</h2>
