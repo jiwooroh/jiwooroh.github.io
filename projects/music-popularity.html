@@ -89,14 +89,8 @@ figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5;text
 </div>
 
 <section><h2>Abstract</h2>
-<p>Hit-prediction models learn popularity from audio features and artist metadata, treat what they cannot explain as noise, and often split data at random, which leaks the future into training. <b>That unexplained part may instead show who the platform under-exposes.</b></p>
-<p>On <b>6,849 tracks from Apple Music and Spotify, split by release date</b> (5,479 earlier for training, 1,370 later held out), I compared pre-release audio, artist-reputation and momentum models, read the residuals (<code>actual − predicted</code>) by genre, and built a companion Streamlit tool (<b>Sonic Analytics: Hit Predictor</b>, trained on 9,544 audio previews).</p>
-<ul>
-<li><b>Audio alone predicts almost nothing.</b> R² = 0.003 (MAE 14.17).</li>
-<li><b>Even with artist and momentum, most is unexplained.</b> R² = 0.198 (MAE 12.07), leaving 80.2% of variance outside pre-release signals.</li>
-<li><b>The residuals point at genres.</b> About 20% of tracks sit in extreme tails (down to −60 points); Classical, Children’s Music, Metal and Country are under-exposed relative to similar artists, while mainstream genres are amplified.</li>
-</ul>
-<p><b>Takeaway: residual auditing is an interpretable way to spot exposure bias, and a basis for re-ranking toward the long tail.</b></p>
+<p>Streaming platforms shape music discovery at massive scale, and hit-prediction studies usually model popularity from acoustic descriptors and artist metadata. Conventional pipelines, however, treat unexplained variance as irreducible noise and rely on random splits that leak temporal dynamics. <b>This hides how cumulative advantage and algorithmic exposure distort visibility across genres.</b> Reading prediction residuals as a diagnostic signal rather than as error makes it possible to audit the gap between a track’s pre-release expectation and its observed reach.</p>
+<p>Across <b>6,849 tracks merged from Apple Music and Spotify and split strictly by release date</b> (5,479 earlier releases for training, 1,370 later releases held out), I benchmark pre-release acoustic, artist-reputation and momentum models, analyze percentile residuals (<code>actual − predicted</code>) to measure genre-level under-exposure, and deploy a companion Streamlit tool (<b>Sonic Analytics: Hit Predictor</b>) trained on <b>9,544 audio previews</b>. <b>Audio features alone explain almost none of future popularity (R² = 0.003, MAE = 14.17)</b>, and adding artist reputation and prior-release momentum reaches only <b>R² = 0.198 (MAE = 12.07)</b>, leaving <b>80.2% of variance outside pre-release signals</b>. About <b>20% of tracks</b> sit in extreme residual tails reaching <b>−60 points</b>. Niche genres such as Classical (+3.75 pp), Children’s Music (+2.06 pp), Metal (+1.78 pp) and Country (+1.37 pp) are systematically under-exposed despite matching artist baselines, while mainstream genres are amplified. <b>Residual auditing thus offers an interpretable exposure-bias diagnostic for streaming recommenders</b>, supporting residual-adjusted re-ranking, long-tail diversification and practical benchmarking tools for independent artists.</p>
 </section>
 
 <section><h2>Research question</h2>
