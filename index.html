@@ -18,7 +18,7 @@
 <link rel="manifest" href="site.webmanifest?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Nanum+Pen+Script&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Nanum+Pen+Script&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE   quiet academic homepage, one column, lots of air
@@ -348,27 +348,28 @@ body.poster-mode .poster{display:block}
 .poster .pr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font:500 14px/1.35 "Inter Tight",sans-serif;letter-spacing:-.005em}
 .poster .pr>div:nth-child(2){text-align:center}.poster .pr>div:nth-child(3){text-align:right;padding-right:104px}
 .poster .pr a{color:inherit;text-decoration:none}.poster .pr a:hover{text-decoration:underline;text-underline-offset:3px}
-.poster .pt{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;pointer-events:none}
-.poster .pw{font:italic 400 clamp(26px,3.4vw,46px)/1 "Instrument Serif",serif;color:var(--main);margin:0 0 -.12em;letter-spacing:0}
-.poster .pp{font:800 clamp(86px,17.5vw,270px)/.86 "Bricolage Grotesque","Inter Tight",sans-serif;letter-spacing:-.055em;color:var(--main);margin:0}
-.poster .ps{font:italic 400 clamp(17px,1.7vw,24px)/1.3 "Instrument Serif",serif;color:#111;margin-top:18px}
 .poster .pb{position:absolute;left:34px;right:34px;bottom:28px;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;align-items:end;font:500 14px/1.35 "Inter Tight",sans-serif}
-.poster .pb>div:nth-child(2){text-align:center}.poster .pb>div:nth-child(3){text-align:right;padding-right:128px}
+.poster .pb>div:nth-child(2){text-align:center}
 .poster .pb .big{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1}
-.poster .stk{position:absolute;z-index:2;cursor:grab;user-select:none;touch-action:none;transition:transform .2s}
-.poster .stk:active{cursor:grabbing}
-.poster .badge{display:inline-block;padding:10px 18px;border:2.5px solid var(--point);border-radius:12px;color:var(--point);background:var(--tbg);font:800 15px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:center}
-.poster .pill{display:inline-block;padding:9px 22px;border-radius:999px;background:var(--point);color:var(--on-point);font:800 17px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.06em;box-shadow:0 0 0 3px var(--tbg),0 0 0 5px var(--point)}
-.poster .star{width:var(--s,34px);height:var(--s,34px);color:var(--c,var(--point))}
-.poster .star svg{width:100%;height:100%;display:block;animation:spin 14s linear infinite}
-.poster .flt{animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -8px}}
-@keyframes spin{to{rotate:360deg}}
 .poster .grain{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.poster .scroll{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#111;opacity:.65;animation:hint 1.8s ease-in-out infinite}
+.poster .pt{position:absolute;left:34px;right:34px;top:46%;transform:translateY(-50%)}
+.poster .pp{margin:0;padding:0;border:0;text-transform:none;font-family:"Bricolage Grotesque","Inter Tight",sans-serif;font-size:clamp(46px,11.2vw,184px);line-height:.88;letter-spacing:-.045em;color:var(--main);font-weight:500;cursor:default}
+.poster .pp .l1,.poster .pp .l2{display:block;white-space:nowrap}
+.poster .pp .l2{padding-left:.9em}
+.poster .pp .ch{display:inline-block;font-family:"Bricolage Grotesque","Inter Tight",sans-serif;font-variation-settings:"wght" var(--w,500),"wdth" var(--d,100);transition:font-variation-settings .18s ease-out,color .25s}
+.poster .pp .ch.hot{color:var(--point)}
+.poster .ps{max-width:520px;margin:22px 0 0 .1em;font:400 16px/1.5 "Inter Tight",sans-serif;color:#111}
+.poster .ps .pk{display:block;margin-top:6px;font:italic 400 17px/1.3 "Instrument Serif",serif;opacity:.75}
+.poster .pile{position:absolute;inset:0;pointer-events:none;z-index:2}
+.poster .chip{position:absolute;left:0;top:0;pointer-events:auto;cursor:grab;user-select:none;touch-action:none;padding:9px 16px;border-radius:999px;font:700 15px/1 "Bricolage Grotesque","Inter Tight",sans-serif;letter-spacing:-.01em;white-space:nowrap;will-change:transform}
+.poster .chip:active{cursor:grabbing}
+.poster .chip.a{background:var(--main);color:var(--on-pmain,#fff)}
+.poster .chip.b{background:var(--point);color:var(--on-point)}
+.poster .chip.c{background:#111;color:#fff}
+.poster .chip.d{background:transparent;color:#111;box-shadow:inset 0 0 0 2px #111}
 @media(max-width:999px){.poster .pr>div:nth-child(3){padding-right:0}.poster .pb>div:nth-child(3){padding-right:118px}}
-@media(max-width:760px){.poster{margin:10px 10px 26px;padding:18px 18px 22px;border-radius:20px}.poster .pr{grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pr>div:nth-child(2){display:none}.poster .pb{left:18px;right:18px;grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pb>div:nth-child(2){display:none}.poster .badge{font-size:12px;padding:7px 12px}.poster .pill{font-size:13px;padding:7px 16px}}
-@media(prefers-reduced-motion:reduce){.poster .star svg,.poster .flt,.poster .scroll{animation:none}}
+@media(max-width:760px){.poster{margin:10px 10px 26px;padding:18px 18px 22px;border-radius:20px}.poster .pr{grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pr>div:nth-child(2){display:none}.poster .pb{left:18px;right:18px;grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pb>div:nth-child(2){display:none}.poster .pt{left:18px;right:18px;top:36%}.poster .pp{font-size:clamp(46px,14vw,80px)}.poster .pp .l2{padding-left:0}.poster .ps{font-size:14px}.poster .chip{font-size:12px;padding:6px 11px}.poster .pb{bottom:22px}}
+@media(prefers-reduced-motion:reduce){.poster .pp .ch{transition:none}}
 /* floating theme tab */
 .thm{position:fixed;top:16px;right:18px;z-index:980;font:500 13px/1.2 "Inter Tight",sans-serif}
 .thm-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;border:1.4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em}
@@ -425,17 +426,10 @@ body.poster-mode .poster{display:block}
     <div>Portfolio<br>2026</div>
   </div>
   <div class="pt">
-    <p class="pw">welcome to my</p>
-    <p class="pp">portfolio</p>
-    <p class="ps">using cognitive psychology to understand how AI behaves</p>
+    <h2 class="pp" id="ppHead" aria-label="Reading AI like a mind."><span class="l1">Reading AI</span><span class="l2">like a mind.</span></h2>
+    <p class="ps">Cognitive psychology as a lens on how AI behaves, and how people work with it. <span class="pk">Move your cursor: the letters pay attention.</span></p>
   </div>
-  <div class="stk flt" style="left:63%;top:21%;transform:rotate(-12deg)"><span class="badge">Human–AI<br>Researcher</span></div>
-  <div class="stk flt" style="left:9%;top:63%;transform:rotate(7deg);animation-delay:-2s"><span class="pill">ready?</span></div>
-  <div class="stk star" style="left:21%;top:24%;--s:46px"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
-  <div class="stk star" style="left:83%;top:58%;--s:30px;--c:var(--main)"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
-  <div class="stk star" style="left:46%;top:77%;--s:22px"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
-  <div class="stk star" style="left:6%;top:15%;--s:18px;--c:var(--main)"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
-  <a class="scroll" href="#page">scroll ↓</a>
+  <div class="pile" id="pile" aria-hidden="true"></div>
   <div class="pb">
     <div>Research<br>UX/UI · Product</div>
     <div>Chung-Ang University · Psychology, English Literature, Technology Arts</div>
@@ -1620,7 +1614,7 @@ function setPalette(k) {
   r.setProperty('--on-main', lum(acc) > .5 ? '#111' : '#fff'); r.setProperty('--on-point', lum(lightMain ? p.main : p.point) > .5 ? '#111' : '#fff');
   const poster = document.getElementById('poster');
   poster.style.setProperty('--main', p.main); poster.style.setProperty('--point', p.point);
-  poster.style.setProperty('--on-point', lum(p.point) > .5 ? '#111' : '#fff');
+  poster.style.setProperty('--on-point', lum(p.point) > .5 ? '#111' : '#fff'); poster.style.setProperty('--on-pmain', lum(p.main) > .5 ? '#111' : '#fff');
   THEME.main = acc; THEME.point = lightMain ? p.main : p.point; THEME.rgb = hexRGB(acc).join(',');
   document.getElementById('thmDots').innerHTML = [p.bg, p.main, p.point].map(c => `<i style="background:${c}"></i>`).join('');
   document.querySelectorAll('#thmList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
@@ -1631,6 +1625,7 @@ function setMode(m) {
   document.body.classList.toggle('poster-mode', m === 'poster');
   document.querySelectorAll('#thmMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
   layout(m === 'poster' ? 'sidebar' : 'cube');
+  if (m === 'poster' && window.posterShown) window.posterShown();
   store('jr-mode', m);
 }
 document.getElementById('thmList').innerHTML = Object.entries(PALETTES).map(([k, p]) =>
@@ -1641,13 +1636,65 @@ const thm = document.getElementById('thm'), thmBtn = document.getElementById('th
 thmBtn.addEventListener('click', () => { const o = thm.classList.toggle('open'); thmBtn.setAttribute('aria-expanded', o); });
 document.addEventListener('click', e => { if (!thm.contains(e.target)) { thm.classList.remove('open'); thmBtn.setAttribute('aria-expanded', 'false'); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { thm.classList.remove('open'); thmBtn.setAttribute('aria-expanded', 'false'); } });
-/* poster stickers can be dragged around */
-document.querySelectorAll('#poster .stk').forEach(s => {
-  let ox, oy, sx, sy;
-  s.addEventListener('pointerdown', e => { s.setPointerCapture(e.pointerId); ox = e.clientX; oy = e.clientY; sx = s.offsetLeft; sy = s.offsetTop; s.style.zIndex = 4; });
-  s.addEventListener('pointermove', e => { if (!s.hasPointerCapture(e.pointerId)) return; s.style.left = sx + e.clientX - ox + 'px'; s.style.top = sy + e.clientY - oy + 'px'; });
-  s.addEventListener('pointerup', () => { s.style.zIndex = 2; });
-});
+/* poster: letters "pay attention" to the cursor, and keyword chips fall into a pile you can toss around */
+(() => {
+  const P = document.getElementById('poster'), H = document.getElementById('ppHead'), pile = document.getElementById('pile');
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  H.querySelectorAll('.l1,.l2').forEach(l => { l.innerHTML = [...l.textContent].map(c => c === ' ' ? ' ' : `<span class="ch">${c}</span>`).join(''); });
+  const chs = [...H.querySelectorAll('.ch')];
+  if (matchMedia('(pointer: coarse)').matches) P.querySelector('.pk').textContent = 'Drag a finger across the letters, or toss the chips below.';
+  let mx = -1e4, my = -1e4, raf = 0;
+  const spot = () => { raf = 0; chs.forEach(c => { const r = c.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my), k = Math.max(0, 1 - d / 260);
+    c.style.setProperty('--w', Math.round(300 + 500 * k)); c.style.setProperty('--d', Math.round(78 + 22 * k)); c.classList.toggle('hot', k > .72); }); };
+  if (!red) {
+    P.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(spot); });
+    P.addEventListener('pointerleave', () => { mx = my = -1e4; spot(); });
+  }
+  spot();
+  /* chips */
+  const WORDS = [['Cognition','a'],['HCI','b'],['LLMs','c'],['Memory','d'],['Attention','a'],['Personalization','b'],['UX/UI','c'],['Interpretability','d'],['Human–AI','a'],['Psychology','b'],['Figma','c'],['Python','d']];
+  const B = WORDS.slice(0, innerWidth < 700 ? 6 : WORDS.length).map(([t, k], i) => { const el = document.createElement('span'); el.className = 'chip ' + k; el.textContent = t; pile.appendChild(el);
+    return {el, x: 0, y: 0, vx: 0, vy: 0, r: (Math.random() - .5) * 16, vr: 0, w: 0, h: 0, drag: false, i}; });
+  let W = 0, Ht = 0, started = false, last = 0, running = false;
+  function size() { W = P.clientWidth; Ht = P.clientHeight; B.forEach(b => { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; }); }
+  function drop() { size(); B.forEach((b, i) => { b.x = 40 + Math.random() * (W - b.w - 80); b.y = -60 - i * 55; b.vx = (Math.random() - .5) * 2; b.vy = 0; }); started = true; kick(); }
+  function step(t) {
+    const dt = Math.min(32, t - (last || t)) / 16.7; last = t; let moving = false;
+    const pbEl = P.querySelector('.pb'), floor = pbEl ? pbEl.offsetTop - 14 : Ht - 22;
+    B.forEach(b => {
+      if (b.drag) return;
+      b.vy += .55 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; b.vr *= .9; b.vx *= .995; b.r = Math.max(-22, Math.min(22, b.r));
+      if (b.y + b.h > floor) { b.y = floor - b.h; b.vy *= -.32; b.vx *= .86; b.r *= .9; if (Math.abs(b.vy) < .6) b.vy = 0; }
+      if (b.x < 14) { b.x = 14; b.vx *= -.5; } if (b.x + b.w > W - 14) { b.x = W - 14 - b.w; b.vx *= -.5; }
+    });
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+      const a = B[i], c = B[j];
+      const ox = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x), oy = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+      if (ox > 0 && oy > 0) {
+        if (oy < ox) { const up = a.y < c.y ? a : c, dn = up === a ? c : a; if (!up.drag) { up.y -= oy; up.vy = Math.min(up.vy, dn.vy) * .4; } else if (!dn.drag) dn.y += oy; up.vr += (up.x + up.w / 2 < dn.x + dn.w / 2 ? -.05 : .05); }
+        else { const l = a.x < c.x ? a : c, r = l === a ? c : a; const push = ox / 2; if (!l.drag) l.x -= push; if (!r.drag) r.x += push; const v = (l.vx + r.vx) / 2; l.vx = v - .3; r.vx = v + .3; }
+      }
+    }
+    B.forEach(b => { b.el.style.transform = `translate(${b.x}px,${b.y}px) rotate(${b.r}deg)`; if (Math.abs(b.vx) > .05 || Math.abs(b.vy) > .05 || b.drag || Math.abs(b.vr) > .05) moving = true; });
+    if (moving) requestAnimationFrame(step); else { running = false; last = 0; }
+  }
+  const kick = () => { if (!running && !red) { running = true; requestAnimationFrame(step); } };
+  B.forEach(b => {
+    let px, py, lt, lx, ly;
+    b.el.addEventListener('pointerdown', e => { b.el.setPointerCapture(e.pointerId); b.drag = true; const pr = P.getBoundingClientRect(); px = e.clientX - pr.left - b.x; py = e.clientY - pr.top - b.y; lx = e.clientX; ly = e.clientY; lt = performance.now(); b.el.style.zIndex = 5; kick(); });
+    b.el.addEventListener('pointermove', e => { if (!b.drag) return; const pr = P.getBoundingClientRect(), now = performance.now(), d = Math.max(8, now - lt);
+      b.vx = (e.clientX - lx) / d * 16; b.vy = (e.clientY - ly) / d * 16; lx = e.clientX; ly = e.clientY; lt = now;
+      b.x = e.clientX - pr.left - px; b.y = e.clientY - pr.top - py; b.r = Math.max(-22, Math.min(22, b.r + b.vx * .2)); b.el.style.transform = `translate(${b.x}px,${b.y}px) rotate(${b.r}deg)`; });
+    const up = () => { if (!b.drag) return; b.drag = false; b.el.style.zIndex = ''; b.vr = b.vx * .12; kick(); };
+    b.el.addEventListener('pointerup', up); b.el.addEventListener('pointercancel', up);
+  });
+  function settleStatic() { size(); const pbEl = P.querySelector('.pb'); let x = 30, y = pbEl ? pbEl.offsetTop - 14 : Ht - 22; B.forEach(b => { if (x + b.w > W - 30) { x = 30; y -= b.h + 6; } b.x = x; b.y = y - b.h; b.r = 0; x += b.w + 8; b.el.style.transform = `translate(${b.x}px,${b.y}px)`; }); }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started && document.body.classList.contains('poster-mode')) { red ? settleStatic() : drop(); } }), {threshold: .3});
+  io.observe(P);
+  window.posterShown = () => { started = false; io.unobserve(P); io.observe(P); };
+  addEventListener('resize', () => { if (!started) return; size(); B.forEach(b => { b.x = Math.min(b.x, W - b.w - 14); }); kick(); });
+})();
+
 layout('cube');
 
 use('attention');
