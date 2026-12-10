@@ -18,7 +18,7 @@
 <link rel="manifest" href="site.webmanifest?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Nanum+Pen+Script&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE   quiet academic homepage, one column, lots of air
@@ -29,7 +29,8 @@ TYPE    Inter Tight throughout
 */
 :root{
   --bg:#fff; --ink:#111; --body:#222; --mute:#7c87a3; --line:#e8eaf0; --soft:#f5f6f9;
-  --navy:#1C398E; --pink:#ff4fa3; --yellow:#ffd43b;
+  --main:#1C398E; --point:#ff4fa3; --tbg:#f3f1ec; --main-rgb:28,57,142; --on-main:#fff; --on-point:#fff;
+  --navy:var(--main); --pink:var(--point); --yellow:#ffd43b;
   --w:1024px;
 }
 *{box-sizing:border-box;min-width:0}
@@ -70,9 +71,9 @@ h1 .m{color:var(--mute)}
 .tok.m{color:var(--mute)}
 .tok.on{color:var(--ink)}
 .tok.q{color:var(--ink);box-shadow:inset 0 -.09em 0 var(--pink)}
-.tok.hot{color:#fff}
+.tok.hot{color:var(--on-main)}
 .note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;color:var(--mute);margin:0 0 30px;min-height:20px}
-.note .bar{width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(28,57,142,.06),#1C398E)}
+.note .bar{width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(var(--main-rgb),.06),var(--main))}
 .note b{font-weight:500;color:var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
 .seg button{font:500 12px/1 "Inter Tight",sans-serif;border:0;background:none;color:var(--mute);padding:6px 10px;border-radius:999px;cursor:pointer}
@@ -90,7 +91,7 @@ h1 .m{color:var(--mute)}
 .photo .cap{font-size:12px;color:var(--mute);margin-top:6px;display:flex;align-items:center;gap:8px}
 .photo .cap i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;font-style:normal}
 .photo .cap i span{display:block;height:100%;background:var(--navy)}
-.pola{background:#fff;padding:10px 10px 0;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(28,57,142,.14);transform:rotate(-3deg);border-radius:2px}
+.pola{background:#fff;padding:10px 10px 0;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(var(--main-rgb),.14);transform:rotate(-3deg);border-radius:2px}
 .pola .frame{border-radius:0}
 .pola p{margin:0;font:400 26px/1.6 "Nanum Pen Script",cursive;color:#333;text-align:center;padding:2px 0 4px}
 .sticker{position:absolute;z-index:3;font:600 13px/1 "Inter Tight",sans-serif;padding:8px 11px;border-radius:999px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab;user-select:none;touch-action:none;white-space:nowrap}
@@ -304,7 +305,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .att-tip{position:absolute;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:400 12px/1.4 "Inter Tight",sans-serif;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;box-shadow:0 4px 16px rgba(17,17,17,.08);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
 .att-tip.on{opacity:1;transform:none}
 .att-tip b{font-weight:600;color:var(--ink);box-shadow:inset 0 -2px 0 var(--pink)}
-.att-tip span{color:#fff;background:rgba(28,57,142,calc(var(--a) * .9));border-radius:4px;padding:1px 6px}
+.att-tip span{color:var(--on-main);background:rgba(var(--main-rgb),calc(var(--a) * .9));border-radius:4px;padding:1px 6px}
 .tok{cursor:help}
 
 
@@ -339,6 +340,54 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 @media(max-width:640px){.exp-list li{grid-template-columns:1fr;gap:2px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- themes: palette + poster mode ---------- */
+.poster{display:none}
+body.poster-mode .poster{display:block}
+.poster{position:relative;margin:14px 14px 34px;border-radius:26px;background:var(--tbg);color:#111;overflow:hidden;min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px);padding:26px 34px 30px;isolation:isolate}
+.poster .pr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font:500 14px/1.35 "Inter Tight",sans-serif;letter-spacing:-.005em}
+.poster .pr>div:nth-child(2){text-align:center}.poster .pr>div:nth-child(3){text-align:right;padding-right:104px}
+.poster .pr a{color:inherit;text-decoration:none}.poster .pr a:hover{text-decoration:underline;text-underline-offset:3px}
+.poster .pt{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;pointer-events:none}
+.poster .pw{font:italic 400 clamp(26px,3.4vw,46px)/1 "Instrument Serif",serif;color:var(--main);margin:0 0 -.12em;letter-spacing:0}
+.poster .pp{font:800 clamp(86px,17.5vw,270px)/.86 "Bricolage Grotesque","Inter Tight",sans-serif;letter-spacing:-.055em;color:var(--main);margin:0}
+.poster .ps{font:italic 400 clamp(17px,1.7vw,24px)/1.3 "Instrument Serif",serif;color:#111;margin-top:18px}
+.poster .pb{position:absolute;left:34px;right:34px;bottom:28px;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;align-items:end;font:500 14px/1.35 "Inter Tight",sans-serif}
+.poster .pb>div:nth-child(2){text-align:center}.poster .pb>div:nth-child(3){text-align:right;padding-right:128px}
+.poster .pb .big{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.poster .stk{position:absolute;z-index:2;cursor:grab;user-select:none;touch-action:none;transition:transform .2s}
+.poster .stk:active{cursor:grabbing}
+.poster .badge{display:inline-block;padding:10px 18px;border:2.5px solid var(--point);border-radius:12px;color:var(--point);background:var(--tbg);font:800 15px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-align:center}
+.poster .pill{display:inline-block;padding:9px 22px;border-radius:999px;background:var(--point);color:var(--on-point);font:800 17px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.06em;box-shadow:0 0 0 3px var(--tbg),0 0 0 5px var(--point)}
+.poster .star{width:var(--s,34px);height:var(--s,34px);color:var(--c,var(--point))}
+.poster .star svg{width:100%;height:100%;display:block;animation:spin 14s linear infinite}
+.poster .flt{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes spin{to{rotate:360deg}}
+.poster .grain{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.poster .scroll{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#111;opacity:.65;animation:hint 1.8s ease-in-out infinite}
+@media(max-width:999px){.poster .pr>div:nth-child(3){padding-right:0}.poster .pb>div:nth-child(3){padding-right:118px}}
+@media(max-width:760px){.poster{margin:10px 10px 26px;padding:18px 18px 22px;border-radius:20px}.poster .pr{grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pr>div:nth-child(2){display:none}.poster .pb{left:18px;right:18px;grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pb>div:nth-child(2){display:none}.poster .badge{font-size:12px;padding:7px 12px}.poster .pill{font-size:13px;padding:7px 16px}}
+@media(prefers-reduced-motion:reduce){.poster .star svg,.poster .flt,.poster .scroll{animation:none}}
+/* floating theme tab */
+.thm{position:fixed;top:16px;right:18px;z-index:980;font:500 13px/1.2 "Inter Tight",sans-serif}
+.thm-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;border:1.4px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.02em}
+.thm-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.thm-dots{display:inline-flex}.thm-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff;margin-left:-4px}.thm-dots i:first-child{margin-left:0}
+.thm-panel{position:absolute;top:calc(100% + 8px);right:0;width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(17,17,17,.14);padding:14px;display:none}
+.thm.open .thm-panel{display:block}
+.thm-panel h6{margin:4px 2px 8px;font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.thm-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:14px}
+.thm-seg button{border:0;border-radius:8px;padding:8px;background:none;font:600 12.5px/1 "Inter Tight",sans-serif;color:var(--mute);cursor:pointer}
+.thm-seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.thm-list{display:flex;flex-direction:column;gap:4px}
+.thm-list button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:9px;border:1px solid transparent;background:none;cursor:pointer;text-align:left;font:500 13px/1.2 "Inter Tight",sans-serif;color:var(--ink)}
+.thm-list button:hover{background:var(--soft)}
+.thm-list button[aria-pressed=true]{border-color:var(--ink)}
+.thm-sw{display:inline-grid;grid-template-columns:repeat(3,16px);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.thm-sw i{height:22px}
+.thm-list small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+@media(max-width:999px){.thm{top:auto;bottom:16px;left:16px;right:auto}.thm-panel{top:auto;bottom:calc(100% + 8px);left:0;right:auto}}
 </style>
 </head>
 <body>
@@ -368,6 +417,40 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   </nav>
 </header>
 
+<section class="poster" id="poster" aria-label="Poster cover">
+  <div class="grain"></div>
+  <div class="pr">
+    <div>Jiwoo Roh 노지우<br>(Cognitive Science × HCI)</div>
+    <div><a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a><br><a href="https://github.com/jiwooroh" target="_blank" rel="noopener">github.com/jiwooroh</a></div>
+    <div>Portfolio<br>2026</div>
+  </div>
+  <div class="pt">
+    <p class="pw">welcome to my</p>
+    <p class="pp">portfolio</p>
+    <p class="ps">using cognitive psychology to understand how AI behaves</p>
+  </div>
+  <div class="stk flt" style="left:63%;top:21%;transform:rotate(-12deg)"><span class="badge">Human–AI<br>Researcher</span></div>
+  <div class="stk flt" style="left:9%;top:63%;transform:rotate(7deg);animation-delay:-2s"><span class="pill">ready?</span></div>
+  <div class="stk star" style="left:21%;top:24%;--s:46px"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
+  <div class="stk star" style="left:83%;top:58%;--s:30px;--c:var(--main)"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
+  <div class="stk star" style="left:46%;top:77%;--s:22px"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
+  <div class="stk star" style="left:6%;top:15%;--s:18px;--c:var(--main)"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 0l4.6 13.3L38 9.5 28.7 20 38 30.5 24.6 26.7 20 40l-4.6-13.3L2 30.5 11.3 20 2 9.5l13.4 3.8z"/></svg></div>
+  <a class="scroll" href="#page">scroll ↓</a>
+  <div class="pb">
+    <div>Research<br>UX/UI · Product</div>
+    <div>Chung-Ang University · Psychology, English Literature, Technology Arts</div>
+    <div class="big">2026</div>
+  </div>
+</section>
+<div class="thm" id="thm">
+  <button type="button" class="thm-btn" id="thmBtn" aria-expanded="false" aria-controls="thmPanel"><span class="thm-dots" id="thmDots"></span>Theme</button>
+  <div class="thm-panel" id="thmPanel" role="dialog" aria-label="Theme">
+    <h6>Mode</h6>
+    <div class="thm-seg" id="thmMode"><button type="button" data-m="classic">Classic</button><button type="button" data-m="poster">Poster</button></div>
+    <h6>Color set</h6>
+    <div class="thm-list" id="thmList"></div>
+  </div>
+</div>
 <div class="page" id="page">
 <aside class="side" id="side">
   <a class="side-name" href="#top">Jiwoo Roh</a>
@@ -1095,11 +1178,11 @@ FX.attention = { label: 'Attention', mount() {
   const show = q => {
     if (q < 0 || q >= toks.length) { svg.innerHTML = ''; return; }
     cur = q; const w = ATT[q] || {}, hb = hero.getBoundingClientRect();
-    toks.forEach((el,i) => { const a = w[i] || 0; el.classList.toggle('q', i === q); el.classList.toggle('on', a > 0); el.classList.toggle('hot', a > .55); el.style.backgroundColor = a ? `rgba(28,57,142,${(a*.9).toFixed(2)})` : ''; });
+    toks.forEach((el,i) => { const a = w[i] || 0; el.classList.toggle('q', i === q); el.classList.toggle('on', a > 0); el.classList.toggle('hot', a > .55); el.style.backgroundColor = a ? `rgba(${THEME.rgb},${(a*.9).toFixed(2)})` : ''; });
     const box = el => { const r = el.getBoundingClientRect(); return {x:r.left - hb.left + r.width/2, y:r.top - hb.top + 4}; };
     const s = box(toks[q]);
     svg.innerHTML = Object.entries(w).map(([k,a]) => { const e = box(toks[k]), lift = Math.min(70, 18 + Math.abs(e.x - s.x)*.18 + Math.abs(e.y - s.y)*.2);
-      return `<path d="M${s.x},${s.y} Q${(s.x+e.x)/2},${Math.min(s.y,e.y)-lift} ${e.x},${e.y}" fill="none" stroke="#1C398E" stroke-width="${(.8+a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25+a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2+a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3+a*.6).toFixed(2)}"/>`; }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
+      return `<path d="M${s.x},${s.y} Q${(s.x+e.x)/2},${Math.min(s.y,e.y)-lift} ${e.x},${e.y}" fill="none" stroke="${THEME.main}" stroke-width="${(.8+a*2.2).toFixed(1)}" stroke-linecap="round" opacity="${(.25+a*.65).toFixed(2)}"/><circle cx="${e.x}" cy="${e.y}" r="${(2+a*2).toFixed(1)}" fill="#1C398E" opacity="${(.3+a*.6).toFixed(2)}"/>`; }).join('') + `<circle cx="${s.x}" cy="${s.y}" r="4" fill="#ff4fa3"/>`;
   };
   const render = (T, A) => {
     TOK = T; ATT = A;
@@ -1229,7 +1312,7 @@ FX.sphere = { label: 'Sphere', mount() {
       const k = 2.6 / (2.6 + z); let px = S/2 + x*R*k, py = S/2 + y*R*k;
       if (hov) { const dx = px - hov.x, dy = py - hov.y, d = Math.hypot(dx, dy); if (d < 60 && z < 0) { const f = (60 - d) / 60 * 14; px += dx/d*f || 0; py += dy/d*f || 0; } }
       const depth = (1 - z) / 2;
-      ctx.globalAlpha = .18 + depth * .8; ctx.fillStyle = acc ? '#ff4fa3' : '#1C398E';
+      ctx.globalAlpha = .18 + depth * .8; ctx.fillStyle = acc ? THEME.point : THEME.main;
       const rr = (.6 + depth * 1.6) * (acc ? 1.3 : 1); ctx.beginPath(); ctx.arc(px, py, rr, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -1514,9 +1597,64 @@ addEventListener('resize', placePhoto);
 document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; });
 const qs = new URLSearchParams(location.search);
 if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
+
+/* ---------- theme: palette + poster mode (floating tab) ---------- */
+const PALETTES = {
+  original:{name:'Original', sub:'Navy · Pink', bg:'#F3F1EC', main:'#1C398E', point:'#FF4FA3'},
+  p1:{name:'Lavender · Cobalt · Poppy', sub:'Lavender Mist, Cobalt Blue, Poppy Red', bg:'#E4DEEE', main:'#2357F0', point:'#FF3B2F'},
+  p2:{name:'Aqua · Flamingo · Butter', sub:'Pool Aqua, Flamingo Pink, Butter Yellow', bg:'#72CCD8', main:'#E968A9', point:'#F4F09B'},
+  p3:{name:'Lavender · Pistachio · Ink', sub:'Soft Lavender, Pistachio Lime, Ink Black', bg:'#AE9BDA', main:'#DCEB7E', point:'#111111'},
+  p4:{name:'Cream · Tomato · Cobalt', sub:'Warm Cream, Tomato Red, Cobalt Blue', bg:'#F1ECDF', main:'#FF4B2B', point:'#1E3FD8'}
+};
+const hexRGB = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = h => { const [r,g,b] = hexRGB(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126*r + .7152*g + .0722*b; };
+const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
+const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
+function setPalette(k) {
+  const p = PALETTES[k] || PALETTES.original; k = PALETTES[k] ? k : 'original';
+  const r = document.documentElement.style;
+  /* on the white page, a very light main (pistachio) is swapped for the point colour so accents stay visible */
+  const lightMain = lum(p.main) > .55, acc = lightMain ? p.point : p.main;
+  r.setProperty('--main', acc); r.setProperty('--point', lightMain ? p.main : p.point); r.setProperty('--tbg', p.bg);
+  r.setProperty('--main-rgb', hexRGB(acc).join(','));
+  r.setProperty('--on-main', lum(acc) > .5 ? '#111' : '#fff'); r.setProperty('--on-point', lum(lightMain ? p.main : p.point) > .5 ? '#111' : '#fff');
+  const poster = document.getElementById('poster');
+  poster.style.setProperty('--main', p.main); poster.style.setProperty('--point', p.point);
+  poster.style.setProperty('--on-point', lum(p.point) > .5 ? '#111' : '#fff');
+  THEME.main = acc; THEME.point = lightMain ? p.main : p.point; THEME.rgb = hexRGB(acc).join(',');
+  document.getElementById('thmDots').innerHTML = [p.bg, p.main, p.point].map(c => `<i style="background:${c}"></i>`).join('');
+  document.querySelectorAll('#thmList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  store('jr-palette', k);
+}
+function setMode(m) {
+  m = m === 'poster' ? 'poster' : 'classic';
+  document.body.classList.toggle('poster-mode', m === 'poster');
+  document.querySelectorAll('#thmMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  layout(m === 'poster' ? 'sidebar' : 'cube');
+  store('jr-mode', m);
+}
+document.getElementById('thmList').innerHTML = Object.entries(PALETTES).map(([k, p]) =>
+  `<button type="button" data-p="${k}"><span class="thm-sw">${[p.bg,p.main,p.point].map(c => `<i style="background:${c}"></i>`).join('')}</span><span>${p.name}<small>${p.sub}</small></span></button>`).join('');
+document.getElementById('thmList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPalette(b.dataset.p); });
+document.getElementById('thmMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+const thm = document.getElementById('thm'), thmBtn = document.getElementById('thmBtn');
+thmBtn.addEventListener('click', () => { const o = thm.classList.toggle('open'); thmBtn.setAttribute('aria-expanded', o); });
+document.addEventListener('click', e => { if (!thm.contains(e.target)) { thm.classList.remove('open'); thmBtn.setAttribute('aria-expanded', 'false'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { thm.classList.remove('open'); thmBtn.setAttribute('aria-expanded', 'false'); } });
+/* poster stickers can be dragged around */
+document.querySelectorAll('#poster .stk').forEach(s => {
+  let ox, oy, sx, sy;
+  s.addEventListener('pointerdown', e => { s.setPointerCapture(e.pointerId); ox = e.clientX; oy = e.clientY; sx = s.offsetLeft; sy = s.offsetTop; s.style.zIndex = 4; });
+  s.addEventListener('pointermove', e => { if (!s.hasPointerCapture(e.pointerId)) return; s.style.left = sx + e.clientX - ox + 'px'; s.style.top = sy + e.clientY - oy + 'px'; });
+  s.addEventListener('pointerup', () => { s.style.zIndex = 2; });
+});
 layout('cube');
 
 use('attention');
+/* a link like ?mode=poster&palette=p1 opens that version directly (e.g. for HCDE / CMU applications) */
+setPalette(qs.get('palette') || store('jr-palette') || 'original');
+setMode(qs.get('mode') || store('jr-mode') || 'classic');
+
 }
 </script>
 </body>
