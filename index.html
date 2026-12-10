@@ -347,7 +347,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .how{margin:8px 0 48px}
 .how-lead{margin:0 0 6px;font-size:15px;color:var(--mute)}
 .how-row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:46px 0 58px}
-.how-card{position:relative;z-index:1;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1.1),border-color .2s}
+.how-card{position:relative;z-index:1;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .5s ease,transform .65s cubic-bezier(.2,.9,.25,1.1),border-color .2s}
 .how-card.in{opacity:1;transform:none}
 .how-card:hover{border-color:var(--ink)}
 .how-card .n{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute)}
@@ -1592,10 +1592,10 @@ if (location.search) { try { history.replaceState(null, '', location.pathname + 
     cards.forEach((c, i) => {
       setTimeout(() => c.classList.add('in'), t);
       if (i < cards.length - 1) {
-        const p = paths[i], L = p.getTotalLength(), start = t + 650;
-        setTimeout(() => { dots(i)[0].classList.add('in'); p.style.transition = 'stroke-dashoffset .9s cubic-bezier(.6,0,.3,1)'; p.style.strokeDashoffset = 0; }, start);
-        setTimeout(() => dots(i)[1].classList.add('in'), start + 850);
-        t = start + 650;
+        const p = paths[i], L = p.getTotalLength(), start = t + 520;
+        setTimeout(() => { dots(i)[0].classList.add('in'); p.style.transition = 'stroke-dashoffset .72s cubic-bezier(.6,0,.3,1)'; p.style.strokeDashoffset = 0; }, start);
+        setTimeout(() => dots(i)[1].classList.add('in'), start + 680);
+        t = start + 520;
       }
     });
   }
