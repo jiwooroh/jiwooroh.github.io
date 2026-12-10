@@ -378,7 +378,7 @@ body.poster-mode .poster{display:block}
 .thm-panel{position:absolute;top:calc(100% + 8px);right:0;width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(17,17,17,.14);padding:14px;display:none}
 .thm.open .thm-panel{display:block}
 .thm-panel h6{margin:4px 2px 8px;font:600 11px/1 "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.thm-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:14px}
+.thm-seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:14px}
 .thm-seg button{border:0;border-radius:8px;padding:8px;background:none;font:600 12.5px/1 "Inter Tight",sans-serif;color:var(--mute);cursor:pointer}
 .thm-seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .thm-list{display:flex;flex-direction:column;gap:4px}
@@ -391,8 +391,11 @@ body.poster-mode .poster{display:block}
 @media(max-width:999px){.thm{top:auto;bottom:16px;left:16px;right:auto}.thm-panel{top:auto;bottom:calc(100% + 8px);left:0;right:auto}}
 
 /* TV frame */
-body.poster-mode .poster{background:#141414;padding:22px 22px 46px;border-radius:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.18)}
-.poster .screen{position:relative;height:100%;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px);background:var(--tbg);clip-path:url(#crt);padding:44px 66px 34px;isolation:isolate;overflow:hidden;transform-origin:50% 50%}
+body.tv-mode .poster{background:#141414;padding:22px 22px 46px;border-radius:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.18)}
+.poster .screen{position:relative;height:100%;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px);background:var(--tbg);border-radius:26px;padding:44px 66px 34px;isolation:isolate;overflow:hidden;transform-origin:50% 50%}
+body.tv-mode .poster .screen{clip-path:url(#crt);border-radius:0;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px)}
+body:not(.tv-mode) .poster .screen{min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px)}
+body:not(.tv-mode) .poster .scan,body:not(.tv-mode) .poster .bezel-foot,body:not(.tv-mode) .poster .static{display:none}
 .poster .scan{position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.28) 100%)}
 .poster .static{position:absolute;inset:-20%;z-index:7;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
 .poster .static.on{animation:staticfx .32s steps(4) 1}
@@ -405,8 +408,29 @@ body.poster-mode .poster{background:#141414;padding:22px 22px 46px;border-radius
 .poster .bezel-foot{position:absolute;left:34px;right:34px;bottom:14px;display:flex;align-items:center;gap:10px;font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#8a8a8a}
 .poster .led{width:7px;height:7px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 8px #ff3b2f}
 .poster .knobs{margin-left:auto;display:flex;gap:10px}.poster .knobs i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a4a4a,#1c1c1c);box-shadow:inset 0 0 0 1px #333}
-@media(max-width:760px){body.poster-mode .poster{padding:12px 12px 34px;border-radius:22px}.poster .screen{padding:30px 30px;min-height:calc(100dvh - 120px)}.poster .pt,.poster .pb{left:30px;right:30px}.poster .ch-tag{right:30px;top:22px}.poster .bezel-foot{left:20px;right:20px;bottom:10px}}
+@media(max-width:760px){body.tv-mode .poster{padding:12px 12px 34px;border-radius:22px}.poster .screen{padding:30px 30px;min-height:calc(100dvh - 120px)}.poster .pt,.poster .pb{left:30px;right:30px}.poster .ch-tag{right:30px;top:22px}.poster .bezel-foot{left:20px;right:20px;bottom:10px}}
 @media(prefers-reduced-motion:reduce){.poster .screen.boot,.poster .static.on{animation:none}}
+
+/* How I work */
+.how{position:relative;margin:30px 0 72px;padding-top:10px}
+.how::before{content:"";position:absolute;left:8%;right:8%;top:38%;height:46%;background:radial-gradient(ellipse at 50% 50%,rgba(var(--main-rgb),.16),transparent 70%);filter:blur(36px);z-index:-1;pointer-events:none}
+.how-kick{margin:0;text-align:center;font:italic 400 19px/1.2 "Instrument Serif",serif;color:var(--mute)}
+.how-h{margin:6px 0 34px;text-align:center;text-transform:none;letter-spacing:-.03em;font:500 clamp(28px,3.6vw,46px)/1.1 "Inter Tight",sans-serif;color:var(--ink)}
+.how-row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start;padding-bottom:40px}
+.how-card{position:relative;z-index:1;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;padding:20px 20px 22px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(17,17,17,.07);box-shadow:0 18px 40px rgba(17,17,17,.07),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transform:translateY(calc(var(--dy) + 26px)) rotate(var(--rot)) scale(.96);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1.1)}
+.how-card.in{opacity:1;transform:translateY(var(--dy)) rotate(var(--rot))}
+.how-card:hover{transform:translateY(calc(var(--dy) - 6px)) rotate(0deg)}
+.how-card .n{font:300 clamp(40px,4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.how-card h3{margin:0 0 8px;font:500 22px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.how-card p{margin:0;font-size:14px;line-height:1.55;color:var(--body)}
+.how-card .eg{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--main)}
+.how-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.how-thread path{fill:none;stroke:var(--thread,var(--point));stroke-width:2.2;stroke-linecap:round}
+.how-thread circle{fill:var(--bg,#fff);stroke:var(--thread,var(--point));stroke-width:2;opacity:0;transition:opacity .3s}
+.how-thread circle.in{opacity:1}
+@media(max-width:999px){.how-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.how-card{min-height:250px}}
+@media(max-width:600px){.how-row{grid-template-columns:1fr;gap:34px}.how-card{min-height:0;gap:18px}.how-card .n{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.how-card{opacity:1;transform:rotate(var(--rot));transition:none}}
 </style>
 </head>
 <body>
@@ -463,7 +487,7 @@ body.poster-mode .poster{background:#141414;padding:22px 22px 46px;border-radius
   <button type="button" class="thm-btn" id="thmBtn" aria-expanded="false" aria-controls="thmPanel"><span class="thm-dots" id="thmDots"></span>Theme</button>
   <div class="thm-panel" id="thmPanel" role="dialog" aria-label="Theme">
     <h6>Mode</h6>
-    <div class="thm-seg" id="thmMode"><button type="button" data-m="classic">Classic</button><button type="button" data-m="poster">Poster</button></div>
+    <div class="thm-seg" id="thmMode"><button type="button" data-m="classic">Classic</button><button type="button" data-m="poster">Poster</button><button type="button" data-m="tv">TV</button></div>
     <h6>Color set</h6>
     <div class="thm-list" id="thmList"></div>
   </div>
@@ -518,6 +542,17 @@ body.poster-mode .poster{background:#141414;padding:22px 22px 46px;border-radius
     </ul>
   </details>
 
+  <section class="how" id="how" aria-labelledby="h-how">
+    <p class="how-kick">/ How I work</p>
+    <h2 class="how-h" id="h-how">From a question to something people use</h2>
+    <div class="how-row" id="howRow">
+      <svg class="how-thread" id="howThread" aria-hidden="true"></svg>
+      <article class="how-card" style="--rot:-3deg;--dy:34px"><span class="n">01</span><div><h3>Notice</h3><p>Start from what people actually do: interviews, usage logs, the moments where a product or a model lets them down.</p><span class="eg">LUCAUS log audit · Niot Naeot interviews</span></div></article>
+      <article class="how-card" style="--rot:2deg;--dy:0px"><span class="n">02</span><div><h3>Borrow a lens</h3><p>Find the cognitive-psychology idea that explains it: memory, attention, stated vs. revealed preference.</p><span class="eg">Fit Over Depth · PRISM</span></div></article>
+      <article class="how-card" style="--rot:-1.5deg;--dy:48px"><span class="n">03</span><div><h3>Measure</h3><p>Turn the idea into a test on models and people, with probes, real choices and honest baselines.</p><span class="eg">Beyond Demographics · PRISM</span></div></article>
+      <article class="how-card" style="--rot:2.5deg;--dy:14px"><span class="n">04</span><div><h3>Make it usable</h3><p>Ship what I learn as something people can touch: prototypes, interfaces and tools.</p><span class="eg">Class Agent · Obsidian plugins</span></div></article>
+    </div>
+  </section>
   <section id="research" data-cursor="research" data-cursor-bg="#C7D2FE" aria-labelledby="h-research"><div class="sec-head"><h2 id="h-research">Research</h2><div class="sec-actions"><a class="see-archive" href="projects.html#research">Show all →</a></div></div><div id="research-list"></div></section>
   <section id="design" data-cursor="ux / ui" data-cursor-bg="#6EE7B7" aria-labelledby="h-design"><div class="sec-head"><h2 id="h-design">UX/UI</h2><div class="sec-actions"><a class="see-archive" href="projects.html#design">Show all →</a></div></div><div id="design-list"></div></section>
   <section id="product" data-cursor="product" data-cursor-bg="#FDE68A" aria-labelledby="h-product"><div class="sec-head"><h2 id="h-product">Product</h2><div class="sec-actions"><a class="see-archive" href="projects.html#product">Show all →</a></div></div><div id="product-list"></div></section>
@@ -1615,6 +1650,57 @@ document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src;
 const qs = new URLSearchParams(location.search);
 if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
+
+/* How I work: cards appear one by one, and a thread is drawn from each card to the next */
+(() => {
+  const row = document.getElementById('howRow'); if (!row) return;
+  const svg = document.getElementById('howThread'), cards = [...row.querySelectorAll('.how-card')];
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paths = [], played = false;
+  function build() {
+    svg.setAttribute('viewBox', `0 0 ${row.clientWidth} ${row.clientHeight}`);
+    /* layout boxes (not the animated transform), shifted by each card's resting offset */
+    const box = c => { const dy = parseFloat(getComputedStyle(c).getPropertyValue('--dy')) || 0, l = c.offsetLeft, t = c.offsetTop + dy, w = c.offsetWidth, h = c.offsetHeight; return {l, t, r: l + w, b: t + h, w, h}; };
+    let html = '';
+    for (let i = 0; i < cards.length - 1; i++) {
+      const a = box(cards[i]), b = box(cards[i + 1]);
+      let d, p0, p1;
+      if (b.l > a.r - 4) {                     /* side by side: leave from the top-right, loop, land on the next card's top-left */
+        p0 = [a.r - a.w * .22, a.t]; p1 = [b.l + b.w * .62, b.t];
+        const mx = (p0[0] + p1[0]) / 2, top = Math.min(p0[1], p1[1]) - 64;
+        d = i % 2 ? `M${p0} C${p0[0] + 30},${top + 150} ${mx - 40},${top - 10} ${mx},${top + 40} S${mx + 30},${top + 120} ${mx - 6},${top + 100} S${p1[0] - 40},${top - 20} ${p1}`
+                  : `M${p0} C${p0[0] + 10},${top} ${p1[0] - 60},${top - 30} ${p1}`;
+      } else {                                 /* stacked: from the bottom of one card to the top of the next */
+        p0 = [a.l + a.w * .7, a.b - 10]; p1 = [b.l + b.w * .3, b.t + 10];
+        const my = (p0[1] + p1[1]) / 2;
+        d = `M${p0} C${p0[0] + 50},${my + 10} ${p1[0] - 60},${my - 30} ${p1}`;
+      }
+      html += `<path d="${d}"/><circle cx="${p0[0]}" cy="${p0[1]}" r="6"/><circle cx="${p1[0]}" cy="${p1[1]}" r="6"/>`;
+    }
+    svg.innerHTML = html;
+    paths = [...svg.querySelectorAll('path')];
+    paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = played ? 0 : L; });
+    if (played) svg.querySelectorAll('circle').forEach(c => c.classList.add('in'));
+  }
+  const dots = i => [...svg.querySelectorAll('circle')].slice(i * 2, i * 2 + 2);
+  function play() {
+    played = true; if (red) { cards.forEach(c => c.classList.add('in')); build(); return; }
+    let t = 0;
+    cards.forEach((c, i) => {
+      setTimeout(() => c.classList.add('in'), t);
+      if (i < cards.length - 1) {
+        const p = paths[i], L = p.getTotalLength(), start = t + 650;
+        setTimeout(() => { dots(i)[0].classList.add('in'); p.style.transition = 'stroke-dashoffset .9s cubic-bezier(.6,0,.3,1)'; p.style.strokeDashoffset = 0; }, start);
+        setTimeout(() => dots(i)[1].classList.add('in'), start + 850);
+        t = start + 650;
+      }
+    });
+  }
+  requestAnimationFrame(build);
+  addEventListener('resize', () => { clearTimeout(build.t); build.t = setTimeout(build, 120); });
+  if (document.fonts) document.fonts.ready.then(build);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); build(); play(); } }), {threshold: .35}).observe(row);
+})();
 /* ---------- theme: palette + poster mode (floating tab) ---------- */
 const PALETTES = {
   original:{name:'Original', sub:'Navy · Pink', bg:'#F3F1EC', main:'#1C398E', point:'#FF4FA3'},
@@ -1638,6 +1724,7 @@ function setPalette(k) {
   const poster = document.getElementById('poster');
   poster.style.setProperty('--main', p.main); poster.style.setProperty('--point', p.point);
   poster.style.setProperty('--on-point', lum(p.point) > .5 ? '#111' : '#fff'); poster.style.setProperty('--on-pmain', lum(p.main) > .5 ? '#111' : '#fff');
+  r.setProperty('--thread', lum(lightMain ? p.main : p.point) > .55 ? acc : (lightMain ? p.main : p.point));
   THEME.main = acc; THEME.point = lightMain ? p.main : p.point; THEME.rgb = hexRGB(acc).join(',');
   document.getElementById('thmDots').innerHTML = [p.bg, p.main, p.point].map(c => `<i style="background:${c}"></i>`).join('');
   document.querySelectorAll('#thmList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
@@ -1645,11 +1732,12 @@ function setPalette(k) {
   store('jr-palette', k);
 }
 function setMode(m) {
-  m = m === 'poster' ? 'poster' : 'classic';
-  document.body.classList.toggle('poster-mode', m === 'poster');
+  m = ['poster','tv'].includes(m) ? m : 'classic';
+  document.body.classList.toggle('poster-mode', m !== 'classic');
+  document.body.classList.toggle('tv-mode', m === 'tv');
   document.querySelectorAll('#thmMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
-  layout(m === 'poster' ? 'sidebar' : 'cube');
-  if (m === 'poster' && window.posterShown) window.posterShown();
+  layout(m === 'classic' ? 'cube' : 'sidebar');
+  if (m !== 'classic' && window.posterShown) window.posterShown(m === 'tv');
   store('jr-mode', m);
 }
 document.getElementById('thmList').innerHTML = Object.entries(PALETTES).map(([k, p]) =>
@@ -1715,10 +1803,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { thm.classList.remov
   function settleStatic() { size(); const pbEl = P.querySelector('.pb'); let x = 30, y = pbEl ? pbEl.offsetTop - 14 : Ht - 22; B.forEach(b => { if (x + b.w > W - 30) { x = 30; y -= b.h + 6; } b.x = x; b.y = y - b.h; b.r = 0; x += b.w + 8; b.el.style.transform = `translate(${b.x}px,${b.y}px)`; }); }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started && document.body.classList.contains('poster-mode')) { red ? settleStatic() : drop(); } }), {threshold: .3});
   io.observe(P);
-  window.posterShown = () => { started = false; io.unobserve(P); io.observe(P); if (!red) { P.classList.remove('boot'); void P.offsetWidth; P.classList.add('boot'); } };
+  window.posterShown = (tv) => { started = false; io.unobserve(P); io.observe(P); if (!red && tv) { P.classList.remove('boot'); void P.offsetWidth; P.classList.add('boot'); } };
   window.posterChannel = (n) => { const st = document.getElementById('pStatic'), tag = document.getElementById('chTag');
-    tag.textContent = 'CH ' + n; tag.classList.remove('on'); void tag.offsetWidth; tag.classList.add('on');
-    if (!red && document.body.classList.contains('poster-mode')) { st.classList.remove('on'); void st.offsetWidth; st.classList.add('on'); } };
+    tag.textContent = 'CH ' + n; if (!document.body.classList.contains('tv-mode')) return; tag.classList.remove('on'); void tag.offsetWidth; tag.classList.add('on');
+    if (!red && document.body.classList.contains('tv-mode')) { st.classList.remove('on'); void st.offsetWidth; st.classList.add('on'); } };
   addEventListener('resize', () => { if (!started) return; size(); B.forEach(b => { b.x = Math.min(b.x, W - b.w - 14); }); kick(); });
 })();
 
