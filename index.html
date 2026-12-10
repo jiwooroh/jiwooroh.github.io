@@ -344,15 +344,15 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 /* ---------- themes: palette + poster mode ---------- */
 .poster{display:none}
 body.poster-mode .poster{display:block}
-.poster{position:relative;margin:14px 14px 34px;border-radius:26px;background:var(--tbg);color:#111;overflow:hidden;min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px);padding:26px 34px 30px;isolation:isolate}
+.poster{position:relative;margin:14px 14px 34px;color:#111}
 .poster .pr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font:500 14px/1.35 "Inter Tight",sans-serif;letter-spacing:-.005em}
 .poster .pr>div:nth-child(2){text-align:center}.poster .pr>div:nth-child(3){text-align:right;padding-right:104px}
 .poster .pr a{color:inherit;text-decoration:none}.poster .pr a:hover{text-decoration:underline;text-underline-offset:3px}
-.poster .pb{position:absolute;left:34px;right:34px;bottom:28px;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;align-items:end;font:500 14px/1.35 "Inter Tight",sans-serif}
+.poster .pb{position:absolute;left:66px;right:66px;bottom:44px;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;align-items:end;font:500 14px/1.35 "Inter Tight",sans-serif}
 .poster .pb>div:nth-child(2){text-align:center}
 .poster .pb .big{font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1}
 .poster .grain{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.poster .pt{position:absolute;left:34px;right:34px;top:46%;transform:translateY(-50%)}
+.poster .pt{position:absolute;left:66px;right:66px;top:46%;transform:translateY(-50%)}
 .poster .pp{margin:0;padding:0;border:0;text-transform:none;font-family:"Bricolage Grotesque","Inter Tight",sans-serif;font-size:clamp(46px,11.2vw,184px);line-height:.88;letter-spacing:-.045em;color:var(--main);font-weight:500;cursor:default}
 .poster .pp .l1,.poster .pp .l2{display:block;white-space:nowrap}
 .poster .pp .l2{padding-left:.9em}
@@ -368,7 +368,7 @@ body.poster-mode .poster{display:block}
 .poster .chip.c{background:#111;color:#fff}
 .poster .chip.d{background:transparent;color:#111;box-shadow:inset 0 0 0 2px #111}
 @media(max-width:999px){.poster .pr>div:nth-child(3){padding-right:0}.poster .pb>div:nth-child(3){padding-right:118px}}
-@media(max-width:760px){.poster{margin:10px 10px 26px;padding:18px 18px 22px;border-radius:20px}.poster .pr{grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pr>div:nth-child(2){display:none}.poster .pb{left:18px;right:18px;grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pb>div:nth-child(2){display:none}.poster .pt{left:18px;right:18px;top:36%}.poster .pp{font-size:clamp(46px,14vw,80px)}.poster .pp .l2{padding-left:0}.poster .ps{font-size:14px}.poster .chip{font-size:12px;padding:6px 11px}.poster .pb{bottom:22px}}
+@media(max-width:760px){.poster{margin:10px 10px 26px}.poster .pr{grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pr>div:nth-child(2){display:none}.poster .pb{left:18px;right:18px;grid-template-columns:1fr 1fr;font-size:12.5px}.poster .pb>div:nth-child(2){display:none}.poster .pt{left:18px;right:18px;top:36%}.poster .pp{font-size:clamp(46px,14vw,80px)}.poster .pp .l2{padding-left:0}.poster .ps{font-size:14px}.poster .chip{font-size:12px;padding:6px 11px}.poster .pb{bottom:22px}}
 @media(prefers-reduced-motion:reduce){.poster .pp .ch{transition:none}}
 /* floating theme tab */
 .thm{position:fixed;top:16px;right:18px;z-index:980;font:500 13px/1.2 "Inter Tight",sans-serif}
@@ -389,6 +389,24 @@ body.poster-mode .poster{display:block}
 .thm-sw i{height:22px}
 .thm-list small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
 @media(max-width:999px){.thm{top:auto;bottom:16px;left:16px;right:auto}.thm-panel{top:auto;bottom:calc(100% + 8px);left:0;right:auto}}
+
+/* TV frame */
+body.poster-mode .poster{background:#141414;padding:22px 22px 46px;border-radius:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.18)}
+.poster .screen{position:relative;height:100%;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px);background:var(--tbg);clip-path:url(#crt);padding:44px 66px 34px;isolation:isolate;overflow:hidden;transform-origin:50% 50%}
+.poster .scan{position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.28) 100%)}
+.poster .static{position:absolute;inset:-20%;z-index:7;pointer-events:none;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E")}
+.poster .static.on{animation:staticfx .32s steps(4) 1}
+@keyframes staticfx{0%{opacity:.95;transform:translate(0,0)}33%{opacity:.85;transform:translate(-6%,4%)}66%{opacity:.7;transform:translate(5%,-3%)}100%{opacity:0;transform:translate(0,0)}}
+.poster .screen.boot{animation:boot .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes boot{0%{transform:scale(1,.004);filter:brightness(4)}35%{transform:scale(1,.004);filter:brightness(4)}60%{transform:scale(1,1.02);filter:brightness(1.6)}100%{transform:scale(1,1);filter:none}}
+.poster .ch-tag{position:absolute;top:44px;left:50%;transform:translateX(-50%);margin-top:34px;z-index:5;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--main);opacity:0}
+.poster .ch-tag.on{animation:chtag 1.8s ease both}
+@keyframes chtag{0%,70%{opacity:1}100%{opacity:0}}
+.poster .bezel-foot{position:absolute;left:34px;right:34px;bottom:14px;display:flex;align-items:center;gap:10px;font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:#8a8a8a}
+.poster .led{width:7px;height:7px;border-radius:50%;background:#ff3b2f;box-shadow:0 0 8px #ff3b2f}
+.poster .knobs{margin-left:auto;display:flex;gap:10px}.poster .knobs i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a4a4a,#1c1c1c);box-shadow:inset 0 0 0 1px #333}
+@media(max-width:760px){body.poster-mode .poster{padding:12px 12px 34px;border-radius:22px}.poster .screen{padding:30px 30px;min-height:calc(100dvh - 120px)}.poster .pt,.poster .pb{left:30px;right:30px}.poster .ch-tag{right:30px;top:22px}.poster .bezel-foot{left:20px;right:20px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.poster .screen.boot,.poster .static.on{animation:none}}
 </style>
 </head>
 <body>
@@ -419,7 +437,10 @@ body.poster-mode .poster{display:block}
 </header>
 
 <section class="poster" id="poster" aria-label="Poster cover">
-  <div class="grain"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="crt" clipPathUnits="objectBoundingBox"><path d="M.035,.05 Q.5,-.025 .965,.05 Q1.012,.5 .965,.95 Q.5,1.025 .035,.95 Q-.012,.5 .035,.05Z"/></clipPath></svg>
+<div class="screen" id="pScreen">
+  <div class="grain"></div><div class="scan"></div><div class="static" id="pStatic"></div>
+  <div class="ch-tag" id="chTag">CH 1</div>
   <div class="pr">
     <div>Jiwoo Roh 노지우<br>(Cognitive Science × HCI)</div>
     <div><a href="mailto:lucyroh529@gmail.com">lucyroh529@gmail.com</a><br><a href="https://github.com/jiwooroh" target="_blank" rel="noopener">github.com/jiwooroh</a></div>
@@ -435,6 +456,8 @@ body.poster-mode .poster{display:block}
     <div>Chung-Ang University · Psychology, English Literature, Technology Arts</div>
     <div class="big">2026</div>
   </div>
+</div>
+  <div class="bezel-foot"><span class="led"></span><span>JR-2026</span><span class="knobs"><i></i><i></i></span></div>
 </section>
 <div class="thm" id="thm">
   <button type="button" class="thm-btn" id="thmBtn" aria-expanded="false" aria-controls="thmPanel"><span class="thm-dots" id="thmDots"></span>Theme</button>
@@ -1618,6 +1641,7 @@ function setPalette(k) {
   THEME.main = acc; THEME.point = lightMain ? p.main : p.point; THEME.rgb = hexRGB(acc).join(',');
   document.getElementById('thmDots').innerHTML = [p.bg, p.main, p.point].map(c => `<i style="background:${c}"></i>`).join('');
   document.querySelectorAll('#thmList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  if (window.posterChannel) window.posterChannel(Object.keys(PALETTES).indexOf(k) + 1);
   store('jr-palette', k);
 }
 function setMode(m) {
@@ -1638,7 +1662,7 @@ document.addEventListener('click', e => { if (!thm.contains(e.target)) { thm.cla
 addEventListener('keydown', e => { if (e.key === 'Escape') { thm.classList.remove('open'); thmBtn.setAttribute('aria-expanded', 'false'); } });
 /* poster: letters "pay attention" to the cursor, and keyword chips fall into a pile you can toss around */
 (() => {
-  const P = document.getElementById('poster'), H = document.getElementById('ppHead'), pile = document.getElementById('pile');
+  const P = document.getElementById('pScreen'), H = document.getElementById('ppHead'), pile = document.getElementById('pile');
   const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
   H.querySelectorAll('.l1,.l2').forEach(l => { l.innerHTML = [...l.textContent].map(c => c === ' ' ? ' ' : `<span class="ch">${c}</span>`).join(''); });
   const chs = [...H.querySelectorAll('.ch')];
@@ -1691,7 +1715,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { thm.classList.remov
   function settleStatic() { size(); const pbEl = P.querySelector('.pb'); let x = 30, y = pbEl ? pbEl.offsetTop - 14 : Ht - 22; B.forEach(b => { if (x + b.w > W - 30) { x = 30; y -= b.h + 6; } b.x = x; b.y = y - b.h; b.r = 0; x += b.w + 8; b.el.style.transform = `translate(${b.x}px,${b.y}px)`; }); }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started && document.body.classList.contains('poster-mode')) { red ? settleStatic() : drop(); } }), {threshold: .3});
   io.observe(P);
-  window.posterShown = () => { started = false; io.unobserve(P); io.observe(P); };
+  window.posterShown = () => { started = false; io.unobserve(P); io.observe(P); if (!red) { P.classList.remove('boot'); void P.offsetWidth; P.classList.add('boot'); } };
+  window.posterChannel = (n) => { const st = document.getElementById('pStatic'), tag = document.getElementById('chTag');
+    tag.textContent = 'CH ' + n; tag.classList.remove('on'); void tag.offsetWidth; tag.classList.add('on');
+    if (!red && document.body.classList.contains('poster-mode')) { st.classList.remove('on'); void st.offsetWidth; st.classList.add('on'); } };
   addEventListener('resize', () => { if (!started) return; size(); B.forEach(b => { b.x = Math.min(b.x, W - b.w - 14); }); kick(); });
 })();
 
