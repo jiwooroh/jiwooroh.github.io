@@ -347,7 +347,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .how{margin:8px 0 48px}
 .how-lead{margin:0 0 6px;font-size:15px;color:var(--mute)}
 .how-row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:46px 0 58px}
-.how-card{position:relative;z-index:1;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.how-card{position:relative;z-index:1;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1.1),border-color .2s}
 .how-card.in{opacity:1;transform:none}
 .how-card:hover{border-color:var(--ink)}
 .how-card .n{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute)}
@@ -355,8 +355,8 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .how-card p{margin:0;font-size:14px;line-height:1.55;color:var(--body)}
 .how-card .eg{margin-top:auto;padding-top:14px;font-size:12px;font-weight:500;color:var(--main)}
 .how-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-.how-thread path{fill:none;stroke:var(--thread,var(--main));stroke-width:1.4;stroke-linecap:round}
-.how-thread circle{fill:#fff;stroke:var(--thread,var(--main));stroke-width:1.4;opacity:0;transition:opacity .3s}
+.how-thread path{fill:none;stroke:var(--thread,var(--point));stroke-width:2.2;stroke-linecap:round}
+.how-thread circle{fill:#fff;stroke:var(--thread,var(--point));stroke-width:2;opacity:0;transition:opacity .3s}
 .how-thread circle.in{opacity:1}
 @media(max-width:999px){.how-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.how-row{grid-template-columns:1fr;gap:30px;padding:10px 0 10px}}
