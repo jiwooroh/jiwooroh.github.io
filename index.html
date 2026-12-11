@@ -62,14 +62,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:700px){.fx{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 
 /* hero */
-/* little pixel face beside the headline */
-.pxface{position:absolute;top:0;right:0;width:56px;height:56px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.pxface svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;overflow:visible}
-.pxface.hop{transform:translateY(-6px)}
-body.cube-ready .f1 .pxface{top:-8px}
-body.cube-done .hero h1{padding-right:84px}
-body.cube-done .pxface{top:30px}
-@media(max-width:700px){.pxface{width:40px;height:40px}body.cube-done .hero h1{padding-right:52px}}
+/* pixel expression beside the headline (shown once the page has turned) */
+.pxface{display:none;position:absolute;left:calc(640px + 16px);top:34px;width:48px;height:48px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+body.cube-done .pxface{display:block}
+.pxface svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.pxface.hop{transform:translateY(-5px)}
+@media(max-width:1180px){.pxface{left:auto;right:0}body.cube-done .hero h1{padding-right:64px}}
+@media(max-width:999px){body.cube-done .pxface{display:none}body.cube-done .hero h1{padding-right:0}}
 .hero{position:relative;padding:clamp(56px,9vw,96px) 0 14px;min-height:300px}
 .hero svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 h1{position:relative;margin:0;font-weight:500;font-size:clamp(30px,5.2vw,50px);line-height:1.5;letter-spacing:-.03em;color:var(--ink);max-width:17em}
@@ -300,7 +299,7 @@ body.cube-done .att-cap,body.cube-done .hero svg.arcs{display:none}
 body.cube-done .hero{padding:34px 0 0;min-height:0}
 body.cube-done .note{display:none}
 body.cube-done .hero{margin-bottom:30px}
-body.cube-done .hero h1{font-size:30px;line-height:36px;letter-spacing:-.02em;max-width:none}
+body.cube-done .hero h1{font-size:30px;line-height:36px;letter-spacing:-.02em;max-width:640px}
 body.cube-done .tok{background:none!important;box-shadow:none!important;color:var(--ink)!important;padding:0;margin:0;pointer-events:none}
 body.cube-done .tok.m{color:var(--mute)!important}
 .cube-hint{display:none}
@@ -1570,28 +1569,23 @@ const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
 layout('cube');
 
 use('attention');
-/* pixel face: blinks now and then, eyes follow the pointer, smiles on hover, gasps on click */
+/* pixel expression: blinks now and then, eyes follow the pointer, smiles on hover, gasps on click */
 (() => {
-  const G = ['................','....HHHHHHHH....','..HHHHHHHHHHhH..','.HHHHHHSSHHHHhH.','.HHHHHSSSSHHHHH.','HHHHHSSSSSSHHHHH','HHHHSSSSSSSSHHHH','HHHSSSSSSSSSSHHH',
-             'HHHSSSSSSSSSSHHH','HHHSSSSSSSSSSHHH','HHHSBSSSSSSBSHHH','HHHSSSSSSSSSSHHH','HHHHSSSSSSSSHHHH','HHHHHSSSSSSHHHHH','HHHHHHSSSSHHHHHH','.HHHH.SSSS.HHHH.'];
-  const C = {H:'#141418', h:'#46485c', S:'#FBE3D4', B:'#FF96B9'};
-  const px = (x, y, c) => `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
-  const base = G.map((r, y) => [...r].map((ch, x) => C[ch] ? px(x, y, C[ch]) : '').join('')).join('');
-  const E = '#241a18', L = '#E8607E';
-  const eyes = {
-    open: dx => [[5+dx,8],[5+dx,9],[10+dx,8],[10+dx,9]],
-    blink: () => [[4,9],[5,9],[10,9],[11,9]],
-    happy: () => [[4,9],[5,8],[6,9],[9,9],[10,8],[11,9]],
-    wide: () => [[5,7],[5,8],[5,9],[10,7],[10,8],[10,9],[4,8],[11,8]].slice(0,6)
-  };
-  const mouths = { flat: [[7,11],[8,11]], smile: [[6,11],[7,12],[8,12],[9,11]], o: [[7,11],[8,11],[7,12],[8,12]] };
   const hero = document.getElementById('hero'); if (!hero) return;
-  const el = document.createElement('span'); el.className = 'pxface'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Pixel portrait of Jiwoo');
-  let eye = 'open', mouth = 'flat', dx = 0, hover = false, busy = false;
-  const draw = () => {
-    const e = (eye === 'open' ? eyes.open(dx) : eyes[eye]()).map(([x, y]) => px(x, y, E)).join('');
-    el.innerHTML = `<svg viewBox="0 0 16 16">${base}${e}${mouths[mouth].map(([x, y]) => px(x, y, L)).join('')}</svg>`;
+  const INK = '#111', BLUSH = 'rgba(255,79,163,.55)';
+  const px = (x, y, c = INK) => `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c}"/>`;
+  const sq = (x, y, w, h) => { let o = ''; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) o += px(x + i, y + j); return o; };
+  const EYES = {
+    open: d => sq(1 + d, 2, 2, 2) + sq(6 + d, 2, 2, 2),
+    blink: () => sq(1, 3, 2, 1) + sq(6, 3, 2, 1),
+    happy: () => px(0,3) + px(1,2) + px(2,2) + px(3,3) + px(5,3) + px(6,2) + px(7,2) + px(8,3),
+    wide: () => sq(1, 1, 2, 3) + sq(6, 1, 2, 3)
   };
+  const MOUTH = { flat: () => sq(3, 6, 3, 1), smile: () => px(2,6) + sq(3, 7, 3, 1) + px(6,6), o: () => sq(3, 6, 3, 2) };
+  const blush = px(0, 5, BLUSH) + px(8, 5, BLUSH);
+  const el = document.createElement('span'); el.className = 'pxface'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'A small pixel face');
+  let eye = 'open', mouth = 'flat', dx = 0, hover = false, busy = false;
+  const draw = () => { el.innerHTML = `<svg viewBox="-.5 -.5 10 10">${EYES[eye](dx)}${blush}${MOUTH[mouth]()}</svg>`; };
   const rest = () => { if (busy) return; eye = hover ? 'happy' : 'open'; mouth = hover ? 'smile' : 'flat'; draw(); };
   const place = () => { if (!hero.contains(el)) hero.appendChild(el); };
   place(); draw();
@@ -1605,15 +1599,12 @@ use('attention');
   });
   addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect(); if (!r.width) return;
-    const nd = Math.abs(e.clientX - (r.left + r.width / 2)) < 40 ? 0 : Math.sign(e.clientX - (r.left + r.width / 2));
+    const c = r.left + r.width / 2, nd = Math.abs(e.clientX - c) < 30 ? 0 : Math.sign(e.clientX - c);
     if (nd !== dx) { dx = nd; if (eye === 'open') draw(); }
   }, {passive: true});
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   (function blink() {
-    setTimeout(() => {
-      if (!busy && !hover) { eye = 'blink'; draw(); setTimeout(rest, 130); }
-      blink();
-    }, 2400 + Math.random() * 2600);
+    setTimeout(() => { if (!busy && !hover) { eye = 'blink'; draw(); setTimeout(rest, 130); } blink(); }, 2400 + Math.random() * 2600);
   })();
 })();
 
