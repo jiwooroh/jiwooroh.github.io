@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* hero */
 /* pixel expression beside the headline (shown once the page has turned) */
-.pxface{display:none;position:absolute;left:calc(640px + 8px);top:26px;width:60px;height:60px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.pxface{display:none;position:absolute;left:calc(700px + 14px);top:36px;width:52px;height:52px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 body.cube-done .pxface{display:block}
 .pxface svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
 .pxface.hop{transform:translateY(-5px)}
@@ -299,7 +299,7 @@ body.cube-done .att-cap,body.cube-done .hero svg.arcs{display:none}
 body.cube-done .hero{padding:34px 0 0;min-height:0}
 body.cube-done .note{display:none}
 body.cube-done .hero{margin-bottom:30px}
-body.cube-done .hero h1{font-size:30px;line-height:36px;letter-spacing:-.02em;max-width:640px}
+body.cube-done .hero h1{font-size:35px;line-height:43px;letter-spacing:-.025em;max-width:700px}
 body.cube-done .tok{background:none!important;box-shadow:none!important;color:var(--ink)!important;padding:0;margin:0;pointer-events:none}
 body.cube-done .tok.m{color:var(--mute)!important}
 .cube-hint{display:none}
@@ -1569,67 +1569,62 @@ const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
 layout('cube');
 
 use('attention');
-/* pixel expression: blinks now and then, eyes follow the pointer, smiles on hover, gasps on click;
-   a few stray pixels twinkle around it and it glitches for a split second every few seconds */
+/* pixel expression: pupils and brows follow the pointer, winks when you come from below,
+   grins on hover, dozes off when left alone; a few stray pixels twinkle around it */
 (() => {
   const hero = document.getElementById('hero'); if (!hero) return;
-  const INK = '#111', WHITE = '#fff', PINK = '#FF4FA3', NAVY = '#1C398E', BLUSH = 'rgba(255,79,163,.6)';
-  const OX = 2, OY = 2;                                   /* face sits inside a 16×16 field */
-  const px = (x, y, c = INK, o = 1) => `<rect x="${x + OX}" y="${y + OY}" width="1.03" height="1.03" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
-  const sq = (x, y, w, h, c) => { let r = ''; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) r += px(x + i, y + j, c); return r; };
-  const eye = (x, y, h = 3) => sq(x, y, 3, h) + px(x, y, WHITE);
-  const FACE = {
-    open:  d => sq(1, 1, 3, 1) + sq(8, 1, 3, 1) + eye(1 + d, 3) + eye(8 + d, 3),
-    blink: () => sq(1, 1, 3, 1) + sq(8, 1, 3, 1) + sq(1, 5, 3, 1) + sq(8, 5, 3, 1),
-    happy: () => sq(1, 0, 3, 1) + sq(8, 0, 3, 1) + px(1,5) + px(2,4) + px(3,5) + px(8,5) + px(9,4) + px(10,5),
-    wide:  () => sq(1, -1, 3, 1) + sq(8, -1, 3, 1) + eye(1, 2, 4) + eye(8, 2, 4)
+  const PINK = '#FF4FA3', NAVY = '#1C398E';
+  const P = (x, y, c = '#111', o = 1) => `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+  const row = (y, x0, x1) => { let r = ''; for (let x = x0; x <= x1; x++) r += P(x, y); return r; };
+  const box = x => row(4, x, x + 4) + P(x, 5) + P(x + 4, 5) + P(x, 6) + P(x + 4, 6) + P(x, 7) + P(x + 4, 7) + row(8, x, x + 4);
+  const caret = x => P(x + 2, 5) + P(x + 1, 6) + P(x + 3, 6) + P(x, 7) + P(x + 4, 7);
+  const nose = P(6, 8) + P(7, 9);
+  const MOUTH = { smile: P(3, 10) + P(10, 10) + row(11, 4, 9), smirk: P(4, 10) + row(11, 5, 9), grin: P(3, 10) + P(10, 10) + row(11, 3, 10) + row(12, 5, 8), sleep: row(11, 6, 7) };
+  const face = st => {
+    if (st.mode === 'sleep') return row(3, 1, 4) + row(3, 9, 12) + row(6, 1, 5) + row(6, 8, 12) + nose + MOUTH.sleep;
+    if (st.mode === 'grin') return row(1, 1, 4) + row(1, 9, 12) + caret(1) + caret(8) + nose + MOUTH.grin;
+    const brows = row(st.lb ? 1 : 2, 1, 4) + row(st.rb ? 1 : 2, 9, 12);
+    if (st.mode === 'blink') return brows + row(6, 1, 5) + row(6, 8, 12) + nose + MOUTH[st.mouth];
+    const pup = (x) => P(x + 1 + st.px, 5 + st.py);
+    const left = box(1) + pup(1) + P(6, 8);
+    const right = st.wink ? caret(8) : box(8) + pup(8);
+    return brows + left + right + P(7, 9) + MOUTH[st.mouth];
   };
-  const MOUTH = { flat: () => sq(5, 8, 2, 1), smile: () => px(4,8) + sq(5, 9, 2, 1) + px(7,8), o: () => sq(5, 8, 2, 2) };
-  const blush = px(0, 7, BLUSH) + px(11, 7, BLUSH);
-  /* stray pixels live on a ring around the face */
-  const RING = [[-2,-1],[-1,-2],[3,-2],[12,-2],[13,0],[13,3],[-2,4],[13,8],[-2,10],[12,11],[0,12],[6,12],[-1,7],[9,12],[13,12],[5,-2]];
-  const pick = () => RING.slice().sort(() => Math.random() - .5).slice(0, 3 + (Math.random() * 2 | 0))
-    .map(([x, y], i) => px(x, y, i % 3 ? '#7c87a3' : PINK, .35 + Math.random() * .5)).join('');
+  const RING = [[0,0],[13,0],[0,13],[13,13],[6,0],[13,6],[0,9],[12,13],[2,13],[13,10],[8,0],[0,4]];
+  const pick = () => RING.slice().sort(() => Math.random() - .5).slice(0, 2 + (Math.random() * 2 | 0))
+    .map(([x, y], i) => P(x, y, i % 2 ? '#7c87a3' : PINK, .3 + Math.random() * .4)).join('');
   const el = document.createElement('span'); el.className = 'pxface'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'A small pixel face');
-  let state = 'open', mouth = 'flat', dx = 0, hover = false, busy = false, dots = pick(), glitch = 0;
-  const shift = (svg, x, y) => `<g transform="translate(${x} ${y})">${svg}</g>`;
-  const tint = (svg, c) => svg.replace(/fill="#111"/g, `fill="${c}"`).replace(/fill="#fff"/g, `fill="${c}"`);
+  const st = {mode: 'open', px: 1, py: 1, lb: false, rb: false, wink: false, mouth: 'smile'};
+  let hover = false, busy = false, dots = pick(), glitch = 0, idle;
   const draw = () => {
-    const face = FACE[state](dx) + MOUTH[mouth]();
-    let body = blush + face;
-    if (glitch) {                                          /* colour split + one row band slipping sideways */
-      body = shift(tint(face, PINK), -glitch, 0) + shift(tint(face, NAVY), glitch, 0) + blush + face;
-      const band = 3 + (Math.random() * 6 | 0);
-      body += `<rect x="${OX - 1}" y="${band + OY}" width="14" height="1" fill="#fff"/>`;
-    }
-    el.innerHTML = `<svg viewBox="0 0 16 16">${dots}${body}</svg>`;
+    const f = face(st);
+    const body = glitch ? `<g transform="translate(-1 0)">${f.replace(/fill="#111"/g, `fill="${PINK}"`)}</g><g transform="translate(1 0)">${f.replace(/fill="#111"/g, `fill="${NAVY}"`)}</g>` + f : f;
+    el.innerHTML = `<svg viewBox="0 0 14 14" shape-rendering="crispEdges">${dots}${body}</svg>`;
   };
-  const rest = () => { if (busy) return; state = hover ? 'happy' : 'open'; mouth = hover ? 'smile' : 'flat'; draw(); };
   const place = () => { if (!hero.contains(el)) hero.appendChild(el); };
   place(); draw();
   new MutationObserver(place).observe(hero, {childList: true});
-  el.addEventListener('pointerenter', () => { hover = true; rest(); });
-  el.addEventListener('pointerleave', () => { hover = false; rest(); });
-  el.addEventListener('click', () => {
-    busy = true; state = 'wide'; mouth = 'o'; glitch = 1; draw(); el.classList.add('hop');
-    setTimeout(() => { glitch = 0; draw(); el.classList.remove('hop'); }, 160);
-    setTimeout(() => { busy = false; rest(); }, 700);
-  });
+  const wake = () => { clearTimeout(idle); if (st.mode === 'sleep') { st.mode = 'open'; draw(); } idle = setTimeout(() => { if (!hover && !busy) { st.mode = 'sleep'; draw(); } }, 7000); };
+  el.addEventListener('pointerenter', () => { hover = true; st.mode = 'grin'; draw(); });
+  el.addEventListener('pointerleave', () => { hover = false; st.mode = 'open'; draw(); });
+  el.addEventListener('click', () => { glitch = 1; draw(); el.classList.add('hop'); setTimeout(() => { glitch = 0; draw(); el.classList.remove('hop'); }, 160); });
   addEventListener('pointermove', e => {
+    wake(); if (hover) return;
     const r = el.getBoundingClientRect(); if (!r.width) return;
-    const c = r.left + r.width / 2, nd = Math.abs(e.clientX - c) < 30 ? 0 : Math.sign(e.clientX - c);
-    if (nd !== dx) { dx = nd; if (state === 'open') draw(); }
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const step = v => v < -60 ? 0 : v > 60 ? 2 : 1;
+    Object.assign(st, {mode: st.mode === 'blink' ? 'blink' : 'open', px: step(dx), py: step(dy), lb: dx < -250, rb: dx > 250,
+      wink: dx > 40 && dy > 160, mouth: dx < -500 ? 'smirk' : 'smile'});
+    draw();
   }, {passive: true});
+  wake();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   (function blink() {
-    setTimeout(() => { if (!busy && !hover) { state = 'blink'; draw(); setTimeout(rest, 130); } blink(); }, 2400 + Math.random() * 2600);
+    setTimeout(() => { if (!hover && st.mode === 'open') { st.mode = 'blink'; draw(); setTimeout(() => { if (st.mode === 'blink') { st.mode = 'open'; draw(); } }, 130); } blink(); }, 2600 + Math.random() * 2800);
   })();
-  setInterval(() => { dots = pick(); draw(); }, 900);
+  setInterval(() => { dots = pick(); draw(); }, 1100);
   (function glitchy() {
-    setTimeout(() => {
-      if (!busy) { glitch = 1; draw(); setTimeout(() => { glitch = 0; draw(); }, 90 + Math.random() * 60); }
-      glitchy();
-    }, 3200 + Math.random() * 3800);
+    setTimeout(() => { if (!hover) { glitch = 1; draw(); setTimeout(() => { glitch = 0; draw(); }, 90 + Math.random() * 60); } glitchy(); }, 3500 + Math.random() * 4000);
   })();
 })();
 
