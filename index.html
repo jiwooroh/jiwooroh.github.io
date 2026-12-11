@@ -342,24 +342,21 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 
 
 
-/* How I work */
-.how{margin:8px 0 48px}
-.how-lead{margin:0 0 6px;font-size:15px;color:var(--mute)}
-.how-row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:46px 0 58px}
-.how-card{position:relative;z-index:1;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .5s ease,transform .65s cubic-bezier(.2,.9,.25,1.1),border-color .2s}
-.how-card.in{opacity:1;transform:none}
-.how-card:hover{border-color:var(--ink)}
-.how-card .n{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute)}
-.how-card h3{margin:22px 0 6px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-.how-card p{margin:0;font-size:14px;line-height:1.55;color:var(--body)}
-.how-card .eg{margin-top:auto;padding-top:14px;font-size:12px;font-weight:500;color:var(--main)}
-.how-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
-.how-thread path{fill:none;stroke:var(--thread,var(--point));stroke-width:2.2;stroke-linecap:round}
-.how-thread circle{fill:#fff;stroke:var(--thread,var(--point));stroke-width:2;opacity:0;transition:opacity .3s}
-.how-thread circle.in{opacity:1}
-@media(max-width:999px){.how-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.how-row{grid-template-columns:1fr;gap:30px;padding:10px 0 10px}}
-@media(prefers-reduced-motion:reduce){.how-card{opacity:1;transform:none;transition:none}}
+/* Questions I care about */
+.qs{margin:8px 0 56px}
+.qs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:14px}
+.qs-cell{position:relative;overflow:hidden;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px;padding:26px 26px 30px 8px;min-height:230px;border-bottom:1px solid var(--line)}
+.qs-cell:nth-child(odd){border-right:1px solid var(--line)}
+.qs-cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(220px circle at var(--mx,30%) var(--my,30%),rgba(255,79,163,.13),transparent 70%)}
+.qs-cell:hover::before{opacity:1}
+.qs-cell .qn{writing-mode:vertical-rl;font-size:12px;letter-spacing:.08em;color:var(--mute);padding-top:6px}
+.qs-head{display:flex;align-items:flex-start;gap:14px}
+.qs-ic{flex:none;width:36px;height:36px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--main);transition:background .25s,color .25s}
+.qs-cell:hover .qs-ic{background:var(--point);color:#fff}
+.qs-ic svg{width:18px;height:18px}
+.qs-cell h3{margin:0;font-size:clamp(24px,2.3vw,32px);line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.qs-cell p{grid-column:2;margin:34px 0 0;max-width:42ch;font-size:15px;line-height:1.6;color:var(--body)}
+@media(max-width:700px){.qs-grid{grid-template-columns:1fr}.qs-cell{min-height:0;border-right:0!important;padding:22px 6px 24px 0}.qs-cell p{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -422,7 +419,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
       <p>My research sits between <b>computational cognitive science</b> and <b>human–AI interaction</b>: I use cognitive psychology to evaluate and design AI systems. Right now I study whether AI can <b>keep up when a person’s priorities change</b>; before that, in <a href="projects/fit-over-depth.html">Fit Over Depth</a>, memory theory showed why an LLM compressor failed and how to fix it.</p>
       <p>Before research I worked as a <b>UX/UI designer</b>: freelance branding and product projects, and design lead at <img class="logo" data-src="images/logo-likelion.png" alt=""><b>LIKELION</b> and the <b>BDAI</b> big data &amp; AI society. I still think a lot about how to communicate information more clearly, and I love exploring creative ways to express ideas—whether through interfaces, prototypes, or paper figures in <svg class="ic" viewBox="0 0 38 57" aria-label="Figma"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><b>Figma</b> and <svg class="ic" viewBox="0 0 24 24" aria-label="Adobe"><path fill="#FA0F00" d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm6.232 0H24v21.248z"/></svg><b>Adobe</b> tools. One of my greatest passions is <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><b>English parliamentary debate</b>: I love asking why and arguing through issues from different fields, and it is where my strongest trait, questioning, comes from.</p>
       <div class="tags"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></svg>Computational Cognitive Science</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Human–AI Interaction</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>AI Evaluation</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>UX / Visual Design</span></div>
-      <p>Outside research, I build <svg class="ic" viewBox="0 0 24 24" aria-label="Obsidian"><path fill="#7C3AED" d="M12 1.5 5 6.5l1.6 10.3L12 22.5l5.4-5.7L19 6.5z"/><path fill="#A78BFA" d="M12 1.5 9.2 12.4 12 22.5l5.4-5.7z"/></svg><b>Obsidian plugins</b> that people actually use, and write on <svg class="ic" viewBox="0 0 24 24" aria-label="Medium"><path fill="#111" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg><a href="https://medium.com/@lucyroh529">Medium</a> and <svg class="ic" viewBox="0 0 24 24" aria-label="Velog"><rect width="24" height="24" rx="5" fill="#20C997"/><path d="M7 7.5l4.2 9.5L17 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><a href="https://velog.io/@lucytheboss/posts">Velog</a>.<br>Find my code at <svg class="ic" viewBox="0 0 24 24" aria-label="GitHub"><path fill="#111" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><a href="https://github.com/jiwooroh">@jiwooroh</a>! ٩( ᐖ )و</p>
+      <p>What I enjoy most is <b>spotting a gap and testing an idea right away</b>. That is why I joined startup teams like <a href="projects/niot-naeot.html">Niot Naeot</a> and <a href="projects/danim.html">Danim</a>, and why I build <svg class="ic" viewBox="0 0 24 24" aria-label="Obsidian"><path fill="#7C3AED" d="M12 1.5 5 6.5l1.6 10.3L12 22.5l5.4-5.7L19 6.5z"/><path fill="#A78BFA" d="M12 1.5 9.2 12.4 12 22.5l5.4-5.7z"/></svg><b>Obsidian plugins</b> that people actually use. I also write on <svg class="ic" viewBox="0 0 24 24" aria-label="Medium"><path fill="#111" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg><a href="https://medium.com/@lucyroh529">Medium</a> and <svg class="ic" viewBox="0 0 24 24" aria-label="Velog"><rect width="24" height="24" rx="5" fill="#20C997"/><path d="M7 7.5l4.2 9.5L17 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><a href="https://velog.io/@lucytheboss/posts">Velog</a>.<br>Find my code at <svg class="ic" viewBox="0 0 24 24" aria-label="GitHub"><path fill="#111" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><a href="https://github.com/jiwooroh">@jiwooroh</a>! ٩( ᐖ )و</p>
     </div>
   </div>
 
@@ -439,15 +436,13 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     </ul>
   </details>
 
-  <section class="how" id="how" aria-labelledby="h-how">
-    <div class="sec-head"><h2 id="h-how">How I work</h2></div>
-    <p class="how-lead">From a question to something people use.</p>
-    <div class="how-row" id="howRow">
-      <svg class="how-thread" id="howThread" aria-hidden="true"></svg>
-      <article class="how-card"><span class="n">01</span><h3>Notice</h3><p>Start from what people actually do: interviews, usage logs, the moments where a product or a model lets them down.</p><span class="eg">LUCAUS log audit · Niot Naeot interviews</span></article>
-      <article class="how-card"><span class="n">02</span><h3>Borrow a lens</h3><p>Find the cognitive-psychology idea that explains it: memory, attention, stated vs. revealed preference.</p><span class="eg">Fit Over Depth · PRISM</span></article>
-      <article class="how-card"><span class="n">03</span><h3>Measure</h3><p>Turn the idea into a test on models and people, with probes, real choices and honest baselines.</p><span class="eg">Beyond Demographics · PRISM</span></article>
-      <article class="how-card"><span class="n">04</span><h3>Make it usable</h3><p>Ship what I learn as something people can touch: prototypes, interfaces and tools.</p><span class="eg">Class Agent · Obsidian plugins</span></article>
+  <section class="qs" id="questions" aria-labelledby="h-qs">
+    <div class="sec-head"><h2 id="h-qs">Questions I care about</h2></div>
+    <div class="qs-grid">
+      <article class="qs-cell"><span class="qn">01</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Cultural<br>Signals</h3></div></div><p>How AI represents the implicit signs people never say out loud, especially the cultural ones a language carries beyond its words.</p></article>
+      <article class="qs-cell"><span class="qn">02</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></span><h3>Shifting<br>Minds</h3></div></div><p>How a person’s thinking changes over the turns of a conversation, and whether the model’s picture of them changes with it.</p></article>
+      <article class="qs-cell"><span class="qn">03</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span><h3>Machine<br>Psychology</h3></div></div><p>Using cognitive-psychology theories as a lens to probe what models encode inside, and why they behave the way they do.</p></article>
+      <article class="qs-cell"><span class="qn">04</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0"/><rect x="15" y="5" width="6" height="6" rx="1.5"/><path d="M14 20a4 4 0 0 1 8 0"/></svg></span><h3>Humans<br>vs. Models</h3></div></div><p>Where AI representations of people line up with human cognition, and where they part ways.</p></article>
     </div>
   </section>
   <section id="research" data-cursor="research" data-cursor-bg="#C7D2FE" aria-labelledby="h-research"><div class="sec-head"><h2 id="h-research">Research</h2><div class="sec-actions"><a class="see-archive" href="projects.html#research">Show all →</a></div></div><div id="research-list"></div></section>
@@ -1548,61 +1543,10 @@ const qs = new URLSearchParams(location.search);
 if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
 
-/* How I work: cards appear one by one, and a thread is drawn from each card to the next */
-(() => {
-  const row = document.getElementById('howRow'); if (!row) return;
-  const svg = document.getElementById('howThread'), cards = [...row.querySelectorAll('.how-card')];
-  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let paths = [], played = false;
-  function build() {
-    svg.setAttribute('viewBox', `0 0 ${row.clientWidth} ${row.clientHeight}`);
-    /* layout boxes (not the animated transform), shifted by each card's resting offset */
-    const box = c => { const l = c.offsetLeft, t = c.offsetTop, w = c.offsetWidth, h = c.offsetHeight; return {l, t, r: l + w, b: t + h, w, h}; };
-    let html = '';
-    for (let i = 0; i < cards.length - 1; i++) {
-      const a = box(cards[i]), b = box(cards[i + 1]);
-      let d, p0, p1;
-      if (b.l > a.r - 4) {                     /* side by side: alternate over the top and under the bottom */
-        if (i % 2 === 0) {                     /* over: leave a's top edge, arc up, land on b's top edge */
-          p0 = [a.r - a.w * .3, a.t]; p1 = [b.l + b.w * .3, b.t];
-          const top = Math.min(p0[1], p1[1]) - 40;
-          d = `M${p0} C${p0[0]},${top} ${p1[0]},${top} ${p1}`;
-        } else {                               /* under: leave a's bottom edge, dip and loop below, rise into b's bottom edge */
-          p0 = [a.r - a.w * .3, a.b]; p1 = [b.l + b.w * .3, b.b];
-          const bot = Math.max(p0[1], p1[1]) + 40;
-          d = `M${p0} C${p0[0]},${bot} ${p1[0]},${bot} ${p1}`;
-        }
-      } else {                                 /* stacked: from the bottom of one card to the top of the next */
-        p0 = [a.l + a.w * .5, a.b]; p1 = [b.l + b.w * .5, b.t];
-        const my = (p0[1] + p1[1]) / 2;
-        d = `M${p0} C${p0[0]},${my} ${p1[0]},${my} ${p1}`;
-      }
-      html += `<path d="${d}"/><circle cx="${p0[0]}" cy="${p0[1]}" r="6"/><circle cx="${p1[0]}" cy="${p1[1]}" r="6"/>`;
-    }
-    svg.innerHTML = html;
-    paths = [...svg.querySelectorAll('path')];
-    paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = played ? 0 : L; });
-    if (played) svg.querySelectorAll('circle').forEach(c => c.classList.add('in'));
-  }
-  const dots = i => [...svg.querySelectorAll('circle')].slice(i * 2, i * 2 + 2);
-  function play() {
-    played = true; if (red) { cards.forEach(c => c.classList.add('in')); build(); return; }
-    let t = 0;
-    cards.forEach((c, i) => {
-      setTimeout(() => c.classList.add('in'), t);
-      if (i < cards.length - 1) {
-        const p = paths[i], L = p.getTotalLength(), start = t + 520;
-        setTimeout(() => { dots(i)[0].classList.add('in'); p.style.transition = 'stroke-dashoffset .72s cubic-bezier(.6,0,.3,1)'; p.style.strokeDashoffset = 0; }, start);
-        setTimeout(() => dots(i)[1].classList.add('in'), start + 680);
-        t = start + 520;
-      }
-    });
-  }
-  requestAnimationFrame(build);
-  addEventListener('resize', () => { clearTimeout(build.t); build.t = setTimeout(build, 120); });
-  if (document.fonts) document.fonts.ready.then(build);
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); build(); play(); } }), {threshold: .35}).observe(row);
-})();
+/* Questions: a soft glow follows the pointer inside each cell */
+document.querySelectorAll('.qs-cell').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
 /* accent colours used by the canvas and attention map */
 const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
 layout('cube');
