@@ -62,6 +62,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:700px){.fx{justify-content:flex-start;mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 
 /* hero */
+/* little pixel face beside the headline */
+.pxface{position:absolute;top:0;right:0;width:56px;height:56px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.pxface svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;overflow:visible}
+.pxface.hop{transform:translateY(-6px)}
+body.cube-ready .f1 .pxface{top:-8px}
+body.cube-done .hero h1{padding-right:84px}
+body.cube-done .pxface{top:30px}
+@media(max-width:700px){.pxface{width:40px;height:40px}body.cube-done .hero h1{padding-right:52px}}
 .hero{position:relative;padding:clamp(56px,9vw,96px) 0 14px;min-height:300px}
 .hero svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 h1{position:relative;margin:0;font-weight:500;font-size:clamp(30px,5.2vw,50px);line-height:1.5;letter-spacing:-.03em;color:var(--ink);max-width:17em}
@@ -1562,6 +1570,52 @@ const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
 layout('cube');
 
 use('attention');
+/* pixel face: blinks now and then, eyes follow the pointer, smiles on hover, gasps on click */
+(() => {
+  const G = ['................','....HHHHHHHH....','..HHHHHHHHHHhH..','.HHHHHHSSHHHHhH.','.HHHHHSSSSHHHHH.','HHHHHSSSSSSHHHHH','HHHHSSSSSSSSHHHH','HHHSSSSSSSSSSHHH',
+             'HHHSSSSSSSSSSHHH','HHHSSSSSSSSSSHHH','HHHSBSSSSSSBSHHH','HHHSSSSSSSSSSHHH','HHHHSSSSSSSSHHHH','HHHHHSSSSSSHHHHH','HHHHHHSSSSHHHHHH','.HHHH.SSSS.HHHH.'];
+  const C = {H:'#141418', h:'#46485c', S:'#FBE3D4', B:'#FF96B9'};
+  const px = (x, y, c) => `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
+  const base = G.map((r, y) => [...r].map((ch, x) => C[ch] ? px(x, y, C[ch]) : '').join('')).join('');
+  const E = '#241a18', L = '#E8607E';
+  const eyes = {
+    open: dx => [[5+dx,8],[5+dx,9],[10+dx,8],[10+dx,9]],
+    blink: () => [[4,9],[5,9],[10,9],[11,9]],
+    happy: () => [[4,9],[5,8],[6,9],[9,9],[10,8],[11,9]],
+    wide: () => [[5,7],[5,8],[5,9],[10,7],[10,8],[10,9],[4,8],[11,8]].slice(0,6)
+  };
+  const mouths = { flat: [[7,11],[8,11]], smile: [[6,11],[7,12],[8,12],[9,11]], o: [[7,11],[8,11],[7,12],[8,12]] };
+  const hero = document.getElementById('hero'); if (!hero) return;
+  const el = document.createElement('span'); el.className = 'pxface'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Pixel portrait of Jiwoo');
+  let eye = 'open', mouth = 'flat', dx = 0, hover = false, busy = false;
+  const draw = () => {
+    const e = (eye === 'open' ? eyes.open(dx) : eyes[eye]()).map(([x, y]) => px(x, y, E)).join('');
+    el.innerHTML = `<svg viewBox="0 0 16 16">${base}${e}${mouths[mouth].map(([x, y]) => px(x, y, L)).join('')}</svg>`;
+  };
+  const rest = () => { if (busy) return; eye = hover ? 'happy' : 'open'; mouth = hover ? 'smile' : 'flat'; draw(); };
+  const place = () => { if (!hero.contains(el)) hero.appendChild(el); };
+  place(); draw();
+  new MutationObserver(place).observe(hero, {childList: true});
+  el.addEventListener('pointerenter', () => { hover = true; rest(); });
+  el.addEventListener('pointerleave', () => { hover = false; rest(); });
+  el.addEventListener('click', () => {
+    busy = true; eye = 'wide'; mouth = 'o'; draw(); el.classList.add('hop');
+    setTimeout(() => el.classList.remove('hop'), 180);
+    setTimeout(() => { busy = false; rest(); }, 700);
+  });
+  addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    const nd = Math.abs(e.clientX - (r.left + r.width / 2)) < 40 ? 0 : Math.sign(e.clientX - (r.left + r.width / 2));
+    if (nd !== dx) { dx = nd; if (eye === 'open') draw(); }
+  }, {passive: true});
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  (function blink() {
+    setTimeout(() => {
+      if (!busy && !hover) { eye = 'blink'; draw(); setTimeout(rest, 130); }
+      blink();
+    }, 2400 + Math.random() * 2600);
+  })();
+})();
 
 }
 </script>
