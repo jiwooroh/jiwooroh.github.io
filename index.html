@@ -27,7 +27,7 @@ COLOUR  white ground, ink #111, muted grey-blue for secondary text, navy #1C398E
 TYPE    Inter Tight throughout
 */
 :root{
-  --bg:#fff; --ink:#111; --body:#222; --mute:#7c87a3; --line:#e8eaf0; --soft:#f5f6f9;
+  --bg:#fff; --ink:#111; --body:#222; --mute:#7f8f91; --line:#e8eaf0; --soft:#f5f6f9;
   --main:#1C398E; --point:#ff4fa3; --tbg:#f3f1ec; --main-rgb:28,57,142; --on-main:#fff; --on-point:#fff;
   --navy:var(--main); --pink:var(--point); --yellow:#ffd43b;
   --w:1024px;
@@ -122,8 +122,8 @@ h2{margin:0 0 6px;font-size:16px;font-weight:500;letter-spacing:.08em;text-trans
 .sec-actions{display:inline-flex;align-items:center;gap:14px}
 .show-all,.see-archive{font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .show-all:hover,.see-archive:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-section{margin-bottom:48px}
-.item{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;padding:26px 0;border-bottom:1px solid var(--line)}
+section{margin-bottom:72px}
+.item{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
 .item:last-child,.item.last-vis{border-bottom:0}
 .item.more[hidden]{display:none}
 .item.click{position:relative}
@@ -137,9 +137,10 @@ section{margin-bottom:48px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb.fit{background:#fff}
 .thumb.fit img{object-fit:cover;object-position:center}
-.thumb .ph{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--navy);text-transform:uppercase;padding:8px;text-align:center}
+.thumb.empty{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.thumb .ph{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;padding:8px;text-align:center}
 .venue{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.title{transition:color .2s;font-size:21px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
+.title{transition:color .2s;font-size:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:2px 0 6px;text-wrap:balance}
 .gh-star{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:3px 9px 3px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--ink);text-decoration:none;vertical-align:1px;transition:border-color .2s,background .2s}
 .gh-star[hidden]{display:none}
 .gh-star svg{width:11px;height:11px;color:#E3B341}
@@ -185,20 +186,20 @@ body[data-layout=split] .intro{grid-template-columns:1fr}
 body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 @media(min-width:1000px){
   body[data-layout=sidebar] header{display:none}
-  body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;max-width:1380px;margin:0 auto;padding:0 32px}
+  body[data-layout=sidebar] .page{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(56px,8vw,120px);max-width:1380px;margin:0 auto;padding:0 32px}
   body[data-layout=sidebar] .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;height:100vh;height:100dvh;padding:22px 0 22px;overflow:hidden}
   body[data-layout=sidebar] .side-name{font-size:30px;font-weight:500;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
   body[data-layout=sidebar] .photo{--pw:260px}
   @media(max-height:700px){body[data-layout=sidebar] .photo{--pw:210px}body[data-layout=sidebar] .side{gap:8px;padding:16px 0 16px}}
-  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:5px;margin-top:auto}
-  body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
+  body[data-layout=sidebar] .side-nav{display:flex;flex-direction:column;gap:9px;margin-top:auto}
+  body[data-layout=sidebar] .side-nav a{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:2px 0;align-self:flex-start}
   body[data-layout=sidebar] .side-nav a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] .side-nav .sep{display:block;height:1px;width:44px;background:var(--line);margin:5px 0 3px}
   body[data-layout=sidebar] .side-nav a.sub{color:var(--mute);font-weight:500}
   body[data-layout=sidebar] .side-nav a.sub:hover{color:var(--ink)}
-  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:16px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}
+  body[data-layout=sidebar] .side-links{display:flex;align-items:center;gap:18px;margin-top:22px;font-size:13px;font-weight:500;color:var(--mute)}
   body[data-layout=sidebar] .side-links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute)}
-  body[data-layout=sidebar] .side-links a svg{width:13px;height:13px;flex:none}
+  body[data-layout=sidebar] .side-links a svg{width:16px;height:16px;flex:none}
   body[data-layout=sidebar] .side-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
   body[data-layout=sidebar] main.wrap{max-width:none;padding:0}
   body[data-layout=sidebar] .hero{padding:30px 0 10px;min-height:0}
@@ -286,7 +287,14 @@ body.cube-ready .face{position:absolute;inset:0;display:flex;flex-direction:colu
 body.cube-ready .f1 .hero{padding:0}
 body.cube-ready .f1{justify-content:flex-start;padding-top:max(100px,26vh)}
 body.cube-ready .f2 .intro{grid-template-columns:1fr}
-body.cube-flipped .intro{padding-top:40px}
+body.cube-flipped .intro{padding-top:28px}
+body.cube-done .att-cap,body.cube-done .hero svg.arcs{display:none}
+body.cube-done .hero{padding:34px 0 0;min-height:0}
+body.cube-done .note{display:none}
+body.cube-done .hero{margin-bottom:30px}
+body.cube-done .hero h1{font-size:30px;line-height:36px;letter-spacing:-.02em;max-width:none}
+body.cube-done .tok{background:none!important;box-shadow:none!important;color:var(--ink)!important;padding:0;margin:0;pointer-events:none}
+body.cube-done .tok.m{color:var(--mute)!important}
 .cube-hint{display:none}
 body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);animation:hint 1.8s ease-in-out infinite}
 @keyframes hint{50%{transform:translateY(5px)}}
@@ -396,13 +404,11 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
     <a href="#design">UX/UI</a>
     <a href="#product">Product</a>
     <a href="#experience">Experience</a>
-    <span class="sep" aria-hidden="true"></span>
-    <a class="sub" href="projects.html">All Projects ↗</a>
-    <a class="sub" href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+    <a href="files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
   <div class="side-links">
-    <a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a>
-    <a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+    <a href="mailto:lucyroh529@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></a>
+    <a href="https://github.com/jiwooroh" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
   </div>
 </aside>
 <button type="button" class="surprise-btn" id="surpriseBtn" aria-pressed="false">Surprise me ✦</button>
@@ -490,7 +496,7 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
-  {img:'images/p/thumb-soon-hfpsych.jpg', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
+  {ph:'Coming soon', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
    chip:['implicit shifts','#E0E7FF',2.4],
    title:'Can LLMs Keep Up When a Person\u2019s Priorities Shift?',
    desc:'Personas hold competing values, such as honesty versus a white lie, whose order changes with the situation. LLMs predict each persona\u2019s choice when the priority does not shift, shifts explicitly, or shifts only by implication, and we compare those predictions with real human choices. <b>I design the scenarios and the implicit-shift condition.</b>', links:[]},
@@ -557,7 +563,7 @@ const ICON = {
 const LABEL = {code:'Code', paper:'Paper', web:'Webpage', prototype:'Prototype'};
 const row = p => `<article class="item${p.slug ? ' click' : ''}">
   ${p.chip ? `<span class="card-chip" title="Drag to peel · double-click to snap back" style="--cbg:${p.chip[1]};--cr:${p.chip[2]}deg">${p.chip[0]}</span>` : ''}
-  <div class="thumb${p.fit ? ' fit' : ''}">${p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
+  <div class="thumb${p.fit ? ' fit' : ''}${p.ph ? ' empty' : ''}">${p.ph ? `<div class="ph">${p.ph}</div>` : p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:this.dataset.t}))" data-t="${p.title.split(':')[0].replace(/"/g,'')}">` : `<div class="ph">${p.title.split(':')[0]}</div>`}</div>
   <div><div class="venue">${p.venue}${p.repo ? `<a class="gh-star" data-repo="${p.repo}" href="${GH}${p.repo}" hidden><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L.8 6.1l5-.7z"/></svg><span></span></a>` : ''}</div><div class="title">${p.slug ? `<a href="projects/${p.slug}.html">${p.title}</a>` : p.title}</div><p class="desc">${p.desc}</p>
   ${p.links.length?`<div class="links">${p.links.map(([k,u,l])=>`<a href="${u}">${ICON[k]}${l||LABEL[k]}</a>`).join('')}</div>`:''}</div>
 </article>`;
@@ -1145,7 +1151,7 @@ FX.attention = { label: 'Attention', mount() {
     show(start);
   };
   const setCap = () => {
-    if (mine) { capTxt.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; capCtl.innerHTML = '<button type="button" class="try">Try your own sentence →</button>'; }
+    if (mine) { capTxt.innerHTML = 'An attention map of my own sentence. <em>Hover a word.</em>'; capCtl.innerHTML = ''; }
     else { capTxt.innerHTML = 'Your sentence. <em>Hover a word.</em>'; capCtl.innerHTML = ''; }
   };
   const openTry = () => { mine = false; touched = true; form.hidden = false; setCap(); input.focus(); if (input.value.trim()) update(); };
@@ -1346,7 +1352,7 @@ function toFlatIntro() {          /* after the turn: intro sits where the cube w
 }
 function cubeArm() {
   if (document.body.dataset.cube !== 'on' || reduce) { toFlat(); cubeState = 'title'; return; }
-  document.body.classList.remove('cube-flipped');
+  document.body.classList.remove('cube-flipped', 'cube-done');
   document.body.style.setProperty('--hoff', hOff() + 'px');
   document.body.classList.add('cube-ready');
   f1.prepend(topRowEl); f2.appendChild(intro);
@@ -1367,7 +1373,7 @@ function turn(to) {
     if (to === 'intro') {
       /* flatten without a visible jump: keep the intro exactly where the turned face left it */
       const before = intro.getBoundingClientRect().top;
-      toFlat(); cubeState = 'done';
+      toFlat(); document.body.classList.add('cube-done'); cubeState = 'done';
       const after = intro.getBoundingClientRect().top;
       const html = document.documentElement, prev = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
       scrollBy(0, after - before); html.style.scrollBehavior = prev;
