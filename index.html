@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* hero */
 /* pixel expression beside the headline (shown once the page has turned) */
-.pxface{display:none;position:absolute;left:calc(640px + 16px);top:34px;width:48px;height:48px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.pxface{display:none;position:absolute;left:calc(640px + 8px);top:26px;width:60px;height:60px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 body.cube-done .pxface{display:block}
 .pxface svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
 .pxface.hop{transform:translateY(-5px)}
@@ -1569,42 +1569,67 @@ const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
 layout('cube');
 
 use('attention');
-/* pixel expression: blinks now and then, eyes follow the pointer, smiles on hover, gasps on click */
+/* pixel expression: blinks now and then, eyes follow the pointer, smiles on hover, gasps on click;
+   a few stray pixels twinkle around it and it glitches for a split second every few seconds */
 (() => {
   const hero = document.getElementById('hero'); if (!hero) return;
-  const INK = '#111', BLUSH = 'rgba(255,79,163,.55)';
-  const px = (x, y, c = INK) => `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c}"/>`;
-  const sq = (x, y, w, h) => { let o = ''; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) o += px(x + i, y + j); return o; };
-  const EYES = {
-    open: d => sq(1 + d, 2, 2, 2) + sq(6 + d, 2, 2, 2),
-    blink: () => sq(1, 3, 2, 1) + sq(6, 3, 2, 1),
-    happy: () => px(0,3) + px(1,2) + px(2,2) + px(3,3) + px(5,3) + px(6,2) + px(7,2) + px(8,3),
-    wide: () => sq(1, 1, 2, 3) + sq(6, 1, 2, 3)
+  const INK = '#111', WHITE = '#fff', PINK = '#FF4FA3', NAVY = '#1C398E', BLUSH = 'rgba(255,79,163,.6)';
+  const OX = 2, OY = 2;                                   /* face sits inside a 16×16 field */
+  const px = (x, y, c = INK, o = 1) => `<rect x="${x + OX}" y="${y + OY}" width="1.03" height="1.03" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+  const sq = (x, y, w, h, c) => { let r = ''; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) r += px(x + i, y + j, c); return r; };
+  const eye = (x, y, h = 3) => sq(x, y, 3, h) + px(x, y, WHITE);
+  const FACE = {
+    open:  d => sq(1, 1, 3, 1) + sq(8, 1, 3, 1) + eye(1 + d, 3) + eye(8 + d, 3),
+    blink: () => sq(1, 1, 3, 1) + sq(8, 1, 3, 1) + sq(1, 5, 3, 1) + sq(8, 5, 3, 1),
+    happy: () => sq(1, 0, 3, 1) + sq(8, 0, 3, 1) + px(1,5) + px(2,4) + px(3,5) + px(8,5) + px(9,4) + px(10,5),
+    wide:  () => sq(1, -1, 3, 1) + sq(8, -1, 3, 1) + eye(1, 2, 4) + eye(8, 2, 4)
   };
-  const MOUTH = { flat: () => sq(3, 6, 3, 1), smile: () => px(2,6) + sq(3, 7, 3, 1) + px(6,6), o: () => sq(3, 6, 3, 2) };
-  const blush = px(0, 5, BLUSH) + px(8, 5, BLUSH);
+  const MOUTH = { flat: () => sq(5, 8, 2, 1), smile: () => px(4,8) + sq(5, 9, 2, 1) + px(7,8), o: () => sq(5, 8, 2, 2) };
+  const blush = px(0, 7, BLUSH) + px(11, 7, BLUSH);
+  /* stray pixels live on a ring around the face */
+  const RING = [[-2,-1],[-1,-2],[3,-2],[12,-2],[13,0],[13,3],[-2,4],[13,8],[-2,10],[12,11],[0,12],[6,12],[-1,7],[9,12],[13,12],[5,-2]];
+  const pick = () => RING.slice().sort(() => Math.random() - .5).slice(0, 3 + (Math.random() * 2 | 0))
+    .map(([x, y], i) => px(x, y, i % 3 ? '#7c87a3' : PINK, .35 + Math.random() * .5)).join('');
   const el = document.createElement('span'); el.className = 'pxface'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'A small pixel face');
-  let eye = 'open', mouth = 'flat', dx = 0, hover = false, busy = false;
-  const draw = () => { el.innerHTML = `<svg viewBox="-.5 -.5 10 10">${EYES[eye](dx)}${blush}${MOUTH[mouth]()}</svg>`; };
-  const rest = () => { if (busy) return; eye = hover ? 'happy' : 'open'; mouth = hover ? 'smile' : 'flat'; draw(); };
+  let state = 'open', mouth = 'flat', dx = 0, hover = false, busy = false, dots = pick(), glitch = 0;
+  const shift = (svg, x, y) => `<g transform="translate(${x} ${y})">${svg}</g>`;
+  const tint = (svg, c) => svg.replace(/fill="#111"/g, `fill="${c}"`).replace(/fill="#fff"/g, `fill="${c}"`);
+  const draw = () => {
+    const face = FACE[state](dx) + MOUTH[mouth]();
+    let body = blush + face;
+    if (glitch) {                                          /* colour split + one row band slipping sideways */
+      body = shift(tint(face, PINK), -glitch, 0) + shift(tint(face, NAVY), glitch, 0) + blush + face;
+      const band = 3 + (Math.random() * 6 | 0);
+      body += `<rect x="${OX - 1}" y="${band + OY}" width="14" height="1" fill="#fff"/>`;
+    }
+    el.innerHTML = `<svg viewBox="0 0 16 16">${dots}${body}</svg>`;
+  };
+  const rest = () => { if (busy) return; state = hover ? 'happy' : 'open'; mouth = hover ? 'smile' : 'flat'; draw(); };
   const place = () => { if (!hero.contains(el)) hero.appendChild(el); };
   place(); draw();
   new MutationObserver(place).observe(hero, {childList: true});
   el.addEventListener('pointerenter', () => { hover = true; rest(); });
   el.addEventListener('pointerleave', () => { hover = false; rest(); });
   el.addEventListener('click', () => {
-    busy = true; eye = 'wide'; mouth = 'o'; draw(); el.classList.add('hop');
-    setTimeout(() => el.classList.remove('hop'), 180);
+    busy = true; state = 'wide'; mouth = 'o'; glitch = 1; draw(); el.classList.add('hop');
+    setTimeout(() => { glitch = 0; draw(); el.classList.remove('hop'); }, 160);
     setTimeout(() => { busy = false; rest(); }, 700);
   });
   addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect(); if (!r.width) return;
     const c = r.left + r.width / 2, nd = Math.abs(e.clientX - c) < 30 ? 0 : Math.sign(e.clientX - c);
-    if (nd !== dx) { dx = nd; if (eye === 'open') draw(); }
+    if (nd !== dx) { dx = nd; if (state === 'open') draw(); }
   }, {passive: true});
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   (function blink() {
-    setTimeout(() => { if (!busy && !hover) { eye = 'blink'; draw(); setTimeout(rest, 130); } blink(); }, 2400 + Math.random() * 2600);
+    setTimeout(() => { if (!busy && !hover) { state = 'blink'; draw(); setTimeout(rest, 130); } blink(); }, 2400 + Math.random() * 2600);
+  })();
+  setInterval(() => { dots = pick(); draw(); }, 900);
+  (function glitchy() {
+    setTimeout(() => {
+      if (!busy) { glitch = 1; draw(); setTimeout(() => { glitch = 0; draw(); }, 90 + Math.random() * 60); }
+      glitchy();
+    }, 3200 + Math.random() * 3800);
   })();
 })();
 
