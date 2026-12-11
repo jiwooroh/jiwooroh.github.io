@@ -342,21 +342,17 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 
 
 
-/* Questions I care about */
-.qs{margin:8px 0 56px}
-.qs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:14px}
-.qs-cell{position:relative;overflow:hidden;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 14px;padding:26px 26px 30px 8px;min-height:230px;border-bottom:1px solid var(--line)}
-.qs-cell:nth-child(odd){border-right:1px solid var(--line)}
-.qs-cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(220px circle at var(--mx,30%) var(--my,30%),rgba(255,79,163,.13),transparent 70%)}
-.qs-cell:hover::before{opacity:1}
-.qs-cell .qn{writing-mode:vertical-rl;font-size:12px;letter-spacing:.08em;color:var(--mute);padding-top:6px}
-.qs-head{display:flex;align-items:flex-start;gap:14px}
-.qs-ic{flex:none;width:36px;height:36px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--main);transition:background .25s,color .25s}
-.qs-cell:hover .qs-ic{background:var(--point);color:#fff}
-.qs-ic svg{width:18px;height:18px}
-.qs-cell h3{margin:0;font-size:clamp(24px,2.3vw,32px);line-height:1.05;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
-.qs-cell p{grid-column:2;margin:34px 0 0;max-width:42ch;font-size:15px;line-height:1.6;color:var(--body)}
-@media(max-width:700px){.qs-grid{grid-template-columns:1fr}.qs-cell{min-height:0;border-right:0!important;padding:22px 6px 24px 0}.qs-cell p{margin-top:18px}}
+/* Questions I care about: same type scale as the project rows */
+.qs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+.qs-cell{position:relative;padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.qs-cell:nth-last-child(-n+2){border-bottom:0}
+.qs-cell .venue{display:flex;align-items:center;gap:8px}
+.qs-cell .venue svg{width:14px;height:14px;color:var(--navy)}
+.qs-cell .title{margin:6px 0 8px}
+.qs-cell .desc{max-width:46ch}
+.qs-cell .links a{padding:0}
+.qs-cell:hover .title{color:var(--navy)}
+@media(max-width:700px){.qs-grid{grid-template-columns:1fr}.qs-cell:nth-last-child(2){border-bottom:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -439,10 +435,10 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
   <section class="qs" id="questions" aria-labelledby="h-qs">
     <div class="sec-head"><h2 id="h-qs">Questions I care about</h2></div>
     <div class="qs-grid">
-      <article class="qs-cell"><span class="qn">01</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Cultural<br>Signals</h3></div></div><p>How AI represents the implicit signs people never say out loud, especially the cultural ones a language carries beyond its words.</p></article>
-      <article class="qs-cell"><span class="qn">02</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></span><h3>Shifting<br>Minds</h3></div></div><p>How a person’s thinking changes over the turns of a conversation, and whether the model’s picture of them changes with it.</p></article>
-      <article class="qs-cell"><span class="qn">03</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span><h3>Machine<br>Psychology</h3></div></div><p>Using cognitive-psychology theories as a lens to probe what models encode inside, and why they behave the way they do.</p></article>
-      <article class="qs-cell"><span class="qn">04</span><div><div class="qs-head"><span class="qs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0"/><rect x="15" y="5" width="6" height="6" rx="1.5"/><path d="M14 20a4 4 0 0 1 8 0"/></svg></span><h3>Humans<br>vs. Models</h3></div></div><p>Where AI representations of people line up with human cognition, and where they part ways.</p></article>
+      <article class="qs-cell"><div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>01 · Culture</div><div class="title">Cultural Signals</div><p class="desc">How AI represents the <b>implicit signs people never say out loud</b>, especially the cultural ones a language carries beyond its words.</p><div class="links"><a href="projects/beyond-demographics.html"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8M7 3l3 3-3 3"/></svg>Beyond Demographics</a></div></article>
+      <article class="qs-cell"><div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>02 · Conversation</div><div class="title">Shifting Minds</div><p class="desc">How a person’s thinking <b>changes over the turns of a conversation</b>, and whether the model’s picture of them changes with it.</p><div class="links"><a href="projects/stated-vs-revealed.html"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8M7 3l3 3-3 3"/></svg>Stated vs. Revealed Preferences</a></div></article>
+      <article class="qs-cell"><div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>03 · Method</div><div class="title">Machine Psychology</div><p class="desc">Using <b>cognitive-psychology theories as a lens</b> to probe what models encode inside, and why they behave the way they do.</p><div class="links"><a href="projects/fit-over-depth.html"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h8M7 3l3 3-3 3"/></svg>Fit Over Depth</a></div></article>
+      <article class="qs-cell"><div class="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M3 20a5 5 0 0 1 10 0"/><rect x="15" y="5" width="6" height="6" rx="1.5"/><path d="M14 20a4 4 0 0 1 8 0"/></svg>04 · Comparison</div><div class="title">Humans vs. Models</div><p class="desc">Where AI’s representations of people <b>line up with human cognition</b>, and where they part ways.</p></article>
     </div>
   </section>
   <section id="research" data-cursor="research" data-cursor-bg="#C7D2FE" aria-labelledby="h-research"><div class="sec-head"><h2 id="h-research">Research</h2><div class="sec-actions"><a class="see-archive" href="projects.html#research">Show all →</a></div></div><div id="research-list"></div></section>
@@ -1543,10 +1539,6 @@ const qs = new URLSearchParams(location.search);
 if (location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
 
-/* Questions: a soft glow follows the pointer inside each cell */
-document.querySelectorAll('.qs-cell').forEach(c => c.addEventListener('pointermove', e => {
-  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}));
 /* accent colours used by the canvas and attention map */
 const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
 layout('cube');
