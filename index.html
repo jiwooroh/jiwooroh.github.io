@@ -63,12 +63,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* hero */
 /* pixel expression beside the headline (shown once the page has turned) */
-.pxface{display:none;position:absolute;left:calc(700px + 14px);top:38px;width:48px;height:48px;cursor:pointer;z-index:3;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-body.cube-done .pxface{display:block}
+.pxface{display:none;position:relative;width:1.1em;height:1.1em;margin-left:.2em;vertical-align:-.16em;cursor:pointer;pointer-events:auto;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+body.cube-done .pxface{display:inline-block}
 .pxface svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
 .pxface.hop{transform:translateY(-5px)}
-@media(max-width:1180px){.pxface{left:auto;right:0}body.cube-done .hero h1{padding-right:64px}}
-@media(max-width:999px){body.cube-done .pxface{display:none}body.cube-done .hero h1{padding-right:0}}
 .hero{position:relative;padding:clamp(56px,9vw,96px) 0 14px;min-height:300px}
 .hero svg.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 h1{position:relative;margin:0;font-weight:500;font-size:clamp(30px,5.2vw,50px);line-height:1.5;letter-spacing:-.03em;color:var(--ink);max-width:17em}
@@ -299,7 +297,7 @@ body.cube-done .att-cap,body.cube-done .hero svg.arcs{display:none}
 body.cube-done .hero{padding:34px 0 0;min-height:0}
 body.cube-done .note{display:none}
 body.cube-done .hero{margin-bottom:30px}
-body.cube-done .hero h1{font-size:35px;line-height:43px;letter-spacing:-.025em;max-width:700px}
+body.cube-done .hero h1{font-size:35px;line-height:43px;letter-spacing:-.025em;max-width:760px}
 body.cube-done .tok{background:none!important;box-shadow:none!important;color:var(--ink)!important;padding:0;margin:0;pointer-events:none}
 body.cube-done .tok.m{color:var(--mute)!important}
 .cube-hint{display:none}
@@ -504,6 +502,10 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 const GH = 'https://github.com/jiwooroh/';
 const PHOTO = 'images/profile.jpg';
 const research = [
+  {ph:'Coming soon', venue:'Independent research · Research design · Dec 2026 – present',
+   chip:['jeong · han · saudade','#FCE7F3',-2.2],
+   title:'Do LLMs Catch What a Culture Leaves Unsaid?',
+   desc:'Some feelings live in one culture’s words and habits more than in any definition: Korean <b>jeong (정)</b> and <b>han (한)</b>, Portuguese <i>saudade</i>, Japanese <i>amae</i>. People rarely name them; they show them through small, implicit signals. I am designing a study of <b>whether models pick up these culture-specific signals, understand what they mean, and can respond in kind</b>, across cultures rather than for Korean alone.', links:[]},
   {ph:'Coming soon', venue:'Human Factors Psychology Lab, SNU · Research assistant · Ongoing',
    chip:['implicit shifts','#E0E7FF',2.4],
    title:'Can LLMs Keep Up When a Person\u2019s Priorities Shift?',
@@ -1574,10 +1576,10 @@ use('attention');
    pointer zones, alternates between laughing and winking with rosy cheeks on hover/click, blinks naturally */
 (() => {
   const hero = document.getElementById('hero'); if (!hero) return;
-  const PINK = '#FF4FA3';
-  const P = (x, y, c = '#111', o = 1) => `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
-  const row = (y, x0, x1, c = '#111', o = 1) => { let r = ''; for (let x = x0; x <= x1; x++) r += P(x, y, c, o); return r; };
-  const col = (x, y0, y1, c = '#111', o = 1) => { let r = ''; for (let y = y0; y <= y1; y++) r += P(x, y, c, o); return r; };
+  const PINK = '#FF4FA3', INK = '#1C398E';
+  const P = (x, y, c = INK, o = 1) => `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${c}"${o < 1 ? ` opacity="${o}"` : ''}/>`;
+  const row = (y, x0, x1, c = INK, o = 1) => { let r = ''; for (let x = x0; x <= x1; x++) r += P(x, y, c, o); return r; };
+  const col = (x, y0, y1, c = INK, o = 1) => { let r = ''; for (let y = y0; y <= y1; y++) r += P(x, y, c, o); return r; };
   const eye = x => row(4, x + 1, x + 4) + col(x, 5, 8) + col(x + 5, 5, 8) + row(9, x + 1, x + 4);
   const pup = (x, px, py) => P(x + 1 + px, 5 + py) + P(x + 2 + px, 5 + py) + P(x + 1 + px, 6 + py) + P(x + 2 + px, 6 + py);
   const arc = x => row(5, x + 2, x + 3) + P(x + 1, 6) + P(x + 4, 6) + P(x, 7) + P(x + 5, 7);
@@ -1608,9 +1610,13 @@ use('attention');
   let hover = false, hoverKind = 'laugh', idle;
   const draw = () => { el.innerHTML = `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${face(st)}</svg>`; };
   const bounce = () => { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); setTimeout(() => el.classList.remove('hop'), 170); };
-  const place = () => { if (!hero.contains(el)) hero.appendChild(el); };
+  /* sits at the end of the headline, like a word */
+  const place = () => {
+    const toks = hero.querySelectorAll('h1 .tok'), h = toks[toks.length - 1] || hero.querySelector('h1') || hero;   /* glued to the last word so they wrap together */
+    if (el.parentNode !== h) { h.style.whiteSpace = 'nowrap'; h.appendChild(el); }
+  };
   place(); draw();
-  new MutationObserver(place).observe(hero, {childList: true});
+  new MutationObserver(place).observe(hero, {childList: true, subtree: true});
   const wake = () => { clearTimeout(idle); if (st.mode === 'sleep') { st.mode = 'open'; draw(); } idle = setTimeout(() => { if (!hover) { st.mode = 'sleep'; draw(); } }, 8000); };
   el.addEventListener('pointerenter', () => {
     hover = true; clearTimeout(idle);
