@@ -1555,9 +1555,14 @@ addEventListener('resize', placePhoto);
     if (Math.abs(want - target) > .001) { target = want; if (!running) { running = true; requestAnimationFrame(tick); } }
   }
   /* only the photo's own area reveals the photo: the canvas is wider than it, and brushing its margins made the chips blink */
-  host.addEventListener('pointerenter', () => { hover = true; update(); });
+  /* hovering holds the photo, but only a pointer that actually moves counts:
+     a cursor left resting on the photo while the page scrolls must not keep the dots from appearing */
+  let lx = -1, ly = -1;
+  const moved = e => { const m = e.clientX !== lx || e.clientY !== ly; lx = e.clientX; ly = e.clientY; return m; };
+  host.addEventListener('pointerenter', e => { if (moved(e)) { hover = true; update(); } });
+  host.addEventListener('pointermove', e => { if (moved(e) && !hover) { hover = true; update(); } });
   host.addEventListener('pointerleave', () => { hover = false; update(); });
-  addEventListener('scroll', update, {passive: true});
+  addEventListener('scroll', () => { hover = false; update(); }, {passive: true});
   addEventListener('resize', () => { P = []; update(); });
   const prebuild = () => { const img = frameEl() && frameEl().querySelector('img'); if (!img) return;
     const go = () => (window.requestIdleCallback || setTimeout)(() => { if (!P.length) build(); });
