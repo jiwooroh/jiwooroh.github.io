@@ -1626,25 +1626,6 @@ const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
     /* smear: one row stretched down a band */
     const sy = Math.random() * h, sl = (hard ? 30 + Math.random() * 70 : 8 + Math.random() * 20) * u;
     g.drawImage(cv, 0, sy, w, u, 0, sy, w, sl);
-    /* pixelated patches: a region dropped to a coarse grid */
-    g.imageSmoothingEnabled = false;
-    for (let i = 0; i < (hard ? 5 : 3); i++) {
-      const bw = (30 + Math.random() * 90) * u, bh = (14 + Math.random() * 46) * u, x = Math.random() * (w - bw), y = Math.random() * (h - bh), k = 5 + Math.random() * 7 | 0;
-      g.drawImage(cv, x, y, bw, bh, 0, 0, bw / k, bh / k); g.drawImage(cv, 0, 0, bw / k, bh / k, x, y, bw, bh);
-    }
-    /* scattered pixels: small squares lifted from the image and flung sideways, more the farther from the centre */
-    for (let i = 0; i < (hard ? 420 : 260); i++) {
-      const sq = (2 + (Math.random() * 4 | 0)) * u, x = Math.random() * w, y = Math.random() * h;
-      const side = x < w / 2 ? -1 : 1, far = Math.abs(x - w / 2) / (w / 2);
-      const dx = side * (Math.random() * (hard ? 60 : 34) * u * (.3 + far)), dy = (Math.random() - .5) * 10 * u;
-      g.drawImage(D, x, y, sq, sq, Math.round((x + dx) / u) * u, Math.round((y + dy) / u) * u, sq, sq);
-    }
-    for (let i = 0; i < (hard ? 140 : 80); i++) {          /* loose dots in the site's colours */
-      const sq = (1 + (Math.random() * 3 | 0)) * u;
-      g.fillStyle = Math.random() < .45 ? `rgba(${NAVY},.9)` : Math.random() < .6 ? `rgba(${PINK},.9)` : 'rgba(255,255,255,.95)';
-      g.fillRect(Math.round(Math.random() * w / u) * u, Math.round(Math.random() * h / u) * u, sq, sq);
-    }
-    g.imageSmoothingEnabled = true;
     /* scanlines, noise rows and stray blocks */
     g.fillStyle = 'rgba(255,255,255,.18)';
     for (let y = 0; y < h; y += 3 * u) g.fillRect(0, y, w, u);
