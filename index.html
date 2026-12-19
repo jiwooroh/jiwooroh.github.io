@@ -310,17 +310,6 @@ body.cube-ready .cube-hint{display:block;position:absolute;bottom:32px;left:0;fo
 .tags .ic{margin:0;color:var(--ink);width:13px;height:13px}
 
 
-/* profile photo: drag the line up to reveal the photo, down to bring back the glitched scan */
-.photo .frame{position:relative}
-.gl-wrap{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 0 calc(100% - var(--cut,55%)) 0)}
-.photo .gl-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.gl-line{position:absolute;left:0;right:0;top:var(--cut,55%);height:0;border-top:1px solid var(--navy);z-index:3;pointer-events:none}
-.gl-line::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--pink);transform:translateY(2px);opacity:.7}
-.gl-knob{position:absolute;right:8px;top:var(--cut,55%);z-index:4;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:#fff;border:1px solid var(--navy);color:var(--navy);display:grid;place-items:center;cursor:ns-resize;touch-action:none;box-shadow:0 2px 8px rgba(28,57,142,.18);transition:transform .15s}
-.gl-knob:hover,.gl-knob:focus-visible{transform:scale(1.1);outline:none}
-.gl-knob svg{width:12px;height:12px}
-.side-photo.dissolved .gl-knob,.side-photo.dissolved .gl-line,.side-photo.dissolved .gl-wrap{opacity:0;pointer-events:none}
-
 /* sidebar photo dissolves into floating dots after the intro */
 .side-photo{position:relative}
 .dots{position:absolute;z-index:2;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -1581,98 +1570,6 @@ if (location.search) { try { history.replaceState(null, '', location.pathname + 
 
 /* accent colours used by the canvas and attention map */
 const THEME = {main:'#1C398E', point:'#FF4FA3', rgb:'28,57,142'};
-/* ---------- profile photo: glitch scan above the line, photo below; drag the line ---------- */
-{
-  const NAVY = [28, 57, 142], PINK = [255, 79, 163];
-  let src = null, D = null, W = 0, H = 0, timer = 0;
-  const knobSvg = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 6 1.5l3 3M3 7.5l3 3 3-3"/></svg>';
-  function duotone(img, w, h) {               /* the photo, recoloured in the site's navy → blue-gray → white */
-    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
-    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / s, sh = h / s;
-    g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) * .35, sw, sh, 0, 0, w, h);
-    const d = g.getImageData(0, 0, w, h), p = d.data;
-    for (let i = 0; i < p.length; i += 4) {
-      const l = (p[i] * .3 + p[i+1] * .59 + p[i+2] * .11) / 255, q = Math.round(l * 5) / 5;   /* posterised */
-      const a = q < .5 ? q * 2 : 1, b = q < .5 ? 0 : (q - .5) * 2;
-      const mid = [124, 135, 163];
-      for (let k = 0; k < 3; k++) p[i+k] = q < .5 ? NAVY[k] + (mid[k] - NAVY[k]) * a : mid[k] + (255 - mid[k]) * b;
-    }
-    g.putImageData(d, 0, 0); return c;
-  }
-  let burst = 0;
-  function frameGlitch(cv) {
-    const g = cv.getContext('2d'), w = cv.width, h = cv.height, u = w / 260;
-    const hard = burst > 0 || Math.random() < .18; if (burst > 0) burst--; else if (Math.random() < .06) burst = 3;
-    g.clearRect(0, 0, w, h); g.drawImage(D, 0, 0, w, h);
-    /* channel split: a pink and a navy copy pulled apart */
-    const sp = (hard ? 10 + Math.random() * 14 : 3 + Math.random() * 6) * u;
-    g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55;
-    g.fillStyle = `rgb(${PINK})`; g.save(); g.translate(-sp, 0); g.drawImage(D, 0, 0, w, h); g.restore();
-    g.globalCompositeOperation = 'screen'; g.globalAlpha = .35; g.drawImage(D, sp, 0, w, h);
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    g.globalAlpha = .35; g.globalCompositeOperation = 'multiply'; g.fillRect(0, 0, w, h);
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    /* bands torn sideways */
-    const n = hard ? 14 + (Math.random() * 10 | 0) : 7 + (Math.random() * 6 | 0);
-    for (let i = 0; i < n; i++) {
-      const y = Math.random() * h, sh = (2 + Math.random() * (hard ? 40 : 18)) * u, dx = (Math.random() - .5) * (hard ? 140 : 60) * u;
-      g.drawImage(cv, 0, y, w, sh, dx, y, w, sh);
-    }
-    /* blocks copied from somewhere else */
-    for (let i = 0; i < (hard ? 8 : 3); i++) {
-      const bw = (20 + Math.random() * 90) * u, bh = (6 + Math.random() * 30) * u;
-      g.drawImage(D, Math.random() * (w - bw), Math.random() * (h - bh), bw, bh, Math.random() * (w - bw), Math.random() * (h - bh), bw, bh);
-    }
-    /* smear: one row stretched down a band */
-    const sy = Math.random() * h, sl = (hard ? 30 + Math.random() * 70 : 8 + Math.random() * 20) * u;
-    g.drawImage(cv, 0, sy, w, u, 0, sy, w, sl);
-    /* scanlines, noise rows and stray blocks */
-    g.fillStyle = 'rgba(255,255,255,.18)';
-    for (let y = 0; y < h; y += 3 * u) g.fillRect(0, y, w, u);
-    for (let i = 0; i < (hard ? 6 : 2); i++) {
-      const y = Math.random() * h; g.fillStyle = Math.random() < .5 ? `rgba(${PINK},.9)` : `rgba(${NAVY},.9)`;
-      g.fillRect(0, y, w, (1 + Math.random() * 2) * u);
-    }
-    for (let i = 0; i < (hard ? 26 : 12); i++) {
-      g.fillStyle = Math.random() < .5 ? `rgba(${PINK},.9)` : Math.random() < .5 ? `rgba(${NAVY},.9)` : 'rgba(255,255,255,.9)';
-      const bw = (3 + Math.random() * 22) * u; g.fillRect(Math.random() * w, Math.random() * h, bw, (2 + Math.random() * 4) * u);
-    }
-  }
-  function attach() {
-    const fr = photo.querySelector('.frame'), img = fr && fr.querySelector('img');
-    if (!fr || fr.querySelector('.gl-wrap')) return;
-    fr.insertAdjacentHTML('beforeend', `<div class="gl-wrap" aria-hidden="true"><canvas></canvas></div><div class="gl-line" aria-hidden="true"></div><span class="gl-knob" role="slider" tabindex="0" aria-label="Reveal the photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">${knobSvg}</span>`);
-    const cv = fr.querySelector('.gl-wrap canvas'), knob = fr.querySelector('.gl-knob');
-    let cut = 55;
-    const set = v => {
-      cut = Math.max(0, Math.min(100, v)); fr.style.setProperty('--cut', cut + '%'); knob.setAttribute('aria-valuenow', Math.round(cut));
-    };
-    set(cut);
-    const fromY = y => { const r = fr.getBoundingClientRect(); set((y - r.top) / r.height * 100); };
-    knob.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); knob.setPointerCapture(e.pointerId);
-      const mv = ev => fromY(ev.clientY), up = () => { knob.removeEventListener('pointermove', mv); knob.removeEventListener('pointerup', up); };
-      knob.addEventListener('pointermove', mv); knob.addEventListener('pointerup', up); });
-    knob.addEventListener('keydown', e => {
-      const step = e.shiftKey ? 20 : 5;
-      if (e.key === 'ArrowUp') { set(cut - step); e.preventDefault(); }
-      else if (e.key === 'ArrowDown') { set(cut + step); e.preventDefault(); }
-    });
-    const ready = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      W = Math.round(fr.clientWidth * dpr); H = Math.round(fr.clientHeight * dpr); if (!W || !H) return;
-      cv.width = W; cv.height = H;
-      try { D = duotone(img, W, H); } catch (e) { return; }
-      frameGlitch(cv);
-      clearInterval(timer);
-      if (!reduce) timer = setInterval(() => { if (cut > 1 && !document.hidden && fr.isConnected) frameGlitch(cv); }, 90);
-    };
-    if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, {once: true});
-    addEventListener('resize', () => { if (fr.isConnected) ready(); });
-  }
-  new MutationObserver(attach).observe(photo, {childList: true, subtree: true});
-  attach();
-}
-
 layout('cube');
 
 use('attention');
