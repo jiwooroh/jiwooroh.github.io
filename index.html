@@ -224,7 +224,7 @@ body.surprise .surprise-btn{opacity:0;pointer-events:none}
 .sec-cursor .ptr{display:block;width:20px;height:20px;filter:drop-shadow(1px 1.5px 0 #111);transition:transform .12s ease}
 .sec-cursor.over-link .ptr{transform:scale(1.12)}
 .sec-cursor .chip{display:inline-block;margin:2px 0 0 13px;padding:4px 11px 5px;border-radius:999px;border:1.8px solid #111;background:var(--cc,#6EE7B7);color:#111;font:700 12px/1 "Inter Tight",sans-serif;letter-spacing:.01em;box-shadow:2.5px 2.5px 0 #111;white-space:nowrap}
-body.sec-cur-on [data-cursor],body.sec-cur-on [data-cursor] *{cursor:none!important}
+body.sec-cur-on,body.sec-cur-on *{cursor:none!important}
 @media(hover:none),(pointer:coarse){.sec-cursor{display:none!important}}
 
 /* Surprise me! interactive notebook/studio mode */
@@ -598,7 +598,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   cur.innerHTML = '<svg class="ptr" viewBox="0 0 20 20" fill="none"><path d="M2.5 2.5L8.2 17.2L10.6 11.1L16.8 8.7L2.5 2.5Z" fill="var(--cc,#6EE7B7)" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="chip"></span>';
   document.body.appendChild(cur);
   const chip = cur.querySelector('.chip');
-  let vis = false, lastX = -1, lastY = -1;
+  let vis = false, lastX = -1, lastY = -1, lastSec = null;
   const hideCur = () => {
     if (!vis) return;
     cur.classList.remove('on', 'over-link');
@@ -610,13 +610,16 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
       hideCur(); return;
     }
     const el = target || document.elementFromPoint(x, y);
-    const sec = el && el.closest && el.closest('[data-cursor]');
-    if (sec && !el.closest('.card-chip, .studio-dock, .page-stamp')) {
+    const blocked = el && el.closest && el.closest('.card-chip, .studio-dock, .page-stamp');
+    /* in the gaps between areas (e.g. the gutter between the sidebar and the page), keep the last area's tag */
+    const sec = (el && el.closest && el.closest('[data-cursor]')) || (!blocked && lastSec);
+    if (sec) lastSec = sec;
+    if (sec && !blocked) {
       cur.style.transform = `translate3d(${x - 2}px,${y - 2}px,0)`;
       if (!vis) { cur.classList.add('on'); document.body.classList.add('sec-cur-on'); vis = true; }
       chip.textContent = sec.dataset.cursor;
       cur.style.setProperty('--cc', sec.dataset.cursorBg);
-      cur.classList.toggle('over-link', !!(el.closest('a, button, .item.click')));
+      cur.classList.toggle('over-link', !!(el && el.closest && el.closest('a, button, .item.click')));
     } else {
       hideCur();
     }
