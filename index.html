@@ -218,7 +218,7 @@ body[data-layout=sidebar] .intro{grid-template-columns:1fr}
 .surprise-btn:hover{transform:translate(-1px,-1px);box-shadow:3.5px 3.5px 0 var(--ink)}
 body.surprise .surprise-btn{opacity:0;pointer-events:none}
 
-/* Section-colored Figma multiplayer cursor chip (desktop fine pointers) */
+/* Section-colored Figma multiplayer cursor chip (desktop fine pointers; always on, not just in Surprise me) */
 .sec-cursor{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .12s ease;will-change:transform}
 .sec-cursor.on{opacity:1}
 .sec-cursor .ptr{display:block;width:20px;height:20px;filter:drop-shadow(1px 1.5px 0 #111);transition:transform .12s ease}
@@ -606,7 +606,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     vis = false;
   };
   const syncCur = (x, y, target) => {
-    if (x < 0 || y < 0 || !document.body.classList.contains('surprise') || document.body.classList.contains('surprise-stamp') || document.querySelector('.sketch-pad.drawing')) {
+    if (x < 0 || y < 0 || document.body.classList.contains('surprise-stamp') || document.querySelector('.sketch-pad.drawing')) {
       hideCur(); return;
     }
     const el = target || document.elementFromPoint(x, y);
@@ -626,7 +626,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     syncCur(lastX, lastY, e.target);
   }, {passive: true});
   window.addEventListener('scroll', () => {
-    if (lastX >= 0 && document.body.classList.contains('surprise')) syncCur(lastX, lastY, null);
+    if (lastX >= 0) syncCur(lastX, lastY, null);
   }, {passive: true});
   document.addEventListener('pointerleave', () => { lastX = -1; lastY = -1; hideCur(); });
   window.addEventListener('blur', hideCur);
