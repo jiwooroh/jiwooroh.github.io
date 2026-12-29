@@ -10,14 +10,14 @@
     },
     "typefold": {
       "downloads": 669,
-      "first_release": null,
-      "per_day": null,
-      "show": false
+      "first_release": "2026-11-25",
+      "per_day": 19.7,
+      "show": true
     },
     "multi-ai-assistant": {
       "downloads": 82,
-      "first_release": null,
-      "per_day": null,
+      "first_release": "2026-07-24",
+      "per_day": 0.5,
       "show": false
     },
     "notion-selection-toolbar": {
@@ -28,8 +28,8 @@
     },
     "notion-style-comments": {
       "downloads": 777,
-      "first_release": null,
-      "per_day": null,
+      "first_release": "2026-10-01",
+      "per_day": 8.7,
       "show": false
     }
   }
