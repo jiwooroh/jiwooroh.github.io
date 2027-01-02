@@ -1,33 +1,33 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "rule": ">= 1000 downloads, or >= 15/day since first release",
   "plugins": {
     "extended-base": {
-      "downloads": 4453,
+      "downloads": 4485,
       "first_release": "2026-07-24",
       "per_day": 27.7,
       "show": true
     },
     "typefold": {
-      "downloads": 716,
+      "downloads": 732,
       "first_release": "2026-11-25",
-      "per_day": 19.4,
+      "per_day": 19.3,
       "show": true
     },
     "multi-ai-assistant": {
-      "downloads": 84,
+      "downloads": 86,
       "first_release": "2026-07-24",
       "per_day": 0.5,
       "show": false
     },
     "notion-selection-toolbar": {
-      "downloads": 1255,
+      "downloads": 1265,
       "first_release": "2026-10-01",
       "per_day": 13.6,
       "show": true
     },
     "notion-style-comments": {
-      "downloads": 805,
+      "downloads": 814,
       "first_release": "2026-10-01",
       "per_day": 8.8,
       "show": false
