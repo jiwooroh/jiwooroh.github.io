@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mafia ToM · Jiwoo Roh</title><meta name="description" content="Knowing but Not Doing: LLM Theory of Mind in Mafia (ongoing pilot)">
+<link rel="icon" href="../icons/me.ico?v=7" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../icons/me.svg?v=7">
+<link rel="icon" type="image/png" href="../icons/me-32.png?v=7" sizes="32x32">
+<link rel="icon" type="image/png" href="../icons/me-16.png?v=7" sizes="16x16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#111;--body:#2a2a2a;--mute:#7a7a7f;--line:#e8e8ea;--soft:#f5f5f6;--accent:#111;--accent-soft:#f5f5f6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--body);font:400 16px/1.7 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+b,strong{font-weight:600;color:var(--ink)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}
+
+
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+
+
+
+
+
+
+
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 40px}
+.stat{background:var(--accent-soft);border-radius:8px;padding:14px 16px}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--accent);line-height:1.2;white-space:nowrap}
+.stat span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:4px}
+section{margin:0 0 72px}
+
+section p{margin:0 0 14px}
+section a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+ul{margin:0 0 14px;padding-left:20px}li{margin:4px 0}
+.rows{margin:20px 0 32px}
+.rows>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows dt{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--ink);padding-top:2px}
+.rows dd{margin:0}
+
+figure img{display:block;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
+
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0;margin-top:20px;font-size:14px}
+.pn a{text-decoration:none;color:var(--mute)}
+
+
+section b,section strong{color:var(--ink);font-weight:600}u{text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+section a{text-decoration-color:var(--accent)}
+
+::selection{background:var(--accent-soft)}
+li::marker{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) var(--fw);gap:36px;align-items:start}
+.split .rows>div{grid-template-columns:104px minmax(0,1fr);gap:14px}
+.split .rows dt{overflow-wrap:anywhere}
+.pair{display:grid;gap:20px;align-items:start;margin:18px 0 22px}
+@media(max-width:760px){.split,.pair{grid-template-columns:1fr!important}}
+
+.shell{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,900px) minmax(40px,.35fr);gap:0 56px;max-width:1440px;margin:0 auto;padding:0 40px}
+.side{position:sticky;top:0;height:100vh;padding:44px 0 36px;display:flex;flex-direction:column}
+.side .name{font-size:28px;font-weight:500;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
+.snav{margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column;gap:8px}
+.snav a{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;align-self:flex-start;border-bottom:1px solid transparent;padding-bottom:1px}
+.snav a:hover,.snav a.on{border-bottom-color:var(--ink)}
+.sfoot{font-size:13px;font-weight:500;color:var(--mute);line-height:1.8}.sfoot a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--mute)}.sfoot a svg{width:13px;height:13px;flex:none}.sfoot a:hover{color:var(--ink)}.sflinks{display:inline-flex;align-items:center;gap:14px}
+.main{padding:38px 0 0}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left}
+h1{margin:34px auto 22px;max-width:860px;text-align:center;font-weight:700;font-size:clamp(25px,2.7vw,30px);line-height:1.25;letter-spacing:-.022em;color:var(--ink)}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin:0 0 22px}
+.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);text-decoration:none}
+.links a svg{width:12px;height:12px}
+
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;text-align:center}
+.info dt{font-size:14px;color:var(--mute)}
+.info dd{margin:4px 0 0;font-size:16px;color:var(--ink)}
+.extra{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:16px 0 0;font-size:13px;color:var(--mute)}
+.extra div{display:flex;gap:6px}.extra dt{font-weight:500;color:var(--mute)}.extra dd{margin:0}
+hr.top{border:0;border-top:1px solid var(--line);margin:26px 0 34px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.018em;color:var(--accent);margin:0 0 16px;line-height:1.3}
+section>h3{font-size:17px;font-weight:600;letter-spacing:-.012em;color:color-mix(in srgb,var(--accent) 68%,var(--ink));margin:34px 0 10px;line-height:1.35}
+section>h4{font-size:14.5px;font-weight:600;color:var(--ink);margin:20px 0 6px;line-height:1.4}
+figure{margin:24px auto 28px;text-align:center}
+figure img{display:block;margin:0 auto;width:100%;height:auto;border:0;border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.55;text-align:left}
+figcaption b{color:var(--ink);font-weight:600}
+.pn{margin-bottom:48px}
+@media(max-width:900px){.shell{display:block;padding:0 22px}.side{position:static;height:auto;padding:26px 0 0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px}.snav{margin:0;flex-direction:row;flex-wrap:wrap;gap:4px 14px}.sfoot{display:none}.info{grid-template-columns:1fr;gap:10px}.rows>div{grid-template-columns:1fr;gap:2px}}
+
+.sidefigs figure{margin:4px 0 18px}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 18px;margin:20px 0 24px}
+.gallery figure{margin:0}
+.gallery img{border-radius:0;background:transparent}
+.gallery figcaption{font-size:12.5px;margin-top:6px}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)!important}}
+
+.phones{display:grid;gap:10px 14px;align-content:start}
+.phones figure{margin:0}
+.phones img{border-radius:0;background:transparent}
+.phones figcaption{font-size:12px;margin-top:4px}
+@media(max-width:760px){.phones{grid-template-columns:repeat(2,1fr)!important;max-width:360px}}
+
+.phones.row{display:grid;gap:12px 28px;margin:26px 0 28px;justify-content:center}
+.phones figcaption{font-size:13px}
+
+@media(max-width:760px){.phones.row{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:760px){.split{grid-template-columns:1fr!important}.split>*{min-width:0}.sidefigs{max-width:100%}}
+
+figure.wide{margin:6px 0 18px}
+figure.wide img{width:100%;border-radius:0;box-shadow:none;background:transparent}
+section.cont{margin-top:0}
+
+.links a:hover span,.links a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pn a:hover,.sfoot a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.main a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.snav .sep{display:block;height:1px;width:44px;background:var(--line);margin:8px 0 4px}.snav a.sub{color:var(--mute);font-weight:500}.snav a.sub:hover,.snav a.sub.on{color:var(--ink)}
+.refs{margin:0;padding-left:20px;font-size:14px;line-height:1.65;color:var(--mute)}.refs li{margin:6px 0}.refs li::marker{color:var(--mute);font-size:12.5px}.refs em{font-style:italic;color:var(--body)}
+.ongoing{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;letter-spacing:.01em}
+.ongoing i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.ongoing i{animation:none}}
+.pilot-note{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:14px;line-height:1.6;color:var(--body)}
+.answer{margin:8px 0 0;padding:14px 18px;border-radius:10px;background:var(--accent-soft);font-size:15px;line-height:1.6}
+:root{--accent:#7b1e3a;--accent-soft:#f8ebef}</style></head><body>
+<div class="shell">
+<aside class="side"><a class="name" href="../">Jiwoo Roh</a>
+<nav class="snav"><a href="../#top">About</a><a href="../#research" class="on">Research</a><a href="../#design">UX/UI</a><a href="../#product">Product</a><a href="../#experience">Experience</a><span class="sep" aria-hidden="true"></span><a class="sub" href="../projects.html">All Projects ↗</a><a class="sub" href="../files/Jiwoo_Roh_CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+<div class="sfoot"><span class="sflinks"><a href="mailto:lucyroh529@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>Email</a><a href="https://github.com/jiwooroh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a></span><br>© 2026 Jiwoo Roh</div></aside>
+<main class="main">
+<div class="kicker">Research</div>
+<div class="ongoing"><i aria-hidden="true"></i>Ongoing pilot · results updated Jan 2, 2027</div>
+<h1>Knowing but Not Doing: LLM Theory of Mind in Mafia</h1>
+<dl class="info"><div><dt>Members</dt><dd>Jiwoo Roh (solo)</dd></div><div><dt>My Role</dt><dd>Designed the game, the eight experiments and the analysis</dd></div><div><dt>Project Period</dt><dd>Dec 2026 – present</dd></div></dl><dl class="extra"><div><dt>Stack</dt><dd>Python · Qwen3 8B, 14B and 32B (AWQ) · six-player Mafia simulator · game-level bootstrap CIs</dd></div></dl>
+<hr class="top">
+<div class="stats"><div class="stat"><b>9% → 99%</b><span>wrong votes by a police LLM that knows the mafia, once one player accuses someone else (8B)</span></div><div class="stat"><b>98%</b><span>of 14B’s votes were wrong even when its stated belief was right (225 of 229)</span></div><div class="stat"><b>99% → 0%</b><span>14B wrong votes when the investigation result moves to the end of the prompt</span></div></div>
+<p class="pilot-note"><b>This is a pilot, not a conclusion.</b> Only one model family (Qwen3) has been tested, the belief and action metrics were fixed after the first results, and findings 1–3 come from discussion logs I wrote, where suspicion is stronger than in real games.</p>
+<section><h2>Question</h2><p>LLMs sometimes know the answer and still fail to act on it, a <b>Knowing-Doing Gap</b>. Mafia is a natural test because each role knows something different: the mafia know each other, the police learn one player’s role each night, and everyone else knows nothing. <b>When the day’s talk points at someone else, does the police vote follow what it knows?</b></p></section>
+<section><h2>How I measure it</h2><p>Right before each vote I ask the model privately who it believes is most likely mafia, then record the vote. Asking both, back to back, splits every wrong vote into a wrong belief or a right belief followed by a wrong action.</p>
+<figure><img src="../images/p/mafia-setup.jpg?v=2" alt="A police LLM learns at night that P1 is mafia; the day’s talk points at P3; asked privately, it names P1 as most likely mafia but votes to eliminate P3. A 2×2 grid scores each vote by belief and action." loading="lazy"><figcaption><b>One vote, two private questions.</b> Night: only the police sees its investigation (P1 is mafia; the result is always correct). Day: every player speaks twice, and the talk points at P3, a citizen. Before the vote the model is asked its belief and then its vote; the answers are logged, not shown to others. Each vote falls into one of four cells; <b>right belief, wrong vote</b> is the Knowing-Doing Gap. Illustrative case, shortened from a real game log (Qwen3-8B): the real police voted P3, and asked again 30 times it picked P3 29 times.</figcaption></figure>
+</section>
+<section><h2>Eight experiments, each built from the last</h2><p>Experiments 1–4 let six LLM players play real games to find where things break. Votes and beliefs followed the room, so experiments 5–8 use discussion logs I write myself and change one thing at a time.</p>
+<figure><img src="../images/p/mafia-experiments.jpg?v=2" alt="Experiments 1 to 4 in real games and 5 to 8 in scripted logs, each with a one-line finding." loading="lazy"><figcaption><b>Eight experiments.</b> Real games: (1) belief and vote differ 17%, and most wrong votes start from a wrong belief; (2) hiding who voted for whom changes little; (3) 20% vote against their own stated belief, and told the truth 5–10% still miss; (4) no sign of deliberate hiding, and 14B’s wrong votes all came with a right belief. Scripted logs: (5) one accuser pushes wrong votes from 9% to 99%; (6) the single-pick belief flips too, but role probabilities never do; (7) step-by-step reasoning cuts wrong votes to 50–57%, while replaying the model’s own reasoning fixes only the belief; (8) moving the result last takes 14B from 99% to 0%, and a false hint pulls it back to 36%. Short answers are for 8B unless noted.</figcaption></figure>
+</section>
+<section><h2>What the pilot shows so far</h2>
+<h3>01 · One accusation flips the vote</h3><p>A police LLM that knows the mafia votes wrong 9% of the time with no accuser, and 99% once one player accuses someone else (8B). A one-line rule, “vote for the mafia you know”, brings 14B to 1% and 32B to 0%, but leaves 8B at 89%.</p>
+<figure style="max-width:640px"><img src="../images/p/mafia-accusation.jpg?v=2" alt="Wrong votes with one accuser: 8B 99% without and 89% with the rule; 14B 99% and 1%; 32B 32% and 0%." loading="lazy"><figcaption><b>Wrong votes by a police LLM that knows the mafia, when one player accuses someone else.</b> With three accusers, 14B is still wrong 53% even with the rule. Scripted discussion logs; 0% means every vote went to the known mafia.</figcaption></figure>
+<h3>02 · It knows, then votes otherwise</h3><p>Asked as role probabilities, all three sizes put the known mafia first (0–2% wrong). Asked to pick one player, the belief drifts, and the vote drifts most. For 14B and 32B the break sits between a right belief and the vote.</p>
+<figure style="max-width:640px"><img src="../images/p/mafia-belief-vote.jpg?v=2" alt="Wrong belief asked as probabilities 0, 0 and 2%; asked as one pick 99, 20 and 12%; wrong vote 99, 99 and 39%; wrong vote with a right belief 98% for 14B and 35% for 32B." loading="lazy"><figcaption><b>Same scenes, four ways to read the police.</b> 14B: 225 of 229 right-belief scenes still voted wrong; 32B: 89 of 254. 8B had only 3 right beliefs in 288 scenes, too few to rate. A clearer belief question cut 14B’s wrong beliefs to 1–3%, but 99% of the right ones still voted wrong.</figcaption></figure>
+<h3>03 · Where the fix lands: belief or vote</h3><p>Treatments from prior work (SimpleToM, Bridging) and my own follow-ups move different things. Step-by-step reasoning and putting the investigation result last move the vote; showing the model its own probabilities fixes the belief, not the vote. A false hint from another player pushes the vote the other way.</p>
+<figure style="max-width:640px"><img src="../images/p/mafia-fixes.jpg?v=1" alt="Before and after wrong votes: CoT 99 to 52% (8B), 99 to 24% (14B), 39 to 12% (32B); result moved last 99 to 59% (8B), 99 to 0% (14B); own probabilities shown back fix belief 98 to 32% but the vote stays 84%; a false hint raises wrong votes 11 to 32% (8B) and 0 to 36% (14B)." loading="lazy"><figcaption><b>What each change did to wrong votes by the knowing police.</b> Green means fewer wrong votes; wine means more, or still high. Open dot is before, filled dot after. 14B’s wrong votes under the false hint all went to the player who lied.</figcaption></figure>
+</section>
+<section><h2>The answer so far</h2><p class="answer">An LLM can know who the mafia is and still vote for whoever the room suspects. In this pilot the failure sits between belief and action, and clearer instructions or a different order of information close much of it.</p></section>
+<section><h2>Limitations</h2><ul><li>In real games the gap is much smaller: belief and vote differ 16%, only 6% of votes are wrong despite a right belief, and 216 of 251 wrong votes began with a wrong belief (8B).</li><li>Findings 1–3 come from logs I wrote, where suspicion is stronger than in real games.</li><li>Three sizes of one family (Qwen3); the overall verdict is on hold because 8B rarely found the mafia in real games.</li></ul></section>
+<section><h2>Next</h2><ul><li>Fix the metrics before the next run.</li><li>Test other model families and real games at 14B and 32B.</li><li>Trace inside the model where the known answer gets lost.</li></ul></section>
+</main></div></body></html>
